@@ -36,7 +36,7 @@ button { font: inherit; }
 .nav a.active, .nav a:hover { border-color: var(--accent); }
 .hdr__actions { display: flex; align-items: center; gap: 14px; }
 .cart-link { position: relative; color: var(--ink); display: grid; place-items: center; width: 40px; height: 40px; }
-.cart-link svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.cart-link svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cart-link b { position: absolute; top: 2px; right: 0; background: var(--accent); color: #fff; font-size: 11px; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; }
 .hdr__burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; padding: 10px 8px; }
 .hdr__burger span { display: block; height: 2px; background: var(--ink); margin: 4px 0; }

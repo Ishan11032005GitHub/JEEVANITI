@@ -26,7 +26,7 @@ export default function Layout() {
           <div className="hdr__actions">
             <Link to="/dristi" className="btn btn--ghost btn--sm">Talk to Dristi AI</Link>
             <Link to="/cart" className="cart-link" aria-label={`Cart, ${count} items`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.7-6.8H6.1" /><circle cx="9.5" cy="20" r="1.4" /><circle cx="17" cy="20" r="1.4" /></svg>
               {count > 0 && <b>{count}</b>}
             </Link>
           </div>
