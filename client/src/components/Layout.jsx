@@ -21,7 +21,8 @@ export default function Layout() {
   }, []);
   useEffect(() => {
     setOpen(false);
-    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0);
+    // Every button/link that opens another page glides back to the top instead of jumping.
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 0.9 }); else window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pathname]);
   useMotion(pathname);
 
@@ -50,7 +51,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main><Outlet /></main>
+      <main key={pathname} className="page-enter"><Outlet /></main>
 
       <footer className="ftr" id="contact">
         <div className="wrap ftr__in">

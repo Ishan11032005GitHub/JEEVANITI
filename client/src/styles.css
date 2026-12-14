@@ -280,6 +280,10 @@ button { font: inherit; }
 .hero3d canvas { width: 100% !important; height: 100% !important; display: block; }
 .hero__grid { position: relative; z-index: 1; }
 
+/* page change: new page slides in */
+@keyframes pageIn { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+.page-enter { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
+
 /* hero entrance */
 @keyframes rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pop3d { from { opacity: 0; rotate: x 24deg; translate: 0 40px; scale: .94; } to { opacity: 1; rotate: x 0deg; translate: 0 0; scale: 1; } }
