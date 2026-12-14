@@ -210,11 +210,14 @@ app.post('/api/enquiries', (req, res) => {
 });
 
 // ---------- static ----------
-app.use('/media', express.static(path.join(__dirname, 'media')));
+app.use('/media', express.static(path.join(__dirname, 'media'), { maxAge: '1d' }));
 const dist = path.join(__dirname, '..', 'client', 'dist');
 if (fs.existsSync(dist)) {
-  app.use(express.static(dist));
-  app.get(/^(?!\/api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  // Hashed build files never change -> cache for a year. index.html must always be re-checked,
+  // so a new deploy shows up on the next visit (no stale pages).
+  app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
+  app.use(express.static(dist, { index: false, setHeaders: (res) => res.set('Cache-Control', 'no-cache') }));
+  app.get(/^(?!\/api\/).*/, (_req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(dist, 'index.html')); });
 }
 
 app.use((err, _req, res, _next) => { console.error(err); res.status(500).json({ error: 'Something went wrong' }); });
