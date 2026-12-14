@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import Lenis from 'lenis';
-import 'lenis/dist/lenis.css';
+import { useMotion } from '../lib/motion';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useCart } from '../lib/cart';
 import { DRISHTI_URL } from '../lib/links';
@@ -10,18 +9,8 @@ export default function Layout() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  // Smooth (eased) scrolling for the whole site; skipped when the visitor prefers reduced motion.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: { offset: -80 } });
-    window.__lenis = lenis;
-    let id = requestAnimationFrame(function raf(time) { lenis.raf(time); id = requestAnimationFrame(raf); });
-    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
-  }, []);
-  useEffect(() => {
-    setOpen(false);
-    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0);
-  }, [pathname]);
+  useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
+  useMotion(pathname);
 
   return (
     <>

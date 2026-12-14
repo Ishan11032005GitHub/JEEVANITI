@@ -25,8 +25,7 @@ export default function Astrologers() {
   useEffect(() => {
     const el = matches && document.querySelector('.is-match');
     if (!el) return;
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -(window.innerHeight - el.offsetHeight) / 2 });
-    else el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [matches]);
 
   return (

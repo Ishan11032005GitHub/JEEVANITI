@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CHIPS, TOPICS, findTopic } from '../lib/topics';
+import Hero3D from './Hero3D';
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 
@@ -63,6 +64,7 @@ export default function SearchHero({ introVideo }) {
 
   return (
     <section className={'hero' + (introVideo ? ' hero--split' : '')}>
+      <Hero3D />
       <div className="wrap hero__grid">
       <div className="hero__in">
         <p className="eyebrow">Vedic astrology · Verified astrologers</p>
