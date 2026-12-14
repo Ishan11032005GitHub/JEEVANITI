@@ -13,6 +13,7 @@ export default function SearchHero({ introVideo }) {
   const [photo, setPhoto] = useState(null);
   const recRef = useRef(null);
   const fileRef = useRef(null);
+  const [narrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 480);
 
   const go = (topic, query) => {
     const p = new URLSearchParams();
@@ -72,7 +73,7 @@ export default function SearchHero({ introVideo }) {
           <svg className="search__lead" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input
             type="search" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search"
-            placeholder="e.g. When will I get married?" aria-label="Your question"
+            placeholder={narrow ? 'Ask anything…' : 'e.g. When will I get married?'} aria-label="Your question"
           />
           {SR && (
             <button type="button" className={'icon-btn' + (listening ? ' is-on' : '')} onClick={toggleVoice}

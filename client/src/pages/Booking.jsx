@@ -30,6 +30,7 @@ export default function Booking() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
   const heldRef = useRef(null); // {date}
+  const formRef = useRef(null);
 
   useEffect(() => { if (config && !date) setDate(config.dates[0]); }, [config, date]);
 
@@ -231,7 +232,7 @@ export default function Booking() {
               {!pkg?.is_custom && <div><dt>Time</dt><dd>{mine ? fmtTime(mine) : '—'}</dd></div>}
             </dl>
 
-            <form onSubmit={submit} className="form">
+            <form onSubmit={submit} className="form" ref={formRef}>
               <input required placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Your name" />
               <input required type="tel" placeholder="Phone (WhatsApp)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} aria-label="Phone" />
               {!pkg?.is_custom && <input type="email" placeholder="Email (optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-label="Email" />}
@@ -244,6 +245,20 @@ export default function Booking() {
           </aside>
         </div>
       </div>
+
+      {pkg && (pkg.is_custom || mine) && (
+        <div className="book-bar" role="region" aria-label="Your selection">
+          <div>
+            <b>{pkg.price ? rupees(pkg.price) : 'Custom'}</b>
+            <span>{pkg.is_custom ? 'Custom package' : `${fmtDate(date)} · ${fmtTime(mine)}`}</span>
+          </div>
+          <button type="button" className="btn" onClick={() => {
+            const el = formRef.current;
+            if (window.__lenis) window.__lenis.scrollTo(el, { offset: -90 }); else el.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => el.querySelector('input')?.focus({ preventScroll: true }), 700);
+          }}>Continue</button>
+        </div>
+      )}
     </section>
   );
 }
