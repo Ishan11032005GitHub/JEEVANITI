@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { fmtHour, initials, rupees } from '../lib/api';
 import { useCart } from '../lib/cart';
+import { DRISHTI_URL } from '../lib/links';
 
 export function Avatar({ name, photo, size = 84 }) {
   return photo
@@ -159,8 +160,8 @@ export function DristiCTA() {
       <div className="wrap">
         <div className="cta">
           <h2>Still Not Sure Where to Begin?</h2>
-          <p>Tell Dristi what’s on your mind. It will help you understand your situation and point you to the right astrologer.</p>
-          <Link to="/dristi" className="btn">Talk to Dristi</Link>
+          <p>Tell Drishti what’s on your mind. It will help you understand your situation and point you to the right astrologer.</p>
+          <a href={DRISHTI_URL} target="_blank" rel="noopener" className="btn">Talk to Drishti</a>
         </div>
       </div>
     </section>

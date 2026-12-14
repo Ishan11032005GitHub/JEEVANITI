@@ -3,8 +3,9 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useCart } from '../lib/cart';
+import { DRISHTI_URL } from '../lib/links';
 
-// Brief: no announcement bar; Our Astrologers before products; "Talk to Dristi AI"; no Services in footer.
+// Brief: no announcement bar; Our Astrologers before products; "Talk to Drishti AI"; no Services in footer.
 export default function Layout() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
@@ -34,11 +35,11 @@ export default function Layout() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/astrologers">Our Astrologers</NavLink>
             <NavLink to="/shop">Shop</NavLink>
-            <NavLink to="/dristi" className="nav__dristi">Talk to Dristi AI</NavLink>
+            <a href={DRISHTI_URL} target="_blank" rel="noopener" className="nav__dristi">Talk to Drishti AI</a>
             <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
           </nav>
           <div className="hdr__actions">
-            <Link to="/dristi" className="btn btn--ghost btn--sm hdr__dristi"><span className="hide-sm">Talk to&nbsp;</span>Dristi AI</Link>
+            <a href={DRISHTI_URL} target="_blank" rel="noopener" className="btn btn--ghost btn--sm hdr__dristi"><span className="hide-sm">Talk to&nbsp;</span>Drishti AI</a>
             <Link to="/cart" className="cart-link" aria-label={`Cart, ${count} items`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.7-6.8H6.1" /><circle cx="9.5" cy="20" r="1.4" /><circle cx="17" cy="20" r="1.4" /></svg>
               {count > 0 && <b>{count}</b>}
@@ -59,7 +60,7 @@ export default function Layout() {
             <h4>Explore</h4>
             <Link to="/astrologers">Our Astrologers</Link>
             <Link to="/shop">Shop</Link>
-            <Link to="/dristi">Talk to Dristi AI</Link>
+            <a href={DRISHTI_URL} target="_blank" rel="noopener">Talk to Drishti AI</a>
           </div>
           <div>
             <h4>Contact</h4>

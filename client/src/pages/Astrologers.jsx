@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { AstrologerCard, SectionHead } from '../components/Bits';
 import { useApi } from '../lib/api';
 import { TOPICS } from '../lib/topics';
+import { DRISHTI_URL } from '../lib/links';
 import { useConfig } from '../App';
 
 export default function Astrologers() {
@@ -38,7 +39,7 @@ export default function Astrologers() {
           <div className="notice">
             {q && <p>You asked: <b>“{q}”</b></p>}
             {topic && matches > 0 && <p>Best match for <b>{TOPICS[topic]?.label}</b>: highlighted below.</p>}
-            {(!topic || !matches) && <p>We couldn’t match that to one specialist. Any of our astrologers can help, or <Link to="/dristi">ask Dristi</Link> to narrow it down.</p>}
+            {(!topic || !matches) && <p>We couldn’t match that to one specialist. Any of our astrologers can help, or <a href={DRISHTI_URL} target="_blank" rel="noopener">ask Drishti</a> to narrow it down.</p>}
           </div>
         )}
 
