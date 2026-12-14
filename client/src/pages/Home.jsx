@@ -16,7 +16,7 @@ export default function Home() {
       <SearchHero introVideo={config?.introVideo} />
       <PhotoSlider team={team} />
 
-      <section className="sec sec--cream">
+      <section className="sec sec--cream" id="astrologers">
         <div className="wrap">
           <SectionHead eyebrow="Our astrologers" title="Our Most Loved Astrologers" />
           <div className="grid grid--3">
@@ -26,7 +26,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="kundli">
         <div className="wrap">
           <Link to="/kundli" className="kteaser">
             <div>
@@ -42,7 +42,7 @@ export default function Home() {
 
       <Testimonials data={testi} />
 
-      <section className="sec sec--cream">
+      <section className="sec sec--cream" id="shop">
         <div className="wrap">
           <SectionHead title="Our Bestsellers" />
           <div className="grid grid--4 grid--m2">{(best || []).map((p) => <ProductCard key={p.slug} p={p} />)}</div>

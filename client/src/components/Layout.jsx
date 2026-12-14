@@ -26,21 +26,32 @@ export default function Layout() {
   }, [pathname]);
   useMotion(pathname);
 
+  // On the home page, menu links glide to their section (like Contact). Elsewhere they open the page.
+  const glide = (id) => (e) => {
+    setOpen(false);
+    if (pathname !== '/') return; // normal navigation
+    const el = id ? document.getElementById(id) : null;
+    if (id && !el) return;
+    e.preventDefault();
+    if (window.__lenis) window.__lenis.scrollTo(el || 0, { offset: -72, duration: 1.2 });
+    else window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 72 : 0, behavior: 'smooth' });
+  };
+
   return (
     <>
       <header className="hdr">
         <div className="wrap hdr__in">
-          <Link to="/" className="logo" aria-label="Jeevaniti home">|·जीवननीति·|</Link>
+          <Link to="/" className="logo" aria-label="Jeevaniti home" onClick={glide(null)}>|·जीवननीति·|</Link>
           <button className="hdr__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
           <nav className={'nav' + (open ? ' is-open' : '')} aria-label="Main">
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/astrologers">Our Astrologers</NavLink>
-            <NavLink to="/kundli">3D Kundli</NavLink>
-            <NavLink to="/shop">Shop</NavLink>
+            <NavLink to="/" end onClick={glide(null)}>Home</NavLink>
+            <NavLink to="/astrologers" onClick={glide('astrologers')}>Our Astrologers</NavLink>
+            <NavLink to="/kundli" onClick={glide('kundli')}>3D Kundli</NavLink>
+            <NavLink to="/shop" onClick={glide('shop')}>Shop</NavLink>
             <a href={DRISHTI_URL} target="_blank" rel="noopener" className="nav__dristi">Talk to Drishti AI</a>
-            <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+            <a href="#contact" onClick={(e) => { setOpen(false); const el = document.getElementById('contact'); if (!el) return; e.preventDefault(); if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.2 }); else el.scrollIntoView({ behavior: 'smooth' }); }}>Contact</a>
           </nav>
           <div className="hdr__actions">
             <a href={DRISHTI_URL} target="_blank" rel="noopener" className="btn btn--ghost btn--sm hdr__dristi"><span className="hide-sm">Talk to&nbsp;</span>Drishti AI</a>
@@ -62,9 +73,9 @@ export default function Layout() {
           </div>
           <div>
             <h4>Explore</h4>
-            <Link to="/astrologers">Our Astrologers</Link>
-            <Link to="/kundli">Free 3D Kundli</Link>
-            <Link to="/shop">Shop</Link>
+            <Link to="/astrologers" onClick={glide('astrologers')}>Our Astrologers</Link>
+            <Link to="/kundli" onClick={glide('kundli')}>Free 3D Kundli</Link>
+            <Link to="/shop" onClick={glide('shop')}>Shop</Link>
             <a href={DRISHTI_URL} target="_blank" rel="noopener">Talk to Drishti AI</a>
           </div>
           <div>
