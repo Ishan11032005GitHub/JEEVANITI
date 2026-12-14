@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CHIPS, TOPICS, findTopic } from '../lib/topics';
+
+const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
+
+export default function SearchHero({ introVideo }) {
+  const nav = useNavigate();
+  const [q, setQ] = useState('');
+  const [status, setStatus] = useState('');
+  const [listening, setListening] = useState(false);
+  const [lang, setLang] = useState('en-IN');
+  const [photo, setPhoto] = useState(null);
+  const recRef = useRef(null);
+  const fileRef = useRef(null);
+
+  const go = (topic, query) => {
+    const p = new URLSearchParams();
+    if (topic) p.set('topic', topic);
+    if (query) p.set('q', query);
+    nav('/astrologers?' + p.toString());
+  };
+
+  const search = (text) => {
+    const t = text.trim();
+    if (!t) return;
+    const topic = findTopic(t);
+    setStatus(topic ? `Taking you to our ${TOPICS[topic].label} astrologers…` : 'Finding the right astrologer…');
+    go(topic, t);
+  };
+
+  // ---- voice ----
+  useEffect(() => () => recRef.current?.abort(), []);
+  const toggleVoice = () => {
+    if (listening) { recRef.current?.stop(); return; }
+    const rec = new SR();
+    rec.lang = lang;
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      let text = '';
+      let final = false;
+      for (let i = e.resultIndex; i < e.results.length; i++) { text += e.results[i][0].transcript; if (e.results[i].isFinal) final = true; }
+      setQ(text);
+      if (final) { rec.stop(); search(text); }
+    };
+    rec.onerror = (e) => setStatus(e.error === 'not-allowed' ? 'Microphone access is blocked. Please allow it and try again.' : 'Didn’t catch that. Please try again.');
+    rec.onend = () => setListening(false);
+    recRef.current = rec;
+    try { rec.start(); setListening(true); setStatus('Listening… ask your question'); } catch { setStatus('Voice search could not start.'); }
+  };
+
+  // ---- photo ----
+  const onFile = (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!f.type.startsWith('image/')) { setStatus('Please choose an image file.'); return; }
+    const url = URL.createObjectURL(f);
+    setPhoto(url);
+  };
+  const pickPhotoKind = (topic) => { URL.revokeObjectURL(photo); setPhoto(null); go(topic, ''); };
+
+  return (
+    <section className="hero">
+      <div className="wrap hero__in">
+        <p className="eyebrow">Vedic astrology · Verified astrologers</p>
+        <h1>What would you like guidance on?</h1>
+        <p className="hero__sub">Type, speak or upload a photo. We’ll connect you to the right astrologer.</p>
+
+        <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); search(q); }}>
+          <svg className="search__lead" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input
+            type="search" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search"
+            placeholder="e.g. When will I get married?" aria-label="Your question"
+          />
+          {SR && (
+            <button type="button" className={'icon-btn' + (listening ? ' is-on' : '')} onClick={toggleVoice}
+              aria-label={listening ? 'Stop voice search' : 'Search by voice'} aria-pressed={listening}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            </button>
+          )}
+          <button type="button" className="icon-btn" onClick={() => fileRef.current.click()} aria-label="Search by photo (palm or Kundli)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+          </button>
+          <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
+          <button type="submit" className="btn search__go">Ask</button>
+        </form>
+
+        <div className="hero__meta">
+          <p className="status" role="status" aria-live="polite">{status}</p>
+          {SR && (
+            <label className="lang">Voice:
+              <select value={lang} onChange={(e) => setLang(e.target.value)}>
+                <option value="en-IN">English</option>
+                <option value="hi-IN">हिन्दी</option>
+              </select>
+            </label>
+          )}
+        </div>
+
+        <div className="chips">
+          {CHIPS.map((k) => <button key={k} type="button" className="chip" onClick={() => go(k, '')}>{TOPICS[k].label}</button>)}
+        </div>
+      </div>
+
+      {introVideo && (
+        <div className="wrap">
+          <div className="hero__video">
+            <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevaniti introduction video" />
+          </div>
+        </div>
+      )}
+
+      {photo && (
+        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" onClick={(e) => e.target === e.currentTarget && pickPhotoKind(null)}>
+          <div className="modal__card">
+            <img src={photo} alt="Your upload" />
+            <p id="photo-title" className="modal__title">What is this photo?</p>
+            <button className="opt" onClick={() => pickPhotoKind('palm')} autoFocus>✋ Palm reading</button>
+            <button className="opt" onClick={() => pickPhotoKind('kundli')}>📜 Kundli chart</button>
+            <button className="linkish" onClick={() => { URL.revokeObjectURL(photo); setPhoto(null); }}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

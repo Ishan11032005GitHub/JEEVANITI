@@ -1,0 +1,60 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useCart } from '../lib/cart';
+
+// Brief: no announcement bar; Our Astrologers before products; "Talk to Dristi AI"; no Services in footer.
+export default function Layout() {
+  const { count } = useCart();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
+
+  return (
+    <>
+      <header className="hdr">
+        <div className="wrap hdr__in">
+          <Link to="/" className="logo" aria-label="Jeevaniti home">|·जीवननीति·|</Link>
+          <button className="hdr__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span /><span /><span />
+          </button>
+          <nav className={'nav' + (open ? ' is-open' : '')} aria-label="Main">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/astrologers">Our Astrologers</NavLink>
+            <NavLink to="/shop">Shop</NavLink>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="hdr__actions">
+            <Link to="/dristi" className="btn btn--ghost btn--sm">Talk to Dristi AI</Link>
+            <Link to="/cart" className="cart-link" aria-label={`Cart, ${count} items`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+              {count > 0 && <b>{count}</b>}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main><Outlet /></main>
+
+      <footer className="ftr" id="contact">
+        <div className="wrap ftr__in">
+          <div>
+            <div className="logo logo--light">|·जीवननीति·|</div>
+            <p>Verified Vedic astrologers and natural gemstones. Guidance in plain words.</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <Link to="/astrologers">Our Astrologers</Link>
+            <Link to="/shop">Shop</Link>
+            <Link to="/dristi">Talk to Dristi AI</Link>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <a href="https://wa.me/910000000000">WhatsApp support</a>
+            <a href="mailto:support@jeevaniti.com">support@jeevaniti.com</a>
+          </div>
+        </div>
+        <div className="wrap ftr__base">© {new Date().getFullYear()} Jeevaniti</div>
+      </footer>
+    </>
+  );
+}
