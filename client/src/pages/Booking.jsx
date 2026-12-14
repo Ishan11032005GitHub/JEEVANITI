@@ -254,7 +254,8 @@ export default function Booking() {
           </div>
           <button type="button" className="btn" onClick={() => {
             const el = formRef.current;
-            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+            if (window.__lenis) window.__lenis.scrollTo(el, { offset: -90 });
+            else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
             setTimeout(() => el.querySelector('input')?.focus({ preventScroll: true }), 700);
           }}>Continue</button>
         </div>
