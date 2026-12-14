@@ -26,6 +26,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sec">
+        <div className="wrap">
+          <Link to="/kundli" className="kteaser">
+            <div>
+              <p className="eyebrow">New · Free</p>
+              <h2>Your 3D Kundli</h2>
+              <p className="muted">See the solar system exactly as it was when you were born, and your Lagna, Rashi and Nakshatra in seconds.</p>
+              <span className="btn">Create my 3D Kundli</span>
+            </div>
+            <div className="kteaser__art" aria-hidden="true"><span /><span /><span /><i /></div>
+          </Link>
+        </div>
+      </section>
+
       <Testimonials data={testi} />
 
       <section className="sec sec--cream">

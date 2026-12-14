@@ -60,7 +60,7 @@ export default function SearchHero({ introVideo }) {
     const url = URL.createObjectURL(f);
     setPhoto(url);
   };
-  const pickPhotoKind = (topic) => { URL.revokeObjectURL(photo); setPhoto(null); go(topic, ''); };
+  const pickPhotoKind = (topic) => { URL.revokeObjectURL(photo); setPhoto(null); if (topic === 'kundli') nav('/kundli'); else go(topic, ''); };
 
   return (
     <section className={'hero' + (introVideo ? ' hero--split' : '')}>

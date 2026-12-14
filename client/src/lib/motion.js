@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Elements that rise into view on scroll, and elements that tilt in 3D under the pointer.
-const REVEAL = '.shead, .grid > *, .slider__item, .cta, .notice, .pkg, .book__side, .pdp > *, .done, .cart li, .topic-filter';
+const REVEAL = '.kteaser, .kform, .kres__summary > *, .kres__grid > *, .shead, .grid > *, .slider__item, .cta, .notice, .pkg, .book__side, .pdp > *, .done, .cart li, .topic-filter';
 const TILT = '.astro, .product, .quote, .pkg, .hero__video, .cta, .slider__item';
 
 /** Scroll reveal + 3D pointer tilt for the whole site. Re-scans when the route or content changes. */

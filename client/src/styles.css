@@ -329,6 +329,72 @@ button { font: inherit; }
 .slider__ph { animation: float 6s ease-in-out infinite; }
 .slider__item:nth-child(2n) .slider__ph { animation-delay: -3s; }
 
+
+/* ---------- 3D Kundli ---------- */
+.kform { max-width: 760px; margin: 0 auto 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.kform label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.kform input, .kform select { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: #fff; width: 100%; }
+.kform input:focus, .kform select:focus { outline: none; border-color: var(--gold); }
+.kform__adv { grid-column: 1 / -1; justify-self: start; margin: 0; color: var(--accent); padding: 6px 0; }
+.kform__row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.kform__go, .kform .err, .kform .muted { grid-column: 1 / -1; }
+.kform .muted { margin: 0; }
+.kres__summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.kres__summary div { background: var(--ink); color: #fff; border-radius: 16px; padding: 16px 18px; display: grid; gap: 2px; }
+.kres__summary span { font-size: 13px; color: rgba(255,255,255,.7); } .kres__summary b { font: 22px var(--serif); } .kres__summary em { font-style: normal; color: var(--gold); font-size: 14px; }
+.k3d { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #2a1858, #0f0824 75%); box-shadow: 0 20px 60px rgba(31,18,64,.35); }
+.k3d__canvas { height: min(72vh, 640px); cursor: grab; touch-action: none; }
+.k3d__canvas:active { cursor: grabbing; }
+.k3d__canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+.k3d__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; color: rgba(255,255,255,.7); font-size: 13px; background: linear-gradient(transparent, rgba(0,0,0,.45)); }
+.k3d__bar .chip { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); }
+.k3d__fail { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; padding: 24px; text-align: center; }
+.kres__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; margin-top: 24px; align-items: start; }
+.kres__grid h3 { margin-bottom: 14px; }
+.nchart { width: 100%; max-width: 440px; display: block; margin: 0 auto; }
+.nchart__bg { fill: #FFFBF3; }
+.nchart__lines * { stroke: #C99A3B; stroke-width: 1.6; }
+.nchart__sign { font: 600 13px var(--sans); fill: var(--muted); text-anchor: middle; dominant-baseline: middle; }
+.nchart__lagna { font: 600 11px var(--sans); fill: var(--accent); text-anchor: middle; letter-spacing: .08em; text-transform: uppercase; }
+.nchart__graha { font: 700 15px var(--sans); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #FFFBF3; stroke-width: 3px; }
+.nchart__deg { font-weight: 500; font-size: 11px; fill: var(--muted); }
+.nchart__graha--sm { font-size: 12.5px; } .nchart__graha--sm .nchart__deg { font-size: 9.5px; }
+.ktable-wrap { overflow-x: auto; }
+.ktable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ktable th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 8px 8px; border-bottom: 1px solid var(--line); }
+.ktable td { padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ktable td i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+.ktable__lagna td { font-weight: 700; color: var(--accent); }
+/* home teaser */
+.kteaser { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; text-decoration: none; color: #fff;
+  background: radial-gradient(ellipse at 80% 50%, #3a2470, #1F1240 70%); border-radius: 24px; padding: 40px; overflow: hidden; position: relative; }
+.kteaser h2 { color: #fff; } .kteaser .muted { color: rgba(255,255,255,.75); margin-bottom: 20px; }
+.kteaser__art { position: relative; height: 220px; perspective: 600px; }
+.kteaser__art span, .kteaser__art i { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+.kteaser__art span { border: 1.5px solid rgba(232,184,74,.7); transform-style: preserve-3d; animation: orbitSpin 14s linear infinite; }
+.kteaser__art span:nth-child(1) { width: 120px; height: 120px; margin: -60px; }
+.kteaser__art span:nth-child(2) { width: 180px; height: 180px; margin: -90px; animation-duration: 22s; }
+.kteaser__art span:nth-child(3) { width: 240px; height: 240px; margin: -120px; animation-duration: 34s; border-style: dashed; }
+.kteaser__art span::after { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.kteaser__art span:nth-child(2)::after { background: #d2553a; box-shadow: 0 0 12px #d2553a; }
+.kteaser__art span:nth-child(3)::after { background: #4f8fd8; box-shadow: 0 0 12px #4f8fd8; }
+.kteaser__art i { width: 34px; height: 34px; margin: -17px; background: radial-gradient(circle, #ffd27a, #e08a2e); box-shadow: 0 0 40px 10px rgba(255,170,70,.45); }
+@keyframes orbitSpin { from { transform: rotateX(62deg) rotateZ(0); } to { transform: rotateX(62deg) rotateZ(360deg); } }
+@media (max-width: 989px) {
+  .kres__grid { grid-template-columns: minmax(0, 1fr); }
+  .kteaser { grid-template-columns: 1fr; padding: 28px; } .kteaser__art { height: 180px; order: -1; }
+}
+@media (max-width: 600px) {
+  .kform { grid-template-columns: 1fr; padding: 18px; }
+  .kform__row { grid-template-columns: 1fr 1fr; } .kform__row label:last-child { grid-column: 1 / -1; }
+  .kres__summary { grid-template-columns: 1fr; gap: 10px; }
+  .kres__summary div { padding: 12px 16px; grid-template-columns: 1fr auto; align-items: baseline; }
+  .kres__summary span { grid-column: 1 / -1; } .kres__summary b { font-size: 19px; }
+  .k3d__canvas { height: 62vh; }
+  .k3d__bar span { display: none; }
+  .ktable { font-size: 13px; } .ktable td, .ktable th { padding: 8px 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; translate: none; scale: none; }

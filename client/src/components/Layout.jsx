@@ -37,6 +37,7 @@ export default function Layout() {
           <nav className={'nav' + (open ? ' is-open' : '')} aria-label="Main">
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/astrologers">Our Astrologers</NavLink>
+            <NavLink to="/kundli">3D Kundli</NavLink>
             <NavLink to="/shop">Shop</NavLink>
             <a href={DRISHTI_URL} target="_blank" rel="noopener" className="nav__dristi">Talk to Drishti AI</a>
             <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
@@ -62,6 +63,7 @@ export default function Layout() {
           <div>
             <h4>Explore</h4>
             <Link to="/astrologers">Our Astrologers</Link>
+            <Link to="/kundli">Free 3D Kundli</Link>
             <Link to="/shop">Shop</Link>
             <a href={DRISHTI_URL} target="_blank" rel="noopener">Talk to Drishti AI</a>
           </div>
