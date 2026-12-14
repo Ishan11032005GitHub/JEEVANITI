@@ -61,8 +61,9 @@ export default function SearchHero({ introVideo }) {
   const pickPhotoKind = (topic) => { URL.revokeObjectURL(photo); setPhoto(null); go(topic, ''); };
 
   return (
-    <section className="hero">
-      <div className="wrap hero__in">
+    <section className={'hero' + (introVideo ? ' hero--split' : '')}>
+      <div className="wrap hero__grid">
+      <div className="hero__in">
         <p className="eyebrow">Vedic astrology · Verified astrologers</p>
         <h1>What would you like guidance on?</h1>
         <p className="hero__sub">Type, speak or upload a photo. We’ll connect you to the right astrologer.</p>
@@ -104,12 +105,11 @@ export default function SearchHero({ introVideo }) {
       </div>
 
       {introVideo && (
-        <div className="wrap">
-          <div className="hero__video">
-            <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevaniti introduction video" />
-          </div>
+        <div className="hero__video">
+          <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevaniti introduction video" />
         </div>
       )}
+      </div>
 
       {photo && (
         <div className="modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" onClick={(e) => e.target === e.currentTarget && pickPhotoKind(null)}>
