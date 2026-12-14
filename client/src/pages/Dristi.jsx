@@ -32,7 +32,7 @@ export default function Dristi() {
       <div className="wrap narrow">
         <h1>Talk to Dristi AI <span className="beta">beta</span></h1>
         <p className="muted">Dristi helps you understand your situation and find the right astrologer. It does not replace a consultation.</p>
-        <div className="chat card">
+        <div className="chat card" data-lenis-prevent>
           {msgs.map((m, i) => (
             <div key={i} className={'bubble bubble--' + m.from}>
               <p>{m.text}</p>

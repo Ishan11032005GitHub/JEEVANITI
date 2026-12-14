@@ -57,7 +57,8 @@ const badRequest = (res, error, code = 400) => res.status(code).json({ error });
 
 // ---------- content ----------
 app.get('/api/config', (_req, res) => {
-  const introVideo = fs.existsSync(path.join(__dirname, 'media', 'intro.mp4')) ? '/media/intro.mp4' : null;
+  // INTRO_VIDEO_URL (e.g. a CDN link) wins; otherwise server/media/intro.mp4 if present.
+  const introVideo = process.env.INTRO_VIDEO_URL || (fs.existsSync(path.join(__dirname, 'media', 'intro.mp4')) ? '/media/intro.mp4' : null);
   res.json({
     blockStarts: config.blockStarts, blockHours: config.blockHours, slotMinutes: config.slotMinutes,
     dates: bookableDates(), holdSeconds: config.holdSeconds, verifiedLabel: config.verifiedLabel, introVideo,

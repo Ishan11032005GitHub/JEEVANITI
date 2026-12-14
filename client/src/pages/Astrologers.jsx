@@ -22,7 +22,10 @@ export default function Astrologers() {
 
   const matches = sorted.filter((x) => x.match).length;
   useEffect(() => {
-    if (matches) document.querySelector('.is-match')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const el = matches && document.querySelector('.is-match');
+    if (!el) return;
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -(window.innerHeight - el.offsetHeight) / 2 });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [matches]);
 
   return (
