@@ -1,36 +1,64 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SectionHead } from '../components/Bits';
 import NorthChart from '../components/NorthChart';
-import { PLACES, RASHIS, computeKundli, fmtDeg } from '../lib/kundli';
+import { PLACES, RASHIS, computeKundli, fmtDeg, searchPlaces, tzOffsetMinutes } from '../lib/kundli';
 
 const Kundli3D = lazy(() => import('../components/Kundli3D'));
 
-const tzLabel = (m) => `UTC${m >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(m) / 60)).padStart(2, '0')}:${String(Math.abs(m) % 60).padStart(2, '0')}`;
-const TZS = [-480, -420, -360, -300, -240, -180, 0, 60, 120, 180, 210, 240, 270, 300, 330, 345, 360, 390, 420, 480, 540, 570, 600];
+const DELHI = { label: 'Delhi', detail: 'India', lat: 28.6139, lon: 77.209, fixedTz: 330 };
 
 export default function Kundli() {
-  const [f, setF] = useState({ name: '', date: '', time: '', place: 'Delhi', lat: 28.6139, lon: 77.209, tz: 330 });
-  const [adv, setAdv] = useState(false);
+  const [f, setF] = useState({ name: '', date: '', time: '', placeText: 'Delhi' });
+  const [place, setPlace] = useState(DELHI);
+  const [sugs, setSugs] = useState([]);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
   const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
   const [k, setK] = useState(null);
+  const ctrl = useRef(null);
 
-  const pickPlace = (name) => {
-    const p = PLACES.find((x) => x[0].toLowerCase() === name.trim().toLowerCase());
-    setF((cur) => (p ? { ...cur, place: p[0], lat: p[1], lon: p[2], tz: p[3] } : { ...cur, place: name }));
-    if (!p && name.trim()) setAdv(true);
+  // Suggestions as the visitor types the city
+  useEffect(() => {
+    const q = f.placeText;
+    if (place && q === place.label) { setSugs([]); return undefined; }
+    if (q.trim().length < 2) { setSugs([]); return undefined; }
+    const t = setTimeout(async () => {
+      ctrl.current?.abort(); ctrl.current = new AbortController();
+      const list = await searchPlaces(q, ctrl.current.signal);
+      setSugs(list); setActive(list.length ? 0 : -1); setOpen(true);
+    }, 220);
+    return () => clearTimeout(t);
+  }, [f.placeText, place]);
+
+  const choose = (p) => { setPlace(p); setF((cur) => ({ ...cur, placeText: p.label })); setSugs([]); setOpen(false); setErr(''); };
+  const onPlaceKey = (e) => {
+    if (!open || !sugs.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((i) => (i + 1) % sugs.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((i) => (i - 1 + sugs.length) % sugs.length); }
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(sugs[active]); }
+    else if (e.key === 'Escape') setOpen(false);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setErr('');
     if (!f.date || !f.time) { setErr('Please enter your birth date and time.'); return; }
-    const lat = Number(f.lat); const lon = Number(f.lon);
-    if (!(lat >= -66 && lat <= 66) || !(lon >= -180 && lon <= 180)) { setErr('Please check the latitude and longitude.'); return; }
     const [y] = f.date.split('-').map(Number);
     if (y < 1800 || y > 2100) { setErr('Please enter a year between 1800 and 2100.'); return; }
+    let p = place && f.placeText === place.label ? place : null;
+    if (!p) { // typed but not picked: take the best match
+      setBusy(true);
+      const list = await searchPlaces(f.placeText).catch(() => []);
+      setBusy(false);
+      if (!list.length) { setErr('We couldn’t find that place. Try the nearest town or city.'); return; }
+      p = list[0]; choose(p);
+    }
+    if (Math.abs(p.lat) > 66) { setErr('Kundli houses can’t be calculated this close to the poles.'); return; }
     try {
-      setK(computeKundli({ date: f.date, time: f.time, tzMinutes: Number(f.tz), lat, lon }));
+      const tz = p.timezone ? tzOffsetMinutes(p.timezone, f.date, f.time) : p.fixedTz;
+      setK(computeKundli({ date: f.date, time: f.time, tzMinutes: tz, lat: p.lat, lon: p.lon }));
       setTimeout(() => {
         const el = document.getElementById('kundli-result');
         if (!el) return;
@@ -61,27 +89,30 @@ export default function Kundli() {
           <label>Time of birth
             <input type="time" required value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} />
           </label>
-          <label>Place of birth
-            <input list="kplaces" value={f.place} onChange={(e) => pickPlace(e.target.value)} placeholder="Start typing a city" />
-            <datalist id="kplaces">{PLACES.map((p) => <option key={p[0]} value={p[0]} />)}</datalist>
-          </label>
-          <button type="button" className="linkish kform__adv" onClick={() => setAdv(!adv)} aria-expanded={adv}>
-            {adv ? 'Hide' : 'City not listed? Enter'} latitude, longitude & time zone
-          </button>
-          {adv && (
-            <div className="kform__row">
-              <label>Latitude<input inputMode="decimal" value={f.lat} onChange={(e) => setF({ ...f, lat: e.target.value })} /></label>
-              <label>Longitude<input inputMode="decimal" value={f.lon} onChange={(e) => setF({ ...f, lon: e.target.value })} /></label>
-              <label>Time zone
-                <select value={f.tz} onChange={(e) => setF({ ...f, tz: Number(e.target.value) })}>
-                  {TZS.map((m) => <option key={m} value={m}>{tzLabel(m)}{m === 330 ? ' (India)' : ''}</option>)}
-                </select>
-              </label>
-            </div>
-          )}
-          <button className="btn kform__go">Create my 3D Kundli</button>
+          <div className="kplace">
+            <label htmlFor="kplace-input">Place of birth</label>
+            <input id="kplace-input" value={f.placeText} autoComplete="off" placeholder="Type your birth town or city"
+              role="combobox" aria-expanded={open && sugs.length > 0} aria-controls="kplace-list" aria-autocomplete="list"
+              aria-activedescendant={active >= 0 ? `kplace-${active}` : undefined}
+              onChange={(e) => { setF({ ...f, placeText: e.target.value }); setPlace(null); }}
+              onKeyDown={onPlaceKey} onFocus={() => sugs.length && setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+            {open && sugs.length > 0 && (
+              <ul className="kplace__list" id="kplace-list" role="listbox" data-lenis-prevent>
+                {sugs.map((s, i) => (
+                  <li key={`${s.label}-${s.lat}`} id={`kplace-${i}`} role="option" aria-selected={i === active}
+                    className={i === active ? 'is-on' : ''} onMouseDown={(e) => { e.preventDefault(); choose(s); }}>
+                    <b>{s.label}</b>{s.detail && <span>{s.detail}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {place && f.placeText === place.label && (
+              <small className="kplace__picked">✓ {place.label}{place.detail ? `, ${place.detail}` : ''}</small>
+            )}
+          </div>
+          <button className="btn kform__go" disabled={busy}>{busy ? 'Finding your place…' : 'Create my 3D Kundli'}</button>
           <p className="err" role="status" aria-live="polite">{err}</p>
-          <p className="muted small">Calculated in your browser. Your birth details are not sent or stored.</p>
+          <p className="muted small">Your chart is calculated in your browser. Your birth date and time are never sent or stored; only the town name is looked up.</p>
         </form>
 
         {k && (

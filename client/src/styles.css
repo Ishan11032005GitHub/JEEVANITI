@@ -443,6 +443,12 @@ button { font: inherit; }
 .kform label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
 .kform input, .kform select { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: #fff; width: 100%; }
 .kform input:focus, .kform select:focus { outline: none; border-color: var(--gold); }
+.kplace { position: relative; display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.kplace__list { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; margin: 6px 0 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgba(46,26,92,.16); max-height: 300px; overflow-y: auto; }
+.kplace__list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; display: grid; font-weight: 400; }
+.kplace__list li b { font-weight: 600; } .kplace__list li span { font-size: 13px; color: var(--muted); }
+.kplace__list li.is-on, .kplace__list li:hover { background: var(--cream); }
+.kplace__picked { color: var(--green); font-weight: 500; }
 .kform__adv { grid-column: 1 / -1; justify-self: start; margin: 0; color: var(--accent); padding: 6px 0; }
 .kform__row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .kform__go, .kform .err, .kform .muted { grid-column: 1 / -1; }

@@ -128,3 +128,37 @@ export const PLACES = [
   ['Shimla', 31.1048, 77.1734, 330], ['Kathmandu', 27.7172, 85.324, 345], ['Dubai', 25.2048, 55.2708, 240],
   ['London', 51.5074, -0.1278, 0], ['New York', 40.7128, -74.006, -300], ['Singapore', 1.3521, 103.8198, 480],
 ];
+
+// ---------- place lookup (no latitude/longitude typing needed) ----------
+/** UTC offset in minutes for an IANA time zone at a local date+time (handles historical rules & DST). */
+export function tzOffsetMinutes(timeZone, date, time) {
+  const [y, m, d] = date.split('-').map(Number);
+  const [hh, mm] = time.split(':').map(Number);
+  const asUTC = Date.UTC(y, m - 1, d, hh, mm);
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const offsetAt = (ms) => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+    return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - ms) / 60000;
+  };
+  let off = offsetAt(asUTC);
+  off = offsetAt(asUTC - off * 60000); // second pass settles DST edges
+  return Math.round(off);
+}
+
+/** Built-in cities first (instant), then a worldwide lookup (Open-Meteo geocoding, free, no key). */
+export async function searchPlaces(q, signal) {
+  const query = q.trim().toLowerCase();
+  if (query.length < 2) return [];
+  const local = PLACES.filter((p) => p[0].toLowerCase().startsWith(query)).slice(0, 5)
+    .map((p) => ({ label: p[0], detail: p[3] === 330 ? 'India' : '', lat: p[1], lon: p[2], fixedTz: p[3] }));
+  let remote = [];
+  try {
+    const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q.trim())}&count=7&language=en&format=json`, { signal });
+    const j = await r.json();
+    remote = (j.results || []).filter((x) => x.timezone).map((x) => ({
+      label: x.name, detail: [x.admin1, x.country].filter(Boolean).join(', '), lat: x.latitude, lon: x.longitude, timezone: x.timezone,
+    }));
+  } catch { /* offline: built-in list still works */ }
+  const seen = new Set(local.map((p) => p.label.toLowerCase()));
+  return [...local, ...remote.filter((p) => !(seen.has(p.label.toLowerCase()) && p.detail.includes('India')))].slice(0, 8);
+}
