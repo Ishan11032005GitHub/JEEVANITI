@@ -3,7 +3,7 @@ export const TOPICS = {
   marriage: { label: 'Marriage', keywords: 'marriage, marry, married, wedding, shaadi, shadi, vivah, vivaah, rishta, manglik, mangal dosh, spouse, husband, wife, pati, patni, divorce, talaq, in-laws, sasural, matchmaking, शादी, विवाह, रिश्ता, पति, पत्नी, तलाक, मांगलिक' },
   love: { label: 'Relationship', keywords: 'love, relationship, girlfriend, boyfriend, gf, bf, breakup, break up, partner, my ex, crush, affair, extramarital, cheating, pyaar, pyar, prem, ishq, compatibility, प्यार, प्रेम, रिलेशनशिप, ब्रेकअप' },
   career: { label: 'Career', keywords: 'career, job, naukri, promotion, salary, interview, profession, work, office, boss, government job, sarkari, नौकरी, करियर' },
-  business: { label: 'Business', keywords: 'business, vyapar, startup, money, finance, loan, profit, loss, investment, partnership, व्यापार, बिज़नेस, पैसा' },
+  business: { label: 'Business', keywords: 'business, vyapar, startup, money, finance, financial, hardship, debt, poverty, broke, arthik, paise, kharcha, karz, karza, income, wealth, dhan, aarthik, loan, profit, loss, investment, partnership, व्यापार, बिज़नेस, पैसा' },
   study: { label: 'Study', keywords: 'study, studies, exam, education, college, university, school, admission, result, marks, padhai, upsc, neet, jee, abroad, पढ़ाई, परीक्षा, शिक्षा' },
   health: { label: 'Health', keywords: 'health, illness, disease, sick, hospital, surgery, recovery, sehat, swasthya, bimari, स्वास्थ्य, बीमारी, सेहत' },
   family: { label: 'Family Issues', keywords: 'family, parents, mother, father, son, daughter, child, children, santan, gharelu, kalesh, jhagda, siblings, brother, sister, परिवार, संतान, झगड़ा' },

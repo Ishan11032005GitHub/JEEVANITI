@@ -20,12 +20,12 @@ export function SectionHead({ eyebrow, title, sub }) {
   );
 }
 
-export function AstrologerCard({ a, config, highlight }) {
+export function AstrologerCard({ a, config, highlight, badge = 'Best match' }) {
   const blocks = config?.blockStarts || [];
   const hours = config?.blockHours || 4;
   return (
     <article className={'card astro' + (highlight ? ' is-match' : '')} id={a.slug}>
-      {highlight && <span className="match-badge">Best match</span>}
+      {highlight && <span className="match-badge">{badge}</span>}
       <div className="astro__top">
         <Avatar name={a.name} photo={a.photo} />
         <div>
