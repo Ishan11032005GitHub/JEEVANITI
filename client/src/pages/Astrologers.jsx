@@ -53,7 +53,7 @@ export default function Astrologers() {
 
         <div className="topic-filter">
           <Link to="/astrologers" className={'chip' + (!explicit && !topic ? ' is-on' : '')}>All</Link>
-          {['marriage', 'love', 'career', 'business', 'study', 'health', 'family', 'land', 'vastu'].map((k) => (
+          {['marriage', 'love', 'career', 'business', 'study', 'health', 'family', 'land', 'vastu', 'kundli'].map((k) => (
             <Link key={k} to={`/astrologers?topic=${k}`} className={'chip' + (topic === k ? ' is-on' : '')}>{TOPICS[k].label}</Link>
           ))}
         </div>
