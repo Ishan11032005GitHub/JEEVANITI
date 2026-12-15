@@ -4,7 +4,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 // Elements that rise into view on scroll, and elements that tilt in 3D under the pointer.
 const REVEAL = '.trust, .feature-quote, .testi__cta, .kteaser, .kform, .kres__summary > *, .kres__grid > *, .shead, .grid > *, .slider__item, .cta, .notice, .pkg, .book__side, .pdp > *, .done, .cart li, .topic-filter';
-const TILT = '.feature-quote, .astro, .product, .quote, .pkg, .hero__video, .cta, .slider__item';
+const TILT = '.feature-quote, .astro, .product, .quote, .pkg, .hero__stage, .cta, .slider__item';
 
 /** Scroll reveal + 3D pointer tilt for the whole site. Re-scans when the route or content changes. */
 export function useMotion(pathname) {

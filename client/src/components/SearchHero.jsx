@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CHIPS, TOPICS, findTopic } from '../lib/topics';
 import Hero3D from './Hero3D';
 
@@ -64,11 +64,13 @@ export default function SearchHero({ introVideo }) {
 
   return (
     <section className={'hero' + (introVideo ? ' hero--split' : '')}>
+      <div className="hero__aurora" aria-hidden="true"><i /><i /><i /></div>
+      <Mandala />
       <Hero3D />
       <div className="wrap hero__grid">
       <div className="hero__in">
-        <p className="eyebrow">Vedic astrology · Verified astrologers</p>
-        <h1>What would you like guidance on?</h1>
+        <p className="hero__badge"><span className="hero__badge-dot" />Vedic astrology · 50+ verified astrologers</p>
+        <h1>What would you like <em>guidance</em> on?</h1>
         <p className="hero__sub">Type, speak or upload a photo. We’ll connect you to the right astrologer.</p>
 
         <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); search(q); }}>
@@ -105,11 +107,22 @@ export default function SearchHero({ introVideo }) {
         <div className="chips">
           {CHIPS.map((k) => <button key={k} type="button" className="chip" onClick={() => go(k, '')}>{TOPICS[k].label}</button>)}
         </div>
+
+        <div className="hero__trust">
+          <span className="hero__faces" aria-hidden="true"><i>M</i><i>D</i><i>M</i></span>
+          <span><b>4,500+</b> happy customers</span>
+          <span className="hero__sep" aria-hidden="true">·</span>
+          <span><b>24×7</b> WhatsApp support</span>
+        </div>
       </div>
 
       {introVideo && (
-        <div className="hero__video">
-          <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevan Niti introduction video" />
+        <div className="hero__stage">
+          <div className="hero__video">
+            <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevan Niti introduction video" />
+          </div>
+          <span className="float-badge float-badge--tl" aria-hidden="true">✓ Verified by Jeevan Niti</span>
+          <Link to="/kundli" className="float-badge float-badge--br">✦ Free 3D Kundli →</Link>
         </div>
       )}
       </div>
@@ -126,5 +139,26 @@ export default function SearchHero({ introVideo }) {
         </div>
       )}
     </section>
+  );
+}
+
+// Slowly turning line mandala behind the headline (pure SVG).
+function Mandala() {
+  const petals = Array.from({ length: 24 }, (_, i) => i * 15);
+  return (
+    <svg className="hero__mandala" viewBox="-200 -200 400 400" aria-hidden="true">
+      <g className="hero__mandala-spin">
+        {[190, 160, 120, 84, 46].map((r) => <circle key={r} r={r} />)}
+        {petals.map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d="M0 -160 C 18 -132, 18 -104, 0 -84 C -18 -104, -18 -132, 0 -160 Z" />
+            <line y1="-84" y2="-46" />
+          </g>
+        ))}
+        {petals.filter((_, i) => i % 2).map((a) => (
+          <path key={`s${a}`} transform={`rotate(${a})`} d="M0 -120 L 9 -100 L 0 -84 L -9 -100 Z" />
+        ))}
+      </g>
+    </svg>
   );
 }
