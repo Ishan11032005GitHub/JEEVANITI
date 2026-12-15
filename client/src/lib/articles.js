@@ -1,0 +1,46 @@
+// Library articles. Plain-language guides by the Jeevan Niti editorial desk.
+export const ARTICLES = [
+  {
+    slug: 'reading-your-kundli-for-the-first-time',
+    title: 'Reading your Kundli for the first time',
+    category: 'Kundli basics',
+    minutes: 4,
+    excerpt: 'Lagna, Rashi and Nakshatra: the three things on the first page of your birth chart, explained simply.',
+    body: [
+      ['p', 'A Kundli is a map of the sky at the moment you were born, drawn from where you were born. It can look like a puzzle of boxes and abbreviations, but three items do most of the work when you start out.'],
+      ['h', '1. Lagna (Ascendant)'],
+      ['p', 'The Lagna is the zodiac sign rising on the eastern horizon at your birth time. It changes roughly every two hours, which is why an accurate birth time matters. The Lagna sets the first house of the chart, and every other house is counted from it. Astrologers read it as your temperament, body and general approach to life.'],
+      ['h', '2. Rashi (Moon sign)'],
+      ['p', 'Your Rashi is the sign the Moon was in. In Vedic astrology this is the sign used for daily and monthly horoscopes, and it speaks to your mind and emotions. The Moon changes sign about every two and a half days, so people born close together often share a Rashi.'],
+      ['h', '3. Nakshatra (lunar mansion)'],
+      ['p', 'The sky is also divided into 27 Nakshatras. The one holding your Moon is your birth Nakshatra, and its quarter (pada) is often used to choose the first syllable of a name. Your Nakshatra also starts the Vimshottari Dasha, the timeline of planetary periods astrologers use for timing.'],
+      ['h', 'Reading the North Indian chart'],
+      ['p', 'In the North Indian style the houses stay fixed: the top diamond is always the first house (Lagna). The number in each box is the sign, where 1 is Mesh (Aries) and 12 is Meen (Pisces). Planet abbreviations inside a box show which house and sign each planet occupies.'],
+      ['h', 'Where to go next'],
+      ['p', 'These three points give a first picture, not a full reading. Planet strength, aspects, dashas and divisional charts all change the meaning. Use the free 3D Kundli to see your own chart, and bring specific questions to a verified astrologer.'],
+    ],
+  },
+  {
+    slug: 'choosing-a-gemstone-what-to-know',
+    title: 'Choosing a gemstone: what to know before you buy',
+    category: 'Gemstones',
+    minutes: 4,
+    excerpt: 'Why the chart comes first, what a lab certificate should show, and how to look after your stone.',
+    body: [
+      ['p', 'Gemstones are among the most asked-about remedies in Vedic astrology. They can also be expensive, so it is worth knowing a few things before you pay for one.'],
+      ['h', 'The chart comes first'],
+      ['p', 'A stone strengthens the planet it belongs to, such as blue sapphire for Saturn or ruby for the Sun. Strengthening the wrong planet in your chart can do more harm than good. That is why a gemstone should follow a chart reading, not a sales pitch, and why we will tell you when a stone is not needed.'],
+      ['h', 'What a lab certificate should include'],
+      ['list', [
+        'The name of an independent gem-testing laboratory and a report number you can verify.',
+        'Weight in carats (and ratti, if you prefer), measurements and shape.',
+        'Whether the stone is natural, and any treatment such as heating or filling.',
+        'A photo of the stone that matches the one you receive.',
+      ]],
+      ['h', 'Weight, metal and wearing'],
+      ['p', 'Your astrologer will usually suggest a weight, the metal, the finger and an auspicious day and time to wear it. Follow that advice rather than general rules found online, because it depends on your chart.'],
+      ['h', 'Caring for your stone'],
+      ['p', 'Clean it with lukewarm water and a soft brush, keep it away from harsh chemicals, and take it off for heavy work. Store it on its own so harder stones do not scratch it. If it cracks or the setting loosens, have it checked by a jeweller.'],
+    ],
+  },
+];

@@ -80,6 +80,12 @@ export default function SearchHero({ introVideo }) {
             placeholder={narrow ? 'Ask anything…' : 'e.g. When will I get married?'} aria-label="Your question"
           />
           {SR && (
+            <button type="button" className="lang-toggle" onClick={() => setLang(lang === 'en-IN' ? 'hi-IN' : 'en-IN')}
+              aria-label={`Voice language: ${lang === 'en-IN' ? 'English' : 'Hindi'}. Tap to switch.`} title="Voice language">
+              <span className={lang === 'en-IN' ? 'is-on' : ''}>EN</span><span className={lang === 'hi-IN' ? 'is-on' : ''}>हि</span>
+            </button>
+          )}
+          {SR && (
             <button type="button" className={'icon-btn' + (listening ? ' is-on' : '')} onClick={toggleVoice}
               aria-label={listening ? 'Stop voice search' : 'Search by voice'} aria-pressed={listening}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
@@ -94,14 +100,6 @@ export default function SearchHero({ introVideo }) {
 
         <div className="hero__meta">
           <p className="status" role="status" aria-live="polite">{status}</p>
-          {SR && (
-            <label className="lang">Voice:
-              <select value={lang} onChange={(e) => setLang(e.target.value)}>
-                <option value="en-IN">English</option>
-                <option value="hi-IN">हिन्दी</option>
-              </select>
-            </label>
-          )}
         </div>
 
         <div className="chips">

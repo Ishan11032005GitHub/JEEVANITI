@@ -6,6 +6,8 @@ import Astrologers from './pages/Astrologers';
 import Booking from './pages/Booking';
 import { Cart, Product, Shop } from './pages/Shop';
 import Dristi from './pages/Dristi';
+import OurStory from './pages/OurStory';
+import { Article, Library } from './pages/Library';
 const Kundli = lazy(() => import('./pages/Kundli')); // loads its astronomy code only when opened
 import { useApi } from './lib/api';
 
@@ -24,6 +26,9 @@ export default function App() {
           <Route path="shop" element={<Shop />} />
           <Route path="product/:slug" element={<Product />} />
           <Route path="cart" element={<Cart />} />
+          <Route path="our-story" element={<OurStory />} />
+          <Route path="library" element={<Library />} />
+          <Route path="library/:slug" element={<Article />} />
           <Route path="dristi" element={<Dristi />} />
           <Route path="kundli" element={<Suspense fallback={<section className="sec"><div className="wrap"><p className="muted">Loading…</p></div></section>}><Kundli /></Suspense>} />
           <Route path="*" element={<section className="sec"><div className="wrap"><h1>Page not found</h1><Link to="/">Go home</Link></div></section>} />

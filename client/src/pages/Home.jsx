@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import SearchHero from '../components/SearchHero';
-import { AstrologerCard, DristiCTA, PhotoSlider, ProductCard, SectionHead, Testimonials } from '../components/Bits';
+import { AstrologerCard, DristiCTA, PhotoSlider, ProductCard, Rail, SectionHead, Testimonials } from '../components/Bits';
 import { useApi } from '../lib/api';
 import { useConfig } from '../App';
 
 export default function Home() {
   const config = useConfig();
-  const [astros] = useApi('/astrologers?featured=1');
+  const [astros] = useApi('/astrologers');
   const [team] = useApi('/team');
   const [testi] = useApi('/testimonials');
   const [best] = useApi('/products?bestseller=1');
@@ -19,9 +19,9 @@ export default function Home() {
       <section className="sec sec--cream" id="astrologers">
         <div className="wrap">
           <SectionHead eyebrow="Our astrologers" title="Our Most Loved Astrologers" />
-          <div className="grid grid--3">
-            {(astros || []).slice(0, 3).map((a) => <AstrologerCard key={a.slug} a={a} config={config} />)}
-          </div>
+          <Rail label="Our most loved astrologers">
+            {(astros || []).map((a) => <div className="rail__item" key={a.slug}><AstrologerCard a={a} config={config} /></div>)}
+          </Rail>
           <p className="center mt"><Link to="/astrologers" className="btn btn--ghost">See all astrologers</Link></p>
         </div>
       </section>

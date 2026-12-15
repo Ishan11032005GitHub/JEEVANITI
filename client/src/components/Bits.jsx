@@ -183,9 +183,6 @@ function ReviewCard({ t }) {
 export function Testimonials({ data }) {
   if (!data) return null;
   const quotes = data.quotes || [];
-  const [featured, ...rest] = quotes;
-  const half = Math.ceil(rest.length / 2);
-  const rows = [rest.slice(0, half), rest.slice(half)].filter((r) => r.length);
   return (
     <section className="sec testi" id="reviews">
       <div className="wrap">
@@ -196,18 +193,6 @@ export function Testimonials({ data }) {
             <div key={x.label} className="trust__item">{x.text ? <b>{x.text}</b> : <CountUp to={x.n} suffix={x.suffix} />}<span>{x.label}</span></div>
           ))}
         </div>
-
-        {featured && (
-          <figure className="feature-quote">
-            <div className="feature-quote__mark" aria-hidden="true">“</div>
-            <Stars n={featured.rating || 5} />
-            <blockquote>{featured.text}</blockquote>
-            <figcaption>
-              <Avatar name={featured.name} size={52} />
-              <div><b>{featured.name}</b><span>{featured.place}{featured.topic ? ` · ${featured.topic}` : ''}</span></div>
-            </figcaption>
-          </figure>
-        )}
 
         {data.videos.length > 0 && (
           <div className="grid grid--4 testi-videos">
@@ -221,20 +206,20 @@ export function Testimonials({ data }) {
         )}
       </div>
 
-      {/* Two rows of reviews drifting in opposite directions (swipeable on phones) */}
-      <div className="marquee" aria-label="Customer reviews">
-        {rows.map((row, r) => (
-          <div key={r} className={'marquee__row' + (r ? ' marquee__row--rev' : '')}>
+      {/* One row of reviews drifting sideways (swipeable on phones) */}
+      {quotes.length > 0 && (
+        <div className="marquee" aria-label="Customer reviews">
+          <div className="marquee__row">
             <div className="marquee__track">
-              {[...row, ...row].map((t, i) => (
-                <div key={`${t.id}-${i}`} className="marquee__item" aria-hidden={i >= row.length ? 'true' : undefined}>
+              {[...quotes, ...quotes].map((t, i) => (
+                <div key={`${t.id}-${i}`} className="marquee__item" aria-hidden={i >= quotes.length ? 'true' : undefined}>
                   <ReviewCard t={t} />
                 </div>
               ))}
             </div>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
       <div className="wrap testi__cta">
         <Link to="/astrologers" className="btn">Talk to a verified astrologer</Link>
@@ -255,5 +240,35 @@ export function DristiCTA() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Horizontal, swipeable rail with arrows; cards snap into place. */
+export function Rail({ children, label }) {
+  const ref = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => {
+    const el = ref.current; if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(() => { update(); const el = ref.current; const ro = new ResizeObserver(update); if (el) ro.observe(el); return () => ro.disconnect(); }, [children]);
+  const step = (dir) => () => {
+    const el = ref.current; const card = el?.firstElementChild;
+    if (!card) return;
+    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + 20), behavior: 'smooth' });
+  };
+  const scrollable = !(edge.start && edge.end);
+  return (
+    <div className="rail">
+      <div className="rail__track" ref={ref} onScroll={update} role="region" aria-label={label} tabIndex={0} data-lenis-prevent-horizontal>
+        {children}
+      </div>
+      {scrollable && (
+        <div className="rail__nav">
+          <button type="button" className="rail__btn" onClick={step(-1)} disabled={edge.start} aria-label="Previous">‹</button>
+          <button type="button" className="rail__btn" onClick={step(1)} disabled={edge.end} aria-label="Next">›</button>
+        </div>
+      )}
+    </div>
   );
 }
