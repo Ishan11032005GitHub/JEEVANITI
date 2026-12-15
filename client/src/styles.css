@@ -330,6 +330,49 @@ button { font: inherit; }
 .slider__item:nth-child(2n) .slider__ph { animation-delay: -3s; }
 
 
+
+/* ---------- testimonials (trust) ---------- */
+.testi { background: linear-gradient(180deg, #fff, var(--bg)); overflow: hidden; }
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--ink); color: #fff; border-radius: 22px; padding: 26px 8px; margin: 0 auto 36px; max-width: 980px; box-shadow: 0 18px 40px rgba(31,18,64,.25); }
+.trust__item { text-align: center; padding: 4px 12px; border-left: 1px solid rgba(255,255,255,.12); display: grid; gap: 4px; }
+.trust__item:first-child { border-left: 0; }
+.trust__item b { font: 36px/1 var(--serif); color: var(--gold); }
+.trust__item span { font-size: 14px; color: rgba(255,255,255,.8); }
+.feature-quote { position: relative; margin: 0 auto 40px; max-width: 860px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 44px 40px 32px; box-shadow: 0 14px 40px rgba(46,26,92,.08); }
+.feature-quote__mark { position: absolute; top: -34px; left: 50%; translate: -50% 0; width: 68px; height: 68px; border-radius: 50%; background: var(--accent); color: #fff; font: 64px/1.15 var(--serif); box-shadow: 0 10px 24px rgba(217,105,42,.35); }
+.feature-quote blockquote { margin: 14px 0 22px; font: 26px/1.45 var(--serif); color: var(--ink); }
+.feature-quote figcaption { display: inline-flex; align-items: center; gap: 12px; text-align: left; }
+.feature-quote figcaption b { display: block; } .feature-quote figcaption span { color: var(--muted); font-size: 14px; }
+.stars { color: #d9cfe6; letter-spacing: 2px; font-size: 16px; } .stars .on { color: var(--gold); }
+.feature-quote .stars { font-size: 22px; }
+.marquee { display: grid; gap: 18px; padding: 8px 0 6px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee__row { overflow: hidden; }
+.marquee__track { display: flex; gap: 18px; width: max-content; animation: marquee 48s linear infinite; padding: 6px 0 14px; }
+.marquee__row--rev .marquee__track { animation-direction: reverse; animation-duration: 56s; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 9px)); } }
+.marquee__item { width: 360px; flex: none; }
+.rcard { margin: 0; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(46,26,92,.06); }
+.rcard__top { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.rcard__top .avatar { grid-row: span 2; }
+.rcard figcaption b { display: block; font-size: 15px; } .rcard figcaption span { font-size: 13px; color: var(--muted); }
+.rcard__top .stars { grid-column: 2; font-size: 14px; }
+.rcard blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); flex: 1; }
+.rcard__tag { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent); background: #FBEDE3; border-radius: 999px; padding: 4px 10px; }
+.testi__cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+@media (max-width: 989px) { .trust { grid-template-columns: repeat(2, 1fr); row-gap: 20px; } .trust__item:nth-child(3) { border-left: 0; } }
+@media (max-width: 600px) {
+  .trust { border-radius: 18px; padding: 20px 4px; margin-bottom: 44px; } .trust__item b { font-size: 28px; } .trust__item span { font-size: 12.5px; }
+  .feature-quote { padding: 42px 20px 24px; border-radius: 20px; } .feature-quote blockquote { font-size: 20px; }
+  .marquee { mask-image: none; }
+  .marquee__row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 16px; }
+  .marquee__row::-webkit-scrollbar { display: none; }
+  .marquee__track { animation: none; }
+  .marquee__item { width: 82vw; scroll-snap-align: center; }
+  .marquee__item[aria-hidden="true"] { display: none; }
+  .testi__cta .btn { width: 100%; }
+}
+
 /* ---------- 3D Kundli ---------- */
 .kform { max-width: 760px; margin: 0 auto 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
 .kform label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }

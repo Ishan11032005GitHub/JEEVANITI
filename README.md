@@ -1,4 +1,4 @@
-# Jeevaniti: React + Node + SQLite
+# Jeevan Niti: React + Node + SQLite
 
 A standalone version of jeevaniti.com with every change from the "Website Changes Required" brief. No Shopify.
 

@@ -41,7 +41,7 @@ export default function Layout() {
     <>
       <header className="hdr">
         <div className="wrap hdr__in">
-          <Link to="/" className="logo" aria-label="Jeevaniti home" onClick={glide(null)}>|·जीवननीति·|</Link>
+          <Link to="/" className="logo" aria-label="Jeevan Niti home" onClick={glide(null)}>|·जीवननीति·|</Link>
           <button className="hdr__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
@@ -84,7 +84,7 @@ export default function Layout() {
             <a href="mailto:support@jeevaniti.com">support@jeevaniti.com</a>
           </div>
         </div>
-        <div className="wrap ftr__base">© {new Date().getFullYear()} Jeevaniti</div>
+        <div className="wrap ftr__base">© {new Date().getFullYear()} Jeevan Niti</div>
       </footer>
     </>
   );

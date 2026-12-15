@@ -12,5 +12,5 @@ module.exports = {
   // How long a "someone is viewing" (yellow) hold lasts without a heartbeat
   holdSeconds: num(process.env.HOLD_SECONDS, 120),
   timezone: process.env.TZ_NAME || 'Asia/Kolkata',
-  verifiedLabel: process.env.VERIFIED_LABEL || 'Verified by Jeevaniti',
+  verifiedLabel: process.env.VERIFIED_LABEL || 'Verified by Jeevan Niti',
 };

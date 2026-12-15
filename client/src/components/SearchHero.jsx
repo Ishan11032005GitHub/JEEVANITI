@@ -109,7 +109,7 @@ export default function SearchHero({ introVideo }) {
 
       {introVideo && (
         <div className="hero__video">
-          <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevaniti introduction video" />
+          <video src={introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="auto" aria-label="Jeevan Niti introduction video" />
         </div>
       )}
       </div>

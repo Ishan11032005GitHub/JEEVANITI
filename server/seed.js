@@ -40,13 +40,18 @@ const products = [
   ['pyrite-tortoise-kachhua', 'Pyrite Tortoise (Kachhua)', 899, 1799, 'Metallic pyrite tortoise for home decor.', 0],
 ];
 
+// From the current jeevaniti.com home page ("In their words" + "What our customers say").
+// [name, city, text, rating, topic, date]
 const quotes = [
-  ['Ananya', 'Pune', 'I came in with a lot of questions before our wedding. The reading was calm and clear, and nothing felt rushed or pushed.', 5],
-  ['Rohit', 'Bengaluru', 'The free Kundli was more detailed than I expected. It gave me a sensible place to start, and my order arrived well packed.', 5],
-  ['Meera', 'Jaipur', "What I valued most was the honesty. They explained what the chart shows and what it doesn't, in plain words.", 5],
-  ['Kiran Nair', 'Jalandhar', 'Gorgeous colour and a lovely shine, it looks great on the wrist. Shipping took about a week but it was packed safely.', 5],
-  ['Sachin Negi', 'Kanpur', 'Dhanvarsha bracelet ka look graceful hai. Desk par poora din pehne rehne par bhi comfortable rehta hai.', 5],
-  ['Kavita Arora', 'Thane', 'Been wearing it daily for a few weeks and it still looks new. Arrived in 3 days, packed neatly.', 4],
+  ['Ananya', 'Pune', 'I came in with a lot of questions before our wedding. The reading was calm and clear, and nothing felt rushed or pushed.', 5, 'Marriage & Kundli', null],
+  ['Rohit', 'Bengaluru', 'The free Kundli was more detailed than I expected. It gave me a sensible place to start, and my order arrived well packed.', 5, 'Career', null],
+  ['Meera', 'Jaipur', "What I valued most was the honesty. They explained what the chart shows and what it doesn't, in plain words.", 5, 'Health & Family', null],
+  ['Kiran Nair', 'Jalandhar', "A great gift for a housewarming or a new shop opening. Gorgeous colour and a lovely shine, it looks great on the wrist. Totally worth the money. Shipping took about a week but it was packed safely.", 5, 'Product review', '29 Oct 2026'],
+  ['Sachin Negi', 'Kanpur', "I bought this for myself to keep some positivity around me, and I'm happy with it. Dhanvarsha bracelet ka look graceful hai, na zyada bhaari na zyada plain. Highly recommend.", 5, 'Dhan Varsha Bracelet', '29 Oct 2026'],
+  ['Kavita Arora', 'Thane', 'Been wearing it daily for a few weeks and it still looks new. Arrived in 3 days, packed neatly and safely.', 4, 'Product review', '28 Oct 2026'],
+  ['Lakshmi Yadav', 'Lucknow', 'I wear it to the office every day and it has become my favourite piece. The colour is rich and the beads catch the light really well.', 4, 'Product review', '27 Oct 2026'],
+  ['Sachin Kulkarni', 'Visakhapatnam', 'Got compliments on it the very first day I wore it. Great value for the price.', 4, 'Product review', '24 Oct 2026'],
+  ['Shreya Pillai', 'Udaipur', 'Size is just right, not too tight and not loose. Chhote pouch mein achhe se wrap karke aaya, ekdum gift jaisa laga.', 5, 'Product review', '23 Oct 2026'],
 ];
 
 // Video testimonials: add real video files to server/media and set video_url.
@@ -55,7 +60,7 @@ const videos = [
 ];
 
 const team = [
-  ['Founder', 'Founder, Jeevaniti'],
+  ['Founder', 'Founder, Jeevan Niti'],
   ['Acharya Mahesh Joshi', 'Vedic astrologer'],
   ['Acharya Dhanush Mishra', 'Vedic astrologer'],
   ['Manish Mishra', 'Vedic astrologer'],
@@ -82,9 +87,9 @@ const run = db.transaction(() => {
   astrologers.forEach((a, i) => ia.run({ ...a, tags: J(a.tags), topics: J(a.topics), sort: i }));
   const ip = db.prepare('INSERT INTO products (slug,title,price,compare_at,description,bestseller,sort) VALUES (?,?,?,?,?,?,?)');
   products.forEach((p, i) => ip.run(...p, i));
-  const it = db.prepare('INSERT INTO testimonials (kind,name,place,text,rating,video_url,sort) VALUES (?,?,?,?,?,?,?)');
-  videos.forEach((v, i) => it.run('video', v[0], v[1], null, null, v[2], i));
-  quotes.forEach((q, i) => it.run('quote', q[0], q[1], q[2], q[3], null, i));
+  const it = db.prepare('INSERT INTO testimonials (kind,name,place,text,rating,video_url,topic,date_label,sort) VALUES (?,?,?,?,?,?,?,?,?)');
+  videos.forEach((v, i) => it.run('video', v[0], v[1], null, null, v[2], null, null, i));
+  quotes.forEach((q, i) => it.run('quote', q[0], q[1], q[2], q[3], null, q[4], q[5], i));
   const im = db.prepare('INSERT INTO team (name,role,sort) VALUES (?,?,?)');
   team.forEach((t, i) => im.run(t[0], t[1], i));
   const ik = db.prepare('INSERT INTO packages (code,label,price,duration,badge,benefits,is_custom,sort) VALUES (?,?,?,?,?,?,?,?)');

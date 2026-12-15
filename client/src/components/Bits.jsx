@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fmtHour, initials, rupees } from '../lib/api';
 import { useCart } from '../lib/cart';
@@ -124,12 +124,91 @@ export function PhotoSlider({ team }) {
   );
 }
 
+// Trust points shown on the current Jeevan Niti site (keep them true).
+const TRUST = [
+  { n: 4500, suffix: '+', label: 'Happy customers' },
+  { n: 50, suffix: '+', label: 'Verified astrologers' },
+  { n: 24, suffix: '×7', label: 'WhatsApp support' },
+  { text: 'Certified', label: 'Natural products' },
+];
+
+function CountUp({ to, suffix }) {
+  const ref = useRef(null);
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { setV(to); return undefined; }
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / 1400);
+        setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [to]);
+  return <b ref={ref}>{v.toLocaleString('en-IN')}{suffix}</b>;
+}
+
+const Stars = ({ n }) => (
+  <div className="stars" aria-label={`${n} out of 5 stars`}>
+    {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= n ? 'on' : ''}>★</span>)}
+  </div>
+);
+
+function ReviewCard({ t }) {
+  return (
+    <figure className="rcard">
+      <div className="rcard__top">
+        <Avatar name={t.name} size={46} />
+        <figcaption>
+          <b>{t.name}</b>
+          <span>{t.place}{t.date_label ? ` · ${t.date_label}` : ''}</span>
+        </figcaption>
+        <Stars n={t.rating || 5} />
+      </div>
+      <blockquote>{t.text}</blockquote>
+      {t.topic && <span className="rcard__tag">{t.topic}</span>}
+    </figure>
+  );
+}
+
 export function Testimonials({ data }) {
   if (!data) return null;
+  const quotes = data.quotes || [];
+  const [featured, ...rest] = quotes;
+  const half = Math.ceil(rest.length / 2);
+  const rows = [rest.slice(0, half), rest.slice(half)].filter((r) => r.length);
   return (
-    <section className="sec sec--white">
+    <section className="sec testi" id="reviews">
       <div className="wrap">
-        <SectionHead title="What People Say About Jeevaniti" sub="Real stories from people we have guided." />
+        <SectionHead eyebrow="Trusted across India" title="What People Say About Jeevan Niti" sub="Real words from people we have guided and served." />
+
+        <div className="trust">
+          {TRUST.map((x) => (
+            <div key={x.label} className="trust__item">{x.text ? <b>{x.text}</b> : <CountUp to={x.n} suffix={x.suffix} />}<span>{x.label}</span></div>
+          ))}
+        </div>
+
+        {featured && (
+          <figure className="feature-quote">
+            <div className="feature-quote__mark" aria-hidden="true">“</div>
+            <Stars n={featured.rating || 5} />
+            <blockquote>{featured.text}</blockquote>
+            <figcaption>
+              <Avatar name={featured.name} size={52} />
+              <div><b>{featured.name}</b><span>{featured.place}{featured.topic ? ` · ${featured.topic}` : ''}</span></div>
+            </figcaption>
+          </figure>
+        )}
+
         {data.videos.length > 0 && (
           <div className="grid grid--4 testi-videos">
             {data.videos.map((v) => (
@@ -140,15 +219,26 @@ export function Testimonials({ data }) {
             ))}
           </div>
         )}
-        <div className="grid grid--3">
-          {data.quotes.map((t) => (
-            <blockquote key={t.id} className="card quote">
-              {t.rating ? <div className="stars" aria-label={`${t.rating} out of 5`}>{'★'.repeat(t.rating)}</div> : null}
-              <p>{t.text}</p>
-              <footer><b>{t.name}</b>{t.place && ` · ${t.place}`}</footer>
-            </blockquote>
-          ))}
-        </div>
+      </div>
+
+      {/* Two rows of reviews drifting in opposite directions (swipeable on phones) */}
+      <div className="marquee" aria-label="Customer reviews">
+        {rows.map((row, r) => (
+          <div key={r} className={'marquee__row' + (r ? ' marquee__row--rev' : '')}>
+            <div className="marquee__track">
+              {[...row, ...row].map((t, i) => (
+                <div key={`${t.id}-${i}`} className="marquee__item" aria-hidden={i >= row.length ? 'true' : undefined}>
+                  <ReviewCard t={t} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="wrap testi__cta">
+        <Link to="/astrologers" className="btn">Talk to a verified astrologer</Link>
+        <Link to="/kundli" className="btn btn--ghost">Get your free 3D Kundli</Link>
       </div>
     </section>
   );

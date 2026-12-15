@@ -44,6 +44,8 @@ CREATE TABLE IF NOT EXISTS testimonials (
   text      TEXT,
   rating    INTEGER,
   video_url TEXT,
+  topic     TEXT,
+  date_label TEXT,
   sort      INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS team (
@@ -112,5 +114,10 @@ CREATE TABLE IF NOT EXISTS enquiries (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `);
+
+// Add columns introduced after the first release.
+const tcols = db.prepare('PRAGMA table_info(testimonials)').all().map((c) => c.name);
+if (!tcols.includes('topic')) db.exec('ALTER TABLE testimonials ADD COLUMN topic TEXT');
+if (!tcols.includes('date_label')) db.exec('ALTER TABLE testimonials ADD COLUMN date_label TEXT');
 
 module.exports = db;
