@@ -29,10 +29,10 @@ export default function Kundli3D({ k }) {
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
-      camera.position.set(0, 21, 27);
+      camera.position.set(0, 30, 39);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.dampingFactor = 0.06;
-      controls.minDistance = 8; controls.maxDistance = 70;
+      controls.minDistance = 8; controls.maxDistance = 130;
       controls.autoRotate = true; controls.autoRotateSpeed = 0.45;
       controls.enablePan = false;
       api.current.setSpin = (v) => { controls.autoRotate = v; };
@@ -40,7 +40,7 @@ export default function Kundli3D({ k }) {
       // ecliptic longitude (deg) + distance -> scene position (y is "up" out of the ecliptic)
       const at = (lonDeg, r, y = 0) => { const a = (lonDeg * Math.PI) / 180; return new THREE.Vector3(Math.cos(a) * r, y, -Math.sin(a) * r); };
       const vis = (au) => 2.4 + 3.3 * Math.log2(1 + au); // compress distances so Saturn still fits
-      const R = 18; // zodiac ring radius
+      const R = 21; // zodiac ring radius (centred on Earth: rashis are seen from Earth)
 
       const label = (text, color = '#fff', size = 40, bold = false) => {
         const c = document.createElement('canvas'); const g = c.getContext('2d');
@@ -109,7 +109,8 @@ export default function Kundli3D({ k }) {
       moon.position.copy(moonPos); scene.add(moon);
 
       // --- sidereal zodiac ring ---
-      const zod = new THREE.Group(); scene.add(zod);
+      const earthFlat = pos.earth.clone(); earthFlat.y = 0;
+      const zod = new THREE.Group(); zod.position.copy(earthFlat); scene.add(zod);
       const ringMat = new THREE.MeshBasicMaterial({ color: 0xe8b84a, transparent: true, opacity: 0.75 });
       [[R, 0.05], [R + 2.2, 0.03]].forEach(([r, t]) => {
         const torus = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 240), ringMat);
@@ -131,12 +132,8 @@ export default function Kundli3D({ k }) {
       }
 
       // --- grahas as seen from Earth: line Earth -> zodiac ring ---
-      const hitRing = (from, lonDeg) => { // ray from Earth in direction lon, intersect circle radius R
-        const dir = at(lonDeg, 1); const o = new THREE.Vector3(from.x, 0, from.z);
-        const b = o.dot(dir); const c = o.lengthSq() - R * R; const t = -b + Math.sqrt(b * b - c);
-        return o.add(dir.multiplyScalar(t));
-      };
-      const earthFlat = pos.earth.clone(); earthFlat.y = 0;
+      // The ring is centred on Earth, so a ray from Earth at a longitude lands exactly in that rashi.
+      const hitRing = (from, lonDeg) => from.clone().add(at(lonDeg, R));
       const lagnaPoint = hitRing(earthFlat, k.lagna.tropical);
       const lagnaLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([earthFlat, lagnaPoint]), new THREE.LineDashedMaterial({ color: 0xff8a3d, dashSize: 0.5, gapSize: 0.3 }));
       lagnaLine.computeLineDistances(); scene.add(lagnaLine);
@@ -155,7 +152,7 @@ export default function Kundli3D({ k }) {
       });
 
       // --- size + loop ---
-      const resize = () => { const w = el.clientWidth; const h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+      const resize = () => { const w = el.clientWidth; const h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.setLength(49 * Math.max(1, 1.15 / camera.aspect)); camera.updateProjectionMatrix(); };
       resize();
       const ro = new ResizeObserver(resize); ro.observe(el);
       let raf = 0; let visible = true;

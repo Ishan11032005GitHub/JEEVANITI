@@ -100,12 +100,13 @@ export function computeKundli(b) {
     return { ...g, body: undefined, tropical: trop, retro, ...info, house: ((info.sign - lagna.sign + 12) % 12) + 1 };
   });
 
-  // Heliocentric positions (AU, ecliptic plane) for the 3D solar-system view.
-  const eps = rad(obliquity(time));
-  const toEcl = (v) => ({ x: v.x, y: v.y * Math.cos(eps) + v.z * Math.sin(eps), z: -v.y * Math.sin(eps) + v.z * Math.cos(eps) });
+  // Heliocentric positions (AU) in the ecliptic of date, the same frame as the tropical longitudes above.
   const helio = {};
   [['mercury', A.Body.Mercury], ['venus', A.Body.Venus], ['earth', A.Body.Earth], ['mars', A.Body.Mars],
-    ['jupiter', A.Body.Jupiter], ['saturn', A.Body.Saturn]].forEach(([k, body]) => { helio[k] = toEcl(A.HelioVector(body, time)); });
+    ['jupiter', A.Body.Jupiter], ['saturn', A.Body.Saturn]].forEach(([k, body]) => {
+    const e = A.Ecliptic(A.HelioVector(body, time));
+    helio[k] = { x: e.vec.x, y: e.vec.y, z: e.vec.z };
+  });
 
   return { utc, ayanamsa: ayan, lagna, grahas, helio, moonSign: grahas[1].sign };
 }
