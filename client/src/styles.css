@@ -550,3 +550,6 @@ button { font: inherit; }
 .lib__card .tag { justify-self: start; } .lib__card h3 { margin: 0; }
 .lib__meta { color: var(--muted); font-size: 13px; }
 .nav { gap: 22px; }
+.tags__more { align-self: center; font-size: 13px; color: var(--muted); }
+.astro__exp { margin: 0; font-size: 14px; color: var(--muted); }
+.star { letter-spacing: 1px; }

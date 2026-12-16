@@ -4,9 +4,9 @@ const team = [
   ['Inder Arora', 'Chief Executive Officer (CEO)', '/media/team/inder-arora.jpg'],
   ['Founder', 'Founder, Jeevan Niti'],
   ['Anurodh Shakya', 'Chief Operating Officer (COO)', '/media/team/anurodh-shakya.jpg'],
-  ['Acharya Mahesh Joshi', 'Vedic astrologer'],
-  ['Acharya Dhanush Mishra', 'Vedic astrologer'],
-  ['Manish Mishra', 'Vedic astrologer'],
+  ['Acharya Mahesh Joshi', 'Vedic astrologer', '/media/astrologers/acharya-mahesh-joshi.jpg'],
+  ['Acharya Dhanush Mishra', 'Vedic astrologer', '/media/astrologers/acharya-dhanush-mishra.jpg'],
+  ['Manish Mishra', 'Vedic astrologer', '/media/astrologers/manish-mishra.jpg'],
   ['Support team', 'Customer care'],
 ];
 

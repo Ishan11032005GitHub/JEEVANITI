@@ -3,29 +3,7 @@
 const db = require('./db');
 const J = JSON.stringify;
 
-const astrologers = [
-  {
-    slug: 'acharya-mahesh-joshi', name: 'Acharya Mahesh Joshi', experience: 24, languages: 'Hindi, English',
-    tags: ['Love Marriage', 'Marriage Delay', 'Relationship Compatibility', 'Kundli Milan'],
-    topics: ['marriage', 'love', 'kundli', 'family'],
-    bio: 'Guiding people through important life decisions for more than 24 years, especially marriage timing, compatibility and Kundli matching.',
-    featured: 1,
-  },
-  {
-    slug: 'acharya-dhanush-mishra', name: 'Acharya Dhanush Mishra', experience: 12, languages: 'Hindi, English, Sanskrit',
-    tags: ['Career Growth', 'Business Decisions', 'Vastu Shastra', 'Face & Palm Reading'],
-    topics: ['career', 'business', 'study', 'vastu', 'palm'],
-    bio: 'Expert guidance in Vedic Astrology, Numerology, Vastu Shastra and Face Reading, to bring clarity on career, business and life decisions.',
-    featured: 1,
-  },
-  {
-    slug: 'manish-mishra', name: 'Manish Mishra', experience: 14, languages: 'Hindi, English',
-    tags: ['Family Disputes', 'Health Concerns', 'Land & Property', 'Children & Education'],
-    topics: ['family', 'health', 'land', 'study'],
-    bio: 'A Vedic Astrology practitioner with 14 years of experience, offering traditional insights on family, health and property questions.',
-    featured: 1,
-  },
-];
+const { astrologers, syncAstrologers } = require('./astrologers');
 
 const products = [
   ['dhan-varsha-bracelet', 'Dhan Varsha Bracelet', 699, 1299, 'Multicoloured natural gemstone bracelet, a traditional symbol of prosperity.', 1],
@@ -74,11 +52,7 @@ const packages = [
 
 const run = db.transaction(() => {
   db.exec('DELETE FROM holds; DELETE FROM astrologers WHERE id NOT IN (SELECT astrologer_id FROM bookings); DELETE FROM products; DELETE FROM testimonials; DELETE FROM team; DELETE FROM packages;');
-  const ia = db.prepare(`INSERT INTO astrologers (slug,name,experience,languages,tags,topics,bio,featured,sort)
-    VALUES (@slug,@name,@experience,@languages,@tags,@topics,@bio,@featured,@sort)
-    ON CONFLICT(slug) DO UPDATE SET name=excluded.name, experience=excluded.experience, languages=excluded.languages,
-      tags=excluded.tags, topics=excluded.topics, bio=excluded.bio, featured=excluded.featured, sort=excluded.sort`);
-  astrologers.forEach((a, i) => ia.run({ ...a, tags: J(a.tags), topics: J(a.topics), sort: i }));
+  syncAstrologers(db);
   const ip = db.prepare('INSERT INTO products (slug,title,price,compare_at,description,bestseller,sort) VALUES (?,?,?,?,?,?,?)');
   products.forEach((p, i) => ip.run(...p, i));
   const it = db.prepare('INSERT INTO testimonials (kind,name,place,text,rating,video_url,topic,date_label,sort) VALUES (?,?,?,?,?,?,?,?,?)');

@@ -38,13 +38,20 @@ export function AstrologerCard({ a, config, highlight, badge = 'Best match' }) {
           ) : null}
         </div>
       </div>
-      <div className="astro__meta">
-        {a.rating != null && <span><span className="star">★</span> <b>{a.rating}</b>{a.reviews ? ` (${a.reviews})` : ''}</span>}
-        {a.experience != null && <span><b>{a.experience}</b> yrs experience</span>}
-        {a.languages && <span>{a.languages}</span>}
-      </div>
-      <div className="tags">{a.tags.slice(0, 4).map((t) => <span key={t} className="tag">{t}</span>)}</div>
+      {(a.rating != null || a.reviews) && (
+        <div className="astro__meta">
+          {a.rating != null && <span><span className="star" aria-hidden="true">★★★★★</span> <b>{a.rating}</b></span>}
+          {a.reviews ? <span>{Number(a.reviews).toLocaleString('en-IN')}+ consultations</span> : null}
+        </div>
+      )}
       {a.bio && <p className="astro__bio">{a.bio}</p>}
+      <div className="tags">
+        {a.tags.slice(0, 3).map((t) => <span key={t} className="tag">{t}</span>)}
+        {a.tags.length > 3 && <span className="tags__more">+{a.tags.length - 3} more</span>}
+      </div>
+      {(a.experience != null || a.languages) && (
+        <p className="astro__exp">{[a.experience != null && `${a.experience} years of experience`, a.languages && `Speaks ${a.languages}`].filter(Boolean).join(' · ')}</p>
+      )}
       <div className="astro__foot">
         <div className="slots-mini" aria-label="Time blocks">
           {blocks.slice(0, 4).map((h, i) => (
