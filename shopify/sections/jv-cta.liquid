@@ -1,0 +1,37 @@
+{%- comment -%} "Still Not Sure Where to Begin?" – rounded dark card with a Talk to Drishti button. {%- endcomment -%}
+<style>
+  @font-face { font-family: 'JV Marcellus'; src: url('{{ 'jeevan-marcellus.woff2' | asset_url }}') format('woff2'); font-display: swap; }
+  .jvc { background: #FAF6EF; padding: 90px 20px; }
+  .jvc__card { max-width: 1050px; margin: 0 auto; padding: 64px 32px 64px; border-radius: 28px; background: #2F1A5C; color: #fff; text-align: center; }
+  .jvc__title { margin: 0 0 18px; font: 400 clamp(30px, 3.4vw, 46px)/1.15 'JV Marcellus', Marcellus, Georgia, serif; color: #fff; }
+  .jvc__text { margin: 0 auto 32px; max-width: 620px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; color: rgba(255,255,255,.82); }
+  .jvc__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 30px; border-radius: 999px; background: #D9692A; color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; transition: background .2s, transform .15s; }
+  .jvc__btn:hover { background: #c45a1f; }
+  .jvc__btn:active { transform: scale(.98); }
+  @media (max-width: 640px) { .jvc { padding: 56px 16px; } .jvc__card { padding: 44px 22px; border-radius: 22px; } .jvc__btn { min-height: 54px; font-size: 17px; } }
+</style>
+<div class="jvc">
+  <div class="jvc__card">
+    {%- if section.settings.heading != blank -%}<h2 class="jvc__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="jvc__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="jvc__btn" href="{{ section.settings.button_link | default: '#' }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Call to action card",
+  "tag": "section",
+  "class": "jv-cta-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Still Not Sure Where to Begin?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tell Drishti what’s on your mind. It will help you understand your situation and point you to the right astrologer." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Talk to Drishti" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "new_tab", "label": "Open link in a new tab", "default": true }
+  ],
+  "presets": [{ "name": "Call to action card" }]
+}
+{% endschema %}
