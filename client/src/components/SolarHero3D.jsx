@@ -157,11 +157,22 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
       const rig = { theta: 0.5, phi: 1.2, zoom: 1, paused: reduced, focus: null };
       const target = new THREE.Vector3(); const want = new THREE.Vector3();
       let distNow = 0; let size = { w: 1, h: 1 };
-      const baseDist = () => {
+      // Free band between the headline/search/chips and the control bar: the system is sized and centred
+      // inside it, so the text and buttons never sit on top of the planets.
+      let band = { top: 0.42, bottom: 0.86 };
+      const measureBand = () => {
+        const stage = el.parentElement; if (!stage) return;
+        const sr = stage.getBoundingClientRect(); if (!sr.height) return;
+        const content = stage.querySelector('.cosmos__content'); const ctrl = stage.querySelector('.cosmos__ctrl');
+        const top = content ? (content.offsetTop + content.offsetHeight + 14) / sr.height : 0.4;
+        const bottom = ctrl ? (ctrl.offsetTop - 10) / sr.height : 0.88;
+        if (bottom - top > 0.12) band = { top, bottom };
+      };
+      const baseDist = (frac = 0.5) => {
         const tan = Math.tan((camera.fov * Math.PI) / 360);
         const full = !!document.fullscreenElement;
         const dW = SYSTEM_R / ((full ? 0.85 : 0.68) * tan * camera.aspect);
-        const dH = (SYSTEM_R * 0.62) / ((full ? 0.8 : 0.5) * tan);
+        const dH = (SYSTEM_R * 0.62) / ((full ? 0.8 : frac) * tan);
         return Math.max(dW, dH);
       };
       const bodyPos = (key, out) => out.copy(meshes[key].position);
@@ -207,10 +218,13 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
       const clock = new THREE.Clock(); let simT = 40; let raf = 0; let visible = true; let idle = 0;
       const resize = () => {
         const w = el.clientWidth; const h = el.clientHeight; if (!w || !h) return; size = { w, h };
-        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); kick();
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); measureBand(); kick();
       };
       api.current.resize = resize;
       const ro = new ResizeObserver(resize); ro.observe(el); resize();
+      const bandRo = new ResizeObserver(() => { measureBand(); kick(); });
+      el.parentElement?.querySelectorAll('.cosmos__content, .cosmos__ctrl').forEach((n) => bandRo.observe(n));
+      document.fonts?.ready.then(() => { measureBand(); kick(); });
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }); io.observe(el);
       function kick() { idle = 0; if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); }
       const ease = (x) => x * x * (3 - 2 * x);
@@ -235,14 +249,15 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
         const fb = rig.focus && BODIES.find((b) => b.key === rig.focus);
         if (fb) bodyPos(fb.key, want); else want.set(0, 0, 0);
         target.lerp(want, fb ? 0.22 : 0.08);
-        const d0 = fb ? (fb.key === 'sun' ? 34 : Math.max(fb.r * (fb.ring ? 22 : 17), 3.6)) : baseDist();
+        const freeFrac = Math.max(0.2, (band.bottom - band.top) * 0.92);
+        const d0 = fb ? (fb.key === 'sun' ? 34 : Math.max(fb.r * (fb.ring ? 22 : 17), 3.6)) : baseDist(THREE.MathUtils.lerp(freeFrac, 0.5, p));
         const dist = (d0 * THREE.MathUtils.lerp(1, fb ? 0.75 : 0.3, p)) / rig.zoom;
         distNow = distNow ? distNow + (dist - distNow) * 0.12 : dist;
         const phi = THREE.MathUtils.lerp(rig.phi, Math.min(rig.phi, 1.05), p);
         camera.position.set(target.x + distNow * Math.sin(phi) * Math.sin(rig.theta), target.y + distNow * Math.cos(phi), target.z + distNow * Math.sin(phi) * Math.cos(rig.theta));
         camera.lookAt(target);
         // put the system low in the frame under the headline; centre it as we zoom / in fullscreen
-        const cy = full ? 0.5 : THREE.MathUtils.lerp(fb ? 0.62 : size.w < 700 ? 0.69 : 0.66, 0.5, p);
+        const cy = full ? 0.5 : THREE.MathUtils.lerp((band.top + band.bottom) / 2, 0.5, p);
         camera.setViewOffset(size.w, size.h, 0, -(cy - 0.5) * size.h, size.w, size.h);
         renderer.render(scene, camera);
 
@@ -259,7 +274,7 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
       kick(); onReady?.();
 
       cleanup = () => {
-        cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+        cancelAnimationFrame(raf); ro.disconnect(); bandRo.disconnect(); io.disconnect();
         window.removeEventListener('scroll', onScroll); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', resize);
         cv.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); cv.removeEventListener('wheel', onWheel);
