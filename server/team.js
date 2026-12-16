@@ -9,7 +9,6 @@ const team = [
   ['Manish Mishra', 'Vedic astrologer', 'https://cdn.shopify.com/s/files/1/0814/2992/1941/files/jv-astro-manish-mishra.jpg?v=1797442520'],
   ['', 'Astrologer', '/media/team/astrologer-concept-1.jpg'],
   ['', 'Astrologer', '/media/team/astrologer-concept-2.jpg'],
-  ['Support team', 'Customer care', '/media/team/support-concept.jpg'],
   ['', 'Team', '/media/team/team-concept-2.jpg'],
 ];
 
