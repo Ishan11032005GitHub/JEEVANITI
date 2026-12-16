@@ -209,13 +209,23 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
         });
         if (best) { rig.focus = best; rig.zoom = 1; onSelect?.(best); kick(); }
       };
-      const onWheel = (e) => { if (!document.fullscreenElement) return; e.preventDefault(); e.stopPropagation(); api.current.zoom(Math.exp(-e.deltaY * 0.0012)); };
+      // Wheel over the planets zooms them. Out of full screen the wheel only zooms in, and back out to the
+      // normal view; past that it scrolls the page as usual, so the visitor is never trapped.
+      const onWheel = (e) => {
+        if (e.ctrlKey && !document.fullscreenElement) return; // browser zoom gesture
+        const f = Math.exp(-e.deltaY * 0.0015);
+        if (document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); api.current.zoom(f); return; }
+        if ((progress?.current || 0) > 0.02) return; // page is already scrolling through the hero
+        if (e.deltaY > 0 && rig.zoom <= 1.001) return; // fully zoomed out: let the page scroll
+        e.preventDefault(); e.stopPropagation();
+        rig.zoom = THREE.MathUtils.clamp(rig.zoom * f, 1, 6); kick();
+      };
       cv.addEventListener('pointerdown', onDown); window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
       cv.addEventListener('wheel', onWheel, { passive: false });
 
       // ---------- size + loop ----------
-      const clock = new THREE.Clock(); let simT = 40; let raf = 0; let visible = true; let idle = 0;
+      const clock = new THREE.Clock(); let simT = 40; let wasExploring = false; let raf = 0; let visible = true; let idle = 0;
       const resize = () => {
         const w = el.clientWidth; const h = el.clientHeight; if (!w || !h) return; size = { w, h };
         renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); measureBand(); kick();
@@ -260,6 +270,9 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
         const cy = full ? 0.5 : THREE.MathUtils.lerp((band.top + band.bottom) / 2, 0.5, p);
         camera.setViewOffset(size.w, size.h, 0, -(cy - 0.5) * size.h, size.w, size.h);
         renderer.render(scene, camera);
+        // while the visitor zooms into or picks a planet, the headline/search step back (see .is-exploring)
+        const exploring = !full && p < 0.02 && (rig.zoom > 1.08 || !!rig.focus);
+        if (exploring !== wasExploring) { wasExploring = exploring; el.parentElement?.classList.toggle('is-exploring', exploring); }
 
         const settling = Math.abs(dist - distNow) > 0.01 || target.distanceTo(want) > 0.01;
         if (!rig.paused || settling) idle = 0; else idle++;

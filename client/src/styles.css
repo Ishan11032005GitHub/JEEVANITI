@@ -573,7 +573,7 @@ html { scroll-behavior: smooth; }
 .cosmos__canvas canvas:active { cursor: grabbing; }
 .cosmos__content { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 22px 20px 0; text-align: center; pointer-events: none;
   opacity: calc(1 - var(--p) * 1.8); transform: translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * .08)); transform-origin: 50% 0; will-change: opacity, transform; }
-.cosmos__content > * { pointer-events: auto; }
+.cosmos__content > * { pointer-events: auto; transition: opacity .45s ease; } .cosmos__stage.is-exploring .cosmos__content > * { opacity: .14; } .cosmos__stage.is-exploring .cosmos__content > *:hover, .cosmos__stage.is-exploring .cosmos__content > *:focus-within { opacity: 1; }
 .csearch { margin-top: 26px; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 22px; border-radius: 999px;
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); }
 .csearch:focus-within { border-color: rgba(243,201,119,.7); box-shadow: 0 0 0 4px rgba(243,201,119,.12); }
