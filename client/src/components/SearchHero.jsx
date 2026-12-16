@@ -153,6 +153,10 @@ export default function SearchHero() {
         <SolarHero3D ref={sys} progress={progress} onSelect={(k) => setFocus(k || 'system')} />
 
         <div className="cosmos__content">
+          <h1 className="cosmos__title" aria-label={`${T_LEAD} ${ROTATE.join(', ')}?`}>
+            <span aria-hidden="true">{T_LEAD}<br /><RotatingWord words={ROTATE} />?</span>
+          </h1>
+          <p className="cosmos__sub">{T_SUB}</p>
           <form className="csearch" role="search" onSubmit={(e) => { e.preventDefault(); search(q); }}>
             <input
               type="search" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search"
@@ -182,10 +186,6 @@ export default function SearchHero() {
             {HERO_CHIPS.map((k) => <button key={k} type="button" className="cchip" onClick={() => go(k, '')}>{TOPICS[k].label}</button>)}
           </div>
 
-          <h1 className="cosmos__title" aria-label={`${T_LEAD} ${ROTATE.join(', ')}?`}>
-            <span aria-hidden="true">{T_LEAD}<br /><RotatingWord words={ROTATE} />?</span>
-          </h1>
-          <p className="cosmos__sub">{T_SUB}</p>
         </div>
 
         {info && (

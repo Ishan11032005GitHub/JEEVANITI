@@ -574,7 +574,7 @@ html { scroll-behavior: smooth; }
 .cosmos__content { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 22px 20px 0; text-align: center; pointer-events: none;
   opacity: calc(1 - var(--p) * 1.8); transform: translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * .08)); transform-origin: 50% 0; will-change: opacity, transform; }
 .cosmos__content > * { pointer-events: auto; }
-.csearch { display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 22px; border-radius: 999px;
+.csearch { margin-top: 26px; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 22px; border-radius: 999px;
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); }
 .csearch:focus-within { border-color: rgba(243,201,119,.7); box-shadow: 0 0 0 4px rgba(243,201,119,.12); }
 .csearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: 400 18px var(--sans); padding: 12px 4px; }
@@ -592,7 +592,7 @@ html { scroll-behavior: smooth; }
 .cchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .cchip { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #fff; border-radius: 999px; padding: 9px 20px; font: 400 16px var(--sans); cursor: pointer; transition: border-color .2s, background .2s; }
 .cchip:hover { border-color: rgba(243,201,119,.7); background: rgba(243,201,119,.08); }
-.cosmos__title { margin: 34px 0 12px; font: 600 clamp(38px, 5.6vw, 66px)/1.08 'Playfair Display', Georgia, serif; letter-spacing: -.01em; color: #fff; }
+.cosmos__title { margin: 18px 0 12px; font: 600 clamp(38px, 5.6vw, 66px)/1.08 'Playfair Display', Georgia, serif; letter-spacing: -.01em; color: #fff; }
 .cosmos__title em { font-style: italic; font-weight: 500; background: linear-gradient(100deg, #fbe3a8, #f3c977 40%, #e8a24a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .cosmos__sub { margin: 0 auto; max-width: 520px; font-size: clamp(16px, 1.6vw, 19px); color: rgba(255,255,255,.82); }
 .cosmos__ctrl { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 16px; }
@@ -620,13 +620,13 @@ html { scroll-behavior: smooth; }
   .csearch { padding-left: 16px; } .csearch input { font-size: 16px; padding: 10px 2px; } .cicon { width: 38px; height: 38px; }
   .csearch__go { padding: 12px 18px; font-size: 16px; }
   .cchip { padding: 8px 16px; font-size: 15px; } .cchips { gap: 8px; }
-  .cosmos__title { margin-top: 26px; font-size: clamp(34px, 10vw, 44px); }
+  .cosmos__title { margin-top: 10px; font-size: clamp(34px, 10vw, 44px); }
   .cbar { flex-wrap: nowrap; gap: 8px; } .cselect, .cbar__btns { height: 50px; } .cselect { padding: 0 12px 0 16px; } .cselect select { font-size: 15px; padding-right: 22px; } .cselect svg { right: 12px; }
   .cbar__btns { padding: 0 3px; } .cbar__btns button { width: 38px; height: 42px; }
   .cinfo { bottom: 120px; }
 }
 @media (max-width: 420px) { .csearch .lang-toggle { display: none; } }
-@media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 14px; font-size: 30px; } .cosmos__sub { font-size: 15px; } }
+@media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 6px; font-size: 30px; } .cosmos__sub { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .cosmos { height: auto; } .cosmos__stage { position: relative; top: 0; } }
 
 /* people: endless horizontal drift (matches reference: 230x290 cards, 18px gap, ~28px/s) */
