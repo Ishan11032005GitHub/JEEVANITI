@@ -209,14 +209,19 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
         });
         if (best) { rig.focus = best; rig.zoom = 1; onSelect?.(best); kick(); }
       };
-      // Wheel over the planets zooms them. Out of full screen the wheel only zooms in, and back out to the
-      // normal view; past that it scrolls the page as usual, so the visitor is never trapped.
+      // Zooming: a mouse wheel (notched, big steps) or a trackpad pinch over the planets zooms them.
+      // A trackpad's two-finger scroll (small, smooth steps) always scrolls the page, never zooms.
+      let padUntil = 0;
       const onWheel = (e) => {
-        if (e.ctrlKey && !document.fullscreenElement) return; // browser zoom gesture
-        const f = Math.exp(-e.deltaY * 0.0015);
+        const now = performance.now();
+        const smooth = e.deltaMode === 0 && (Math.abs(e.deltaX) > 0.5 || Math.abs(e.deltaY) < 40 || !Number.isInteger(e.deltaY));
+        if (smooth && !e.ctrlKey) padUntil = now + 1200; // trackpad scrolling: keep treating this gesture as scroll
+        const pinch = e.ctrlKey; // trackpad pinch arrives as ctrl + wheel
+        const f = Math.exp(-e.deltaY * (pinch ? 0.01 : 0.0015));
         if (document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); api.current.zoom(f); return; }
         if ((progress?.current || 0) > 0.02) return; // page is already scrolling through the hero
-        if (e.deltaY > 0 && rig.zoom <= 1.001) return; // fully zoomed out: let the page scroll
+        if (!pinch && now < padUntil) return; // two-finger scroll: let the page scroll
+        if (!pinch && e.deltaY > 0 && rig.zoom <= 1.001) return; // fully zoomed out: let the page scroll
         e.preventDefault(); e.stopPropagation();
         rig.zoom = THREE.MathUtils.clamp(rig.zoom * f, 1, 6); kick();
       };
