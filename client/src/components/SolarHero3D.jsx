@@ -285,7 +285,7 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
       }
       api.current.kick = kick;
       const onScroll = () => kick();
-      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('scroll', onScroll, { passive: true, capture: true });
       const onVis = () => { clock.getDelta(); kick(); };
       document.addEventListener('visibilitychange', onVis);
       document.addEventListener('fullscreenchange', resize);
@@ -293,7 +293,7 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
 
       cleanup = () => {
         cancelAnimationFrame(raf); ro.disconnect(); bandRo.disconnect(); io.disconnect();
-        window.removeEventListener('scroll', onScroll); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', resize);
+        document.removeEventListener('scroll', onScroll, { capture: true }); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', resize);
         cv.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp); cv.removeEventListener('wheel', onWheel);
         scene.traverse((o) => { o.geometry?.dispose?.(); o.material?.map?.dispose?.(); o.material?.dispose?.(); });
