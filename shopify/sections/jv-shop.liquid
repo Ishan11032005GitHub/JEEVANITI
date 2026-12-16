@@ -1,0 +1,134 @@
+{%- comment -%} Shop / collection page: centred heading, product cards (photo, % off badge, title, price, Add to cart), pages. {%- endcomment -%}
+<style>
+  @font-face { font-family: 'JV Marcellus'; src: url('{{ 'jeevan-marcellus.woff2' | asset_url }}') format('woff2'); font-display: swap; }
+  .jvb { background: #FAF6EF; padding: 72px 20px 80px; color: #2E1A5C; }
+  .jvb__in { max-width: 1460px; margin: 0 auto; }
+  .jvb__title { text-align: center; margin: 0 0 14px; font: 400 clamp(32px, 3.6vw, 48px)/1.15 'JV Marcellus', Marcellus, Georgia, serif; color: #2E1A5C; }
+  .jvb__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 340px)); justify-content: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .jvb__card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(46,26,92,.08); border-radius: 18px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .jvb__card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(46,26,92,.12); }
+  .jvb__media { display: block; aspect-ratio: 1; background: linear-gradient(135deg, #e9d7b8, #a9b38a); overflow: hidden; }
+  .jvb__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .jvb__card:hover .jvb__media img { transform: scale(1.04); }
+  .jvb__badge { position: absolute; top: 13px; left: 13px; padding: 4px 10px; border-radius: 7px; background: #6B1F3A; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .jvb__body { display: flex; flex-direction: column; gap: 10px; padding: 20px 17px 18px; flex: 1; }
+  .jvb__name { margin: 0; font: 400 19px/1.3 'JV Marcellus', Marcellus, Georgia, serif; color: #2E1A5C; text-decoration: none; }
+  .jvb__name:hover { color: #D9692A; }
+  .jvb__price { display: flex; gap: 12px; align-items: baseline; font-size: 18px; margin-bottom: 4px; }
+  .jvb__price b { font-weight: 700; color: #2E1A5C; }
+  .jvb__price s { color: rgba(46,26,92,.6); }
+  .jvb__form { margin-top: auto; }
+  .jvb__add { width: 100%; height: 62px; border: 0; border-radius: 999px; background: #2E1A5C; color: #fff; font-family: inherit; font-weight: 600; font-size: 19px; line-height: 1; cursor: pointer; transition: background .2s, transform .15s; }
+  .jvb__add:hover { background: #3f2780; }
+  .jvb__add:active { transform: scale(.98); }
+  .jvb__add[disabled] { background: #b9b2c9; cursor: not-allowed; }
+  .jvb__more { text-align: center; margin-top: 40px; }
+  .jvb__all { display: inline-flex; align-items: center; justify-content: center; padding: 18px 30px; border: 1.5px solid #D9692A; border-radius: 999px; color: #2E1A5C; font-weight: 600; font-size: 18px; text-decoration: none; transition: background .2s, color .2s; }
+  .jvb__all:hover { background: #D9692A; color: #fff; }
+  @media (max-width: 1100px) { .jvb__grid { grid-template-columns: repeat(2, minmax(0, 340px)); } }
+  @media (max-width: 560px) {
+    .jvb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .jvb__body { padding: 14px 12px; gap: 6px; } .jvb__name { font-size: 16px; } .jvb__price { font-size: 15px; gap: 8px; }
+    .jvb__add { height: 46px; font-size: 15px; } .jvb__badge { font-size: 12px; top: 9px; left: 9px; }
+  }
+  .jvb__sub { text-align: center; margin: 0 auto 44px; max-width: 640px; font-size: 19px; color: rgba(46,26,92,.72); }
+  .jvb__grid + .jvb__grid { margin-top: 30px; }
+  .jvb__pages { display: flex; justify-content: center; gap: 8px; margin-top: 44px; flex-wrap: wrap; }
+  .jvb__pages a, .jvb__pages span { min-width: 44px; height: 44px; display: inline-grid; place-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(46,26,92,.18); color: #2E1A5C; text-decoration: none; font-weight: 600; }
+  .jvb__pages .is-current { background: #2E1A5C; color: #fff; border-color: #2E1A5C; }
+  .jvb__empty { text-align: center; color: rgba(46,26,92,.72); }
+</style>
+<div class="jvb">
+  <div class="jvb__in">
+    {%- liquid
+      assign heading = section.settings.heading
+      if heading == blank
+        assign heading = collection.title
+      endif
+      assign sub = section.settings.subheading
+      if collection.handle != 'all' and collection.description != blank
+        assign sub = collection.description | strip_html | truncate: 160
+      endif
+    -%}
+    <h1 class="jvb__title">{{ heading | escape }}</h1>
+    {%- if sub != blank -%}<p class="jvb__sub">{{ sub | escape }}</p>{%- endif -%}
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size == 0 -%}
+        <p class="jvb__empty">No products here yet.</p>
+      {%- else -%}
+        <ul class="jvb__grid" role="list">
+          {%- for product in collection.products -%}
+            {%- assign v = product.selected_or_first_available_variant -%}
+            <li class="jvb__card">
+              {%- if v.compare_at_price > v.price -%}
+                {%- assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}
+                <span class="jvb__badge">{{ off }}% off</span>
+              {%- endif -%}
+              <a class="jvb__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '340, 500, 700', sizes: '(max-width: 560px) 50vw, 340px', alt: product.featured_image.alt | default: product.title }}
+                {%- endif -%}
+              </a>
+              <div class="jvb__body">
+                <a class="jvb__name" href="{{ product.url }}">{{ product.title | escape }}</a>
+                <p class="jvb__price">
+                  <b>{{ v.price | money_without_trailing_zeros }}</b>
+                  {%- if v.compare_at_price > v.price -%}<s><span class="visually-hidden">Regular price </span>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+                </p>
+                <form class="jvb__form" method="post" action="{{ routes.cart_add_url }}" data-jvb-add>
+                  <input type="hidden" name="id" value="{{ v.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="jvb__add"{% unless v.available %} disabled{% endunless %}>
+                    {%- if v.available -%}{{ section.settings.button_label | escape }}{%- else -%}Sold out{%- endif -%}
+                  </button>
+                </form>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="jvb__pages" aria-label="Pages">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">‹ Prev</a>{%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span class="is-current" aria-current="page">{{ part.title }}</span>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next ›</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+<script>
+  // Add to cart without leaving the page; falls back to the normal form post (cart page) if anything fails.
+  document.currentScript.previousElementSibling.querySelectorAll('[data-jvb-add]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button'), label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Adding…';
+      try {
+        const r = await fetch('{{ routes.cart_add_url }}.js', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!r.ok) throw new Error();
+        const cart = await (await fetch('{{ routes.cart_url }}.js')).json();
+        document.querySelectorAll('[data-cart-count], .cart-count, .cart-count-bubble span, .jn-cart-count').forEach((n) => { n.textContent = cart.item_count; n.hidden = false; });
+        document.dispatchEvent(new CustomEvent('cart:update', { bubbles: true, detail: { resource: cart, sourceId: 'jv-bestsellers', data: { itemCount: cart.item_count } } }));
+        btn.textContent = 'Added ✓';
+        setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 1600);
+      } catch { form.submit(); }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Shop cards",
+  "tag": "section",
+  "class": "jv-shop-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop", "info": "Leave empty to show the collection name." },
+    { "type": "text", "id": "subheading", "label": "Line under heading", "default": "Natural gemstones, Rudraksha and pyrite. Each piece is hand-sorted." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" }
+  ]
+}
+{% endschema %}
