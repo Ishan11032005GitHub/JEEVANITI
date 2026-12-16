@@ -145,7 +145,7 @@ export function PhotoSlider({ team }) {
       <div className="wrap people__head">
         <div>
           <p className="people__eyebrow">Real connection starts here</p>
-          <h2 id="people-h">The people behind<br />your <em>perspective.</em></h2>
+          <h2 id="people-h">The people behind<br /><em>Jeevaniti.</em></h2>
         </div>
         <p className="people__side">Astrologers, our founder and the team.<br />One shared vision: a more thoughtful way forward.</p>
       </div>

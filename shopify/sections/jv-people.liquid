@@ -4,7 +4,7 @@
   <div class="jvp__head">
     <div>
       {%- if section.settings.eyebrow != blank -%}<p class="jvp__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      <h2 class="jvp__title">{{ section.settings.heading_1 | escape }}<br>{{ section.settings.heading_2 | escape }} <em>{{ section.settings.heading_em | escape }}</em></h2>
+      <h2 class="jvp__title">{{ section.settings.heading_1 | escape }}<br>{% if section.settings.heading_2 != blank %}{{ section.settings.heading_2 | escape }} {% endif %}<em>{{ section.settings.heading_em | escape }}</em></h2>
     </div>
     {%- if section.settings.side != blank -%}<div class="jvp__side">{{ section.settings.side }}</div>{%- endif -%}
   </div>
@@ -73,8 +73,8 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Real connection starts here" },
     { "type": "text", "id": "heading_1", "label": "Heading, line 1", "default": "The people behind" },
-    { "type": "text", "id": "heading_2", "label": "Heading, line 2", "default": "your" },
-    { "type": "text", "id": "heading_em", "label": "Heading, highlighted words", "default": "perspective." },
+    { "type": "text", "id": "heading_2", "label": "Heading, line 2 (before highlighted words)" },
+    { "type": "text", "id": "heading_em", "label": "Heading, highlighted words", "default": "Jeevaniti." },
     { "type": "richtext", "id": "side", "label": "Side text", "default": "<p>Astrologers, our founder and the team.<br>One shared vision: a more thoughtful way forward.</p>" },
     { "type": "text", "id": "footer", "label": "Text under the photos", "default": "Meet the Jeevaniti collective" },
     { "type": "text", "id": "concept_note", "label": "Note shown while any illustrative photo is used", "default": "Concept portraits · official team photos coming soon" },

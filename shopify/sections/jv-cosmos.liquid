@@ -1,9 +1,9 @@
 {%- comment -%}
   Cosmic hero: search (type / speak / photo), topic chips, rotating headline, interactive 3D solar system
-  with scroll-driven zoom. The app is shopify/assets/jv-hero.js in the JEEVANITI GitHub repo, served by jsDelivr at a pinned commit (React + three.js also from jsDelivr). Also loads the
+  with scroll-driven zoom. The app is assets/jv-hero.js (built from the JEEVANITI repo; React + three.js load from jsDelivr). Also loads the
   home page's smooth scrolling and the fade in/out on scroll (assets/jv-motion.js).
 {%- endcomment -%}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Ishan11032005GitHub/JEEVANITI@6091afa9da833bb4cece77507f395b0a4e10de8d/shopify/assets/jv-hero.css">
+{{ 'jv-hero.css' | asset_url | stylesheet_tag }}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 {{ 'jv-site.css' | asset_url | stylesheet_tag }}
 <div class="jvh" style="--jvh-top: var(--header-group-height, 0px);">
@@ -29,7 +29,7 @@
     astrologers: [{%- assign hs = section.settings.astrologer_handles | split: ',' -%}{%- for h in hs -%}{%- assign hh = h | strip -%}{%- assign key = 'astrologer-' | append: hh -%}{%- assign pg = pages[key] -%}{%- if pg.title != blank -%}{"slug": {{ hh | json }}, "name": {{ pg.title | json }}},{%- endif -%}{%- endfor -%}null].filter(Boolean)
   };
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/Ishan11032005GitHub/JEEVANITI@6091afa9da833bb4cece77507f395b0a4e10de8d/shopify/assets/jv-hero.js"></script>
+<script type="module" src="{{ 'jv-hero.js' | asset_url }}"></script>
 <script type="module" src="{{ 'jv-motion.js' | asset_url }}"></script>
 
 {% schema %}
