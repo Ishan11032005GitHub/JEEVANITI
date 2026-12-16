@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import SearchHero from '../components/SearchHero';
 import { AstrologerCard, DristiCTA, PhotoSlider, ProductCard, Rail, SectionHead, Testimonials } from '../components/Bits';
 import { useApi } from '../lib/api';
@@ -12,6 +13,21 @@ export default function Home() {
   const [team] = useApi('/team');
   const [testi] = useApi('/testimonials');
   const [best] = useApi('/products?bestseller=1');
+
+  // Our Story and Library live on this page: /our-story and /library land here and glide to their section.
+  const { state, key } = useLocation();
+  const section = state?.section;
+  useEffect(() => {
+    if (!section) return undefined;
+    const go = () => {
+      const el = document.getElementById(section);
+      if (!el) return;
+      if (window.__lenis) window.__lenis.scrollTo(el, { offset: -72, duration: 1.2 });
+      else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+    };
+    const t1 = setTimeout(go, 350), t2 = setTimeout(go, 1500); // second pass after content above has loaded
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [section, key]);
 
   return (
     <>
