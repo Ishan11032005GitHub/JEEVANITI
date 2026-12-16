@@ -1,0 +1,54 @@
+{%- comment -%}
+  Cosmic hero: search (type / speak / photo), topic chips, rotating headline, interactive 3D solar system
+  with scroll-driven zoom. The app is assets/jv-hero.js (React + three.js from jsDelivr). Also loads the
+  home page's smooth scrolling and the fade in/out on scroll (assets/jv-motion.js).
+{%- endcomment -%}
+{{ 'jv-hero.css' | asset_url | stylesheet_tag }}
+{{ 'jv-site.css' | asset_url | stylesheet_tag }}
+<div class="jvh" style="--jvh-top: var(--header-group-height, 0px);">
+  <div data-jvh-root></div>
+</div>
+<script>
+  window.JVH_CONFIG = {
+    astrologersUrl: {{ section.settings.astrologers_url | default: '/pages/astrologers' | json }},
+    kundliUrl: {{ section.settings.kundli_url | default: '/pages/kundli' | json }},
+    journalUrl: {{ section.settings.journal_url | default: '/journal' | json }},
+    shopUrl: {{ section.settings.shop_url | default: routes.all_products_collection_url | json }},
+    storyUrl: {{ routes.root_url | append: '#our-story' | json }},
+    articles: { 'choosing-a-gemstone-what-to-know': '/pages/choosing-a-gemstone-what-to-know' },
+    text: {
+      lead: {{ section.settings.lead | json }},
+      words: [{%- assign words = section.settings.words | split: ',' -%}{%- for w in words -%}{{ w | strip | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+      sub: {{ section.settings.sub | json }},
+      placeholder: {{ section.settings.placeholder | json }}
+    }
+  };
+  window.JVH_DATA = {
+    products: [{%- for p in collections.all.products limit: 100 -%}{"slug": {{ p.handle | json }}, "title": {{ p.title | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+    astrologers: [{%- assign hs = section.settings.astrologer_handles | split: ',' -%}{%- for h in hs -%}{%- assign hh = h | strip -%}{%- assign key = 'astrologer-' | append: hh -%}{%- assign pg = pages[key] -%}{%- if pg.title != blank -%}{"slug": {{ hh | json }}, "name": {{ pg.title | json }}},{%- endif -%}{%- endfor -%}null].filter(Boolean)
+  };
+</script>
+<script type="module" src="{{ 'jv-hero.js' | asset_url }}"></script>
+<script type="module" src="{{ 'jv-motion.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "Cosmic hero",
+  "tag": "section",
+  "class": "jv-cosmos-section",
+  "settings": [
+    { "type": "header", "content": "Headline" },
+    { "type": "text", "id": "lead", "label": "Lead line", "default": "Curious about your" },
+    { "type": "text", "id": "words", "label": "Rotating words (comma separated)", "info": "They change every 2 seconds.", "default": "Career, Relationship, Health, Family Issue" },
+    { "type": "text", "id": "sub", "label": "Line under headline", "default": "Let the stars reveal what lies ahead." },
+    { "type": "text", "id": "placeholder", "label": "Search box placeholder", "default": "What’s on your mind today?" },
+    { "type": "header", "content": "Where search sends people" },
+    { "type": "url", "id": "astrologers_url", "label": "Astrologers page" },
+    { "type": "url", "id": "kundli_url", "label": "Free Kundli page" },
+    { "type": "url", "id": "journal_url", "label": "Journal / articles" },
+    { "type": "url", "id": "shop_url", "label": "Shop" },
+    { "type": "textarea", "id": "astrologer_handles", "label": "Astrologer pages searchable by name", "info": "Page handles without 'astrologer-', comma separated.", "default": "acharya-mahesh-joshi,dhanush-mishra,manish-mishra,aarav-sharma,acharya-anita-sharma,acharya-anupam,acharya-devendra-prasad,acharya-devraj-verma,acharya-indu-prakash,acharya-manoj-shrivastav,acharya-prabhat-mishra,acharya-rekha-sharma,acharya-sundardas-shastri,acharya-sunita-shastri,anand-rai,anupam-kapil,arvind-tripathi,devendra-tiwari,girish-vyas,harish-chandra,hitesh-sharma,kavya-nair,lakshmi-narayan,manish-pathak,meera-joshi,minakshi-sharma,narendra-vasudev,navneet-khurana,nitin-shukla,omkar-joshi,pandit-bejan-daruwalla,pandit-kali-das,pawan-kaushik,pooja-trivedi,prem-kumar-sharma,raghav-mishra,rakesh-jha,ramakrishnan-sastri,richa-shukla,sanjay-rath,sanjeev-kumar-srivastava,saurabh-dubey,sohini-sastri,sundeep-mishra,sunita-menon,vaibhav-verma,vishwanath-upadhyay,vivek-pandey" }
+  ],
+  "presets": [{ "name": "Cosmic hero" }]
+}
+{% endschema %}

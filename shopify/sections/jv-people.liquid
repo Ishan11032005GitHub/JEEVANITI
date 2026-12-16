@@ -1,0 +1,97 @@
+{%- comment -%} "The people behind your perspective": endless horizontal drift of team portraits. {%- endcomment -%}
+{{ 'jv-site.css' | asset_url | stylesheet_tag }}
+<div class="jvp" id="team" style="--jvp-speed: {{ section.settings.speed }};">
+  <div class="jvp__head">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="jvp__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="jvp__title">{{ section.settings.heading_1 | escape }}<br>{{ section.settings.heading_2 | escape }} <em>{{ section.settings.heading_em | escape }}</em></h2>
+    </div>
+    {%- if section.settings.side != blank -%}<div class="jvp__side">{{ section.settings.side }}</div>{%- endif -%}
+  </div>
+  <div class="jvp__track" data-jvp-track tabindex="0" aria-label="{{ section.settings.heading_1 | escape }}">
+    {%- assign any_concept = false -%}
+    {%- for pass in (1..2) -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.concept -%}{%- assign any_concept = true -%}{%- endif -%}
+        <figure class="jvp__card" {% if pass == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>
+          {%- if block.settings.image != blank -%}
+            {%- capture alt -%}{%- if pass == 2 -%}{%- elsif block.settings.concept -%}Illustrative {{ block.settings.role }} portrait{%- else -%}{{ block.settings.name }}{%- endif -%}{%- endcapture -%}
+            {{ block.settings.image | image_url: width: 460 | image_tag: alt: alt, loading: 'lazy', draggable: 'false', widths: '230, 460', sizes: '230px' }}
+          {%- else -%}
+            <div class="jvp__ph" aria-hidden="true">{{ block.settings.name | default: block.settings.role | slice: 0 }}</div>
+          {%- endif -%}
+          <figcaption>
+            {%- if block.settings.name != blank -%}<b>{{ block.settings.name | escape }}</b>{%- endif -%}
+            {%- if block.settings.role != blank -%}<span class="jvp__pill">{{ block.settings.role | escape }}</span>{%- endif -%}
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  <div class="jvp__foot">
+    <span>{{ section.settings.footer | escape }}</span>
+    {%- if any_concept and section.settings.concept_note != blank -%}<span class="jvp__note">{{ section.settings.concept_note | escape }}</span>{%- endif -%}
+    <button type="button" class="jvp__toggle" data-jvp-toggle aria-pressed="false">Pause motion</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const el = root.querySelector('[data-jvp-track]');
+    const btn = root.querySelector('[data-jvp-toggle]');
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, pos = 0, last = 0;
+    const speed = parseFloat(getComputedStyle(root).getPropertyValue('--jvp-speed')) || 28;
+    const sync = () => { btn.textContent = playing ? 'Pause motion' : 'Play motion'; btn.setAttribute('aria-pressed', String(!playing)); };
+    sync();
+    btn.addEventListener('click', () => { playing = !playing; last = 0; sync(); });
+    const on = () => { hold = true; }, off = () => { hold = false; };
+    ['pointerenter', 'focusin', 'touchstart'].forEach((e) => el.addEventListener(e, on, { passive: true }));
+    ['pointerleave', 'focusout', 'touchend'].forEach((e) => el.addEventListener(e, off, { passive: true }));
+    el.addEventListener('scroll', () => { const half = el.scrollWidth / 2; if (el.scrollLeft >= half) el.scrollLeft -= half; else if (el.scrollLeft <= 0) el.scrollLeft += half; }, { passive: true });
+    requestAnimationFrame(function tick(t) {
+      requestAnimationFrame(tick);
+      const dt = last ? Math.min(64, t - last) : 0; last = t;
+      const half = el.scrollWidth / 2;
+      if (!playing || hold || document.hidden || half <= el.clientWidth) { pos = el.scrollLeft; return; }
+      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+      pos += (speed * dt) / 1000;
+      if (pos >= half) pos -= half;
+      el.scrollLeft = pos;
+    });
+    let x0 = 0, s0 = 0, down = false;
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.style.cursor = 'grabbing'; });
+    addEventListener('pointermove', (e) => { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+    addEventListener('pointerup', () => { down = false; el.style.cursor = ''; });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Team scroll",
+  "tag": "section",
+  "class": "jv-people-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Real connection starts here" },
+    { "type": "text", "id": "heading_1", "label": "Heading, line 1", "default": "The people behind" },
+    { "type": "text", "id": "heading_2", "label": "Heading, line 2", "default": "your" },
+    { "type": "text", "id": "heading_em", "label": "Heading, highlighted words", "default": "perspective." },
+    { "type": "richtext", "id": "side", "label": "Side text", "default": "<p>Astrologers, our founder and the team.<br>One shared vision: a more thoughtful way forward.</p>" },
+    { "type": "text", "id": "footer", "label": "Text under the photos", "default": "Meet the Jeevaniti collective" },
+    { "type": "text", "id": "concept_note", "label": "Note shown while any illustrative photo is used", "default": "Concept portraits · official team photos coming soon" },
+    { "type": "range", "id": "speed", "label": "Scroll speed", "min": 10, "max": 80, "step": 2, "unit": "px", "default": 28 }
+  ],
+  "blocks": [
+    {
+      "type": "person",
+      "name": "Person",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Astrologer" },
+        { "type": "checkbox", "id": "concept", "label": "Illustrative photo (not the real person)", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Team scroll" }]
+}
+{% endschema %}

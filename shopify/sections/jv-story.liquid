@@ -1,0 +1,33 @@
+{%- comment -%} Our Story, on the home page (menu "Our Story" glides here). {%- endcomment -%}
+{{ 'jv-site.css' | asset_url | stylesheet_tag }}
+<div class="jvs" id="our-story">
+  <div class="jvs__head">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.intro != blank -%}<div class="jvs__intro">{{ section.settings.intro }}</div>{%- endif -%}
+  </div>
+  {%- for block in section.blocks -%}
+    <div class="jvs__part" {{ block.shopify_attributes }}>
+      {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading | escape }}</h3>{%- endif -%}
+      {{ block.settings.text }}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Our Story",
+  "tag": "section",
+  "class": "jv-story-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Jeevaniti – Our Story" },
+    { "type": "richtext", "id": "intro", "label": "Introduction" }
+  ],
+  "blocks": [
+    { "type": "part", "name": "Story part", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Our Story" }]
+}
+{% endschema %}

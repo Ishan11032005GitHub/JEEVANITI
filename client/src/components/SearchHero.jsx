@@ -23,7 +23,12 @@ const GRAHA_INFO = {
   neptune: { name: 'Neptune', graha: null, text: 'Not one of the nine grahas of Vedic astrology.' },
 };
 
-const ROTATE = ['Career', 'Relationship', 'Health', 'Family Issue'];
+// Copy can be overridden by the host page (the Shopify theme section passes its editor settings).
+const TEXT = (typeof window !== 'undefined' && window.JVH_CONFIG && window.JVH_CONFIG.text) || {};
+const ROTATE = TEXT.words && TEXT.words.length ? TEXT.words : ['Career', 'Relationship', 'Health', 'Family Issue'];
+const T_LEAD = TEXT.lead || 'Curious about your';
+const T_SUB = TEXT.sub || 'Let the stars reveal what lies ahead.';
+const T_PLACEHOLDER = TEXT.placeholder || 'What’s on your mind today?';
 
 /** Cycles through words every `ms`, sliding each one in. */
 function RotatingWord({ words, ms = 2000 }) {
@@ -151,7 +156,7 @@ export default function SearchHero() {
           <form className="csearch" role="search" onSubmit={(e) => { e.preventDefault(); search(q); }}>
             <input
               type="search" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search"
-              placeholder="What’s on your mind today?" aria-label="Your question"
+              placeholder={T_PLACEHOLDER} aria-label="Your question"
             />
             {SR && (
               <button type="button" className="lang-toggle" onClick={() => setLang(lang === 'en-IN' ? 'hi-IN' : 'en-IN')}
@@ -177,10 +182,10 @@ export default function SearchHero() {
             {HERO_CHIPS.map((k) => <button key={k} type="button" className="cchip" onClick={() => go(k, '')}>{TOPICS[k].label}</button>)}
           </div>
 
-          <h1 className="cosmos__title" aria-label={`Curious about your ${ROTATE.join(', ')}?`}>
-            <span aria-hidden="true">Curious about your<br /><RotatingWord words={ROTATE} />?</span>
+          <h1 className="cosmos__title" aria-label={`${T_LEAD} ${ROTATE.join(', ')}?`}>
+            <span aria-hidden="true">{T_LEAD}<br /><RotatingWord words={ROTATE} />?</span>
           </h1>
-          <p className="cosmos__sub">Let the stars reveal what lies ahead.</p>
+          <p className="cosmos__sub">{T_SUB}</p>
         </div>
 
         {info && (
