@@ -7,7 +7,10 @@ const team = [
   ['Acharya Mahesh Joshi', 'Vedic astrologer', '/media/astrologers/acharya-mahesh-joshi.jpg'],
   ['Acharya Dhanush Mishra', 'Vedic astrologer', '/media/astrologers/acharya-dhanush-mishra.jpg'],
   ['Manish Mishra', 'Vedic astrologer', '/media/astrologers/manish-mishra.jpg'],
+  ['', 'Astrologer', '/media/team/astrologer-concept-1.jpg'],
+  ['', 'Astrologer', '/media/team/astrologer-concept-2.jpg'],
   ['Support team', 'Customer care', '/media/team/support-concept.jpg'],
+  ['', 'Team', '/media/team/team-concept-2.jpg'],
 ];
 
 function syncTeam(db) {

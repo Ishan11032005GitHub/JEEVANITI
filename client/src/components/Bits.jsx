@@ -147,8 +147,8 @@ export function PhotoSlider({ team }) {
   if (!team?.length) return null;
   const card = (t, i, dup) => (
     <figure key={(dup ? 'd' : '') + (t.id ?? i)} className="people__card" aria-hidden={dup || undefined}>
-      {t.photo ? <img src={t.photo} alt={dup ? '' : (/concept/.test(t.photo) ? `Illustrative ${t.role} portrait` : t.name)} loading="lazy" draggable="false" /> : <div className="people__ph" aria-hidden="true">{initials(t.name)}</div>}
-      <figcaption><b>{t.name}</b><span className="people__pill">{t.role}</span></figcaption>
+      {t.photo ? <img src={t.photo} alt={dup ? '' : (/concept/.test(t.photo) ? `Illustrative ${t.role} portrait` : t.name)} loading="lazy" draggable="false" /> : <div className="people__ph" aria-hidden="true">{initials(t.name || t.role)}</div>}
+      <figcaption>{t.name && <b>{t.name}</b>}<span className="people__pill">{t.role}</span></figcaption>
     </figure>
   );
   return (
