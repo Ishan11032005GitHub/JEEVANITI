@@ -652,3 +652,11 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .people__card img, .people__ph { transition: none; } }
 .people__note { font-size: 12px; text-align: center; }
 @media (max-width: 640px) { .people__foot { flex-wrap: wrap; } .people__note { order: 3; width: 100%; text-align: left; } }
+
+/* hero rotating word */
+.rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; transition: width .55s cubic-bezier(.2,.7,.2,1); }
+.rot__w { grid-area: 1 / 1; justify-self: start; width: max-content; padding-right: .08em; white-space: nowrap; opacity: 0; transform: translateY(70%); filter: blur(4px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+.rot__w.is-on { opacity: 1; transform: none; filter: none; }
+.rot__w.is-out { transform: translateY(-70%); }
+@media (prefers-reduced-motion: reduce) { .rot__w { transform: none; filter: none; transition: opacity .3s; } }

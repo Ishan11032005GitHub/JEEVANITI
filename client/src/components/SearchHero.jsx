@@ -23,6 +23,32 @@ const GRAHA_INFO = {
   neptune: { name: 'Neptune', graha: null, text: 'Not one of the nine grahas of Vedic astrology.' },
 };
 
+const ROTATE = ['Career', 'Relationship', 'Health', 'Family Issue'];
+
+/** Cycles through words every `ms`, sliding each one in. */
+function RotatingWord({ words, ms = 2000 }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => { if (!document.hidden) setI((n) => (n + 1) % words.length); }, ms);
+    return () => clearInterval(id);
+  }, [words.length, ms]);
+  // the box eases to the current word's width, so the "?" always sits right after it
+  const box = useRef(null);
+  const [w, setW] = useState(null);
+  useEffect(() => {
+    const measure = () => { const el = box.current?.children[i]; if (el) setW(el.scrollWidth); };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [i]);
+  return (
+    <span className="rot" ref={box} style={w ? { width: w } : undefined}>
+      {words.map((w, k) => <em key={w} className={'rot__w' + (k === i ? ' is-on' : '') + (k === (i - 1 + words.length) % words.length ? ' is-out' : '')}>{w}</em>)}
+    </span>
+  );
+}
+
 export default function SearchHero() {
   const nav = useNavigate();
   const [q, setQ] = useState('');
@@ -151,8 +177,10 @@ export default function SearchHero() {
             {HERO_CHIPS.map((k) => <button key={k} type="button" className="cchip" onClick={() => go(k, '')}>{TOPICS[k].label}</button>)}
           </div>
 
-          <h1 className="cosmos__title">Your questions.<br />A universe of <em>possibilities.</em></h1>
-          <p className="cosmos__sub">Life doesn’t come with a map. Let’s find your next step, together.</p>
+          <h1 className="cosmos__title" aria-label={`Curious about your ${ROTATE.join(', ')}?`}>
+            <span aria-hidden="true">Curious about your<br /><RotatingWord words={ROTATE} />?</span>
+          </h1>
+          <p className="cosmos__sub">Let the stars reveal what lies ahead.</p>
         </div>
 
         {info && (
