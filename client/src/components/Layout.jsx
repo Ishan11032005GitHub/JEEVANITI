@@ -50,8 +50,8 @@ export default function Layout() {
             <NavLink to="/astrologers" onClick={glide('astrologers')}>Our Astrologers</NavLink>
             <NavLink to="/kundli" onClick={glide('kundli')}>3D Kundli</NavLink>
             <NavLink to="/shop" onClick={glide('shop')}>Shop</NavLink>
-            <NavLink to="/our-story" onClick={() => setOpen(false)}>Our Story</NavLink>
-            <NavLink to="/library" onClick={() => setOpen(false)}>Library</NavLink>
+            <NavLink to="/our-story" onClick={glide('our-story')}>Our Story</NavLink>
+            <NavLink to="/library" onClick={glide('library')}>Library</NavLink>
             <a href={DRISHTI_URL} target="_blank" rel="noopener" className="nav__dristi">Talk to Drishti AI</a>
             <a href="#contact" onClick={(e) => { setOpen(false); const el = document.getElementById('contact'); if (!el) return; e.preventDefault(); if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.2 }); else el.scrollIntoView({ behavior: 'smooth' }); }}>Contact</a>
           </nav>
@@ -78,8 +78,8 @@ export default function Layout() {
             <Link to="/astrologers" onClick={glide('astrologers')}>Our Astrologers</Link>
             <Link to="/kundli" onClick={glide('kundli')}>Free 3D Kundli</Link>
             <Link to="/shop" onClick={glide('shop')}>Shop</Link>
-            <Link to="/our-story" onClick={() => setOpen(false)}>Our Story</Link>
-            <Link to="/library" onClick={() => setOpen(false)}>Library</Link>
+            <Link to="/our-story" onClick={glide('our-story')}>Our Story</Link>
+            <Link to="/library" onClick={glide('library')}>Library</Link>
             <a href={DRISHTI_URL} target="_blank" rel="noopener">Talk to Drishti AI</a>
           </div>
           <div>

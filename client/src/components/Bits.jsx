@@ -133,17 +133,6 @@ export function PhotoSlider({ team }) {
     return () => { el.removeEventListener('pointerdown', dn); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
   }, [team]);
 
-  // fade up when it scrolls into view
-  const secRef = useRef(null);
-  useEffect(() => {
-    const el = secRef.current;
-    if (!el) return undefined;
-    if (!('IntersectionObserver' in window)) { el.classList.add('visible'); return undefined; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('visible'); io.disconnect(); } }, { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [team]);
-
   if (!team?.length) return null;
   const card = (t, i, dup) => (
     <figure key={(dup ? 'd' : '') + (t.id ?? i)} className="people__card" aria-hidden={dup || undefined}>
@@ -152,7 +141,7 @@ export function PhotoSlider({ team }) {
     </figure>
   );
   return (
-    <section className="sec people reveal" ref={secRef} aria-labelledby="people-h">
+    <section className="sec people" aria-labelledby="people-h">
       <div className="wrap people__head">
         <div>
           <p className="people__eyebrow">Real connection starts here</p>

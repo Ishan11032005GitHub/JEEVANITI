@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Elements that rise into view on scroll, and elements that tilt in 3D under the pointer.
-const REVEAL = '.trust, .feature-quote, .testi__cta, .kteaser, .kform, .kres__summary > *, .kres__grid > *, .shead, .grid > *, .slider__item, .cta, .notice, .pkg, .book__side, .pdp > *, .done, .cart li, .topic-filter';
+const REVEAL = '.people__head, .people__track, .people__foot, .story-head, .prose > *, .lib__card, .rail__item, .dristi-cta, .trust, .feature-quote, .testi__cta, .kteaser, .kform, .kres__summary > *, .kres__grid > *, .shead, .grid > *, .slider__item, .cta, .notice, .pkg, .book__side, .pdp > *, .done, .cart li, .topic-filter';
 const TILT = '.feature-quote, .astro, .product, .quote, .pkg, .hero__stage, .cta, .slider__item';
 
 /** Scroll reveal + 3D pointer tilt for the whole site. Re-scans when the route or content changes. */
@@ -11,11 +11,15 @@ export function useMotion(pathname) {
   // ---- scroll reveal ----
   useEffect(() => {
     if (reduced() || !('IntersectionObserver' in window)) return undefined;
+    // Fade/rise in when entering, fade out when leaving - in both scroll directions, every time.
+    // Leaving through the top drifts up, leaving through the bottom drifts down.
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        const el = e.target;
+        if (e.intersectionRatio >= 0.12) { el.classList.add('in'); el.classList.remove('out-up'); }
+        else if (!e.isIntersecting) { el.classList.remove('in'); el.classList.toggle('out-up', e.boundingClientRect.top < 0); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { threshold: [0, 0.12] });
 
     const scan = () => {
       document.querySelectorAll(REVEAL).forEach((el) => {
@@ -24,8 +28,6 @@ export function useMotion(pathname) {
         // stagger siblings in the same grid/row
         const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
         el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.92) { el.classList.add('reveal', 'in'); return; } // already on screen
         el.classList.add('reveal');
         io.observe(el);
       });
