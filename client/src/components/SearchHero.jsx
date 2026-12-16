@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CHIPS, TOPICS, findTopic } from '../lib/topics';
+import { CHIPS, TOPICS } from '../lib/topics';
+import { routeQuery } from '../lib/route';
+import { useApi } from '../lib/api';
+import { DRISHTI_URL } from '../lib/links';
 import Hero3D from './Hero3D';
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
@@ -23,12 +26,14 @@ export default function SearchHero({ introVideo }) {
     nav('/astrologers?' + p.toString());
   };
 
+  const [products] = useApi('/products');
+  const [astrologers] = useApi('/astrologers');
   const search = (text) => {
-    const t = text.trim();
-    if (!t) return;
-    const topic = findTopic(t);
-    setStatus(topic ? `Taking you to our ${TOPICS[topic].label} astrologers…` : 'Finding the right astrologer…');
-    go(topic, t);
+    const r = routeQuery(text, { products, astrologers });
+    if (!r) return;
+    setStatus(r.label);
+    if (r.external === 'drishti') { window.open(DRISHTI_URL, '_blank', 'noopener'); return; }
+    nav(r.to);
   };
 
   // ---- voice ----

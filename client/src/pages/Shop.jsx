@@ -1,16 +1,24 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ProductArt, ProductCard, SectionHead } from '../components/Bits';
 import { api, rupees, useApi } from '../lib/api';
 import { useCart } from '../lib/cart';
 
 export function Shop() {
   const [products] = useApi('/products');
+  const [params] = useSearchParams();
+  const q = (params.get('q') || '').toLowerCase();
+  const SYN = { rudraksha: 'rudraksh', rudrax: 'rudraksh', kachua: 'kachhua', payal: 'anklet', kada: 'bracelet', ratna: 'crystal', gemstone: 'crystal', gem: 'crystal', stone: 'crystal', 'रुद्राक्ष': 'rudraksh' };
+  const words = q.split(/[^a-z0-9\u0900-\u097f]+/).map((w) => SYN[w] || w.replace(/s$/, '')).filter((w) => w.length > 2);
+  const hay = (p) => `${p.title} ${p.slug} ${p.category || ''} ${p.description || ''}`.toLowerCase();
+  const hits = (products || []).filter((p) => words.some((w) => hay(p).includes(w)));
+  const list = hits.length ? hits : products || [];
   return (
     <section className="sec">
       <div className="wrap">
         <SectionHead title="Shop" sub="Natural gemstones, Rudraksha and pyrite. Each piece is hand-sorted." />
-        <div className="grid grid--4 grid--m2">{(products || []).map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+        {hits.length > 0 && <p className="muted" style={{ marginTop: -8 }}>Showing {hits.length} match{hits.length > 1 ? 'es' : ''} for “{params.get('q')}” · <Link to="/shop">See all</Link></p>}
+        <div className="grid grid--4 grid--m2">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
       </div>
     </section>
   );
