@@ -13,7 +13,16 @@ export default function Home() {
 
   return (
     <>
-      <SearchHero introVideo={config?.introVideo} />
+      <SearchHero />
+      {config?.introVideo && (
+        <section className="sec intro-video">
+          <div className="wrap">
+            <div className="hero__video">
+              <video src={config.introVideo} autoPlay muted loop playsInline disablePictureInPicture preload="metadata" aria-label="Jeevan Niti introduction video" />
+            </div>
+          </div>
+        </section>
+      )}
       <PhotoSlider team={team} />
 
       <section className="sec sec--cream" id="astrologers">
