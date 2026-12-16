@@ -41,9 +41,9 @@
 <div class="jvb">
   <div class="jvb__in">
     {%- liquid
-      assign heading = section.settings.heading
-      if heading == blank
-        assign heading = collection.title
+      assign heading = collection.title
+      if collection.handle == 'all' or collection.handle == blank
+        assign heading = section.settings.heading | default: collection.title
       endif
       assign sub = section.settings.subheading
       if collection.handle != 'all' and collection.description != blank
@@ -125,7 +125,7 @@
   "tag": "section",
   "class": "jv-shop-section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop", "info": "Leave empty to show the collection name." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop", "info": "Used on the all-products page; other collections show their own name." },
     { "type": "text", "id": "subheading", "label": "Line under heading", "default": "Natural gemstones, Rudraksha and pyrite. Each piece is hand-sorted." },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" }
