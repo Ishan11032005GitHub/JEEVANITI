@@ -1,13 +1,13 @@
 // Team shown in "Our founder, team & astrologers". Edit here; it is re-synced on every server start.
-// [name, role, photo URL (optional, files in server/media/team/)]
+// [name, role, photo URL (optional, files in server/media/team/)]. *-concept.jpg = illustrative stand-in until a real photo arrives.
 const team = [
   ['Inder Arora', 'Chief Executive Officer (CEO)', '/media/team/inder-arora.jpg'],
-  ['Founder', 'Founder, Jeevan Niti'],
+  ['Founder', 'Founder, Jeevan Niti', '/media/team/founder-concept.jpg'],
   ['Anurodh Shakya', 'Chief Operating Officer (COO)', '/media/team/anurodh-shakya.jpg'],
   ['Acharya Mahesh Joshi', 'Vedic astrologer', '/media/astrologers/acharya-mahesh-joshi.jpg'],
   ['Acharya Dhanush Mishra', 'Vedic astrologer', '/media/astrologers/acharya-dhanush-mishra.jpg'],
   ['Manish Mishra', 'Vedic astrologer', '/media/astrologers/manish-mishra.jpg'],
-  ['Support team', 'Customer care'],
+  ['Support team', 'Customer care', '/media/team/support-concept.jpg'],
 ];
 
 function syncTeam(db) {

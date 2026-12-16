@@ -147,7 +147,7 @@ export function PhotoSlider({ team }) {
   if (!team?.length) return null;
   const card = (t, i, dup) => (
     <figure key={(dup ? 'd' : '') + (t.id ?? i)} className="people__card" aria-hidden={dup || undefined}>
-      {t.photo ? <img src={t.photo} alt={dup ? '' : t.name} loading="lazy" draggable="false" /> : <div className="people__ph" aria-hidden="true">{initials(t.name)}</div>}
+      {t.photo ? <img src={t.photo} alt={dup ? '' : (/concept/.test(t.photo) ? `Illustrative ${t.role} portrait` : t.name)} loading="lazy" draggable="false" /> : <div className="people__ph" aria-hidden="true">{initials(t.name)}</div>}
       <figcaption><b>{t.name}</b><span className="people__pill">{t.role}</span></figcaption>
     </figure>
   );
@@ -167,6 +167,7 @@ export function PhotoSlider({ team }) {
         </div>
         <div className="people__foot">
           <span>Meet the Jeevaniti collective</span>
+          {team.some((t) => /concept/.test(t.photo || '')) && <span className="people__note">Concept portraits · official team photos coming soon</span>}
           <button type="button" className="people__toggle" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing}>
             {playing ? 'Pause motion' : 'Play motion'}
           </button>

@@ -648,3 +648,5 @@ button { font: inherit; }
 .reveal.visible { opacity: 1; transform: none; }
 @media (max-width: 950px) { .people__head { align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .people__card img, .people__ph { transition: none; } }
+.people__note { font-size: 12px; text-align: center; }
+@media (max-width: 640px) { .people__foot { flex-wrap: wrap; } .people__note { order: 3; width: 100%; text-align: left; } }
