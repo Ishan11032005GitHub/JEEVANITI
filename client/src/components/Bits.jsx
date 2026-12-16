@@ -93,38 +93,72 @@ export function ProductArt({ title }) {
 }
 
 export function PhotoSlider({ team }) {
+  // Endless horizontal drift. The list is rendered twice and scrollLeft wraps at the halfway point,
+  // so it never jumps; people can still swipe or drag it. Pauses on hover, focus, touch and when hidden.
   const track = useRef(null);
+  const [playing, setPlaying] = useState(() => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const hold = useRef(false);
   useEffect(() => {
     const el = track.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let paused = false;
-    const stop = () => { paused = true; };
-    const go = () => { paused = false; };
-    el.addEventListener('pointerenter', stop); el.addEventListener('pointerleave', go);
-    el.addEventListener('focusin', stop); el.addEventListener('focusout', go);
-    const id = setInterval(() => {
-      if (paused || document.hidden) return;
-      const item = el.firstElementChild;
-      if (!item) return;
-      const w = item.getBoundingClientRect().width + 20;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + w, behavior: 'smooth' });
-    }, 3000);
-    return () => clearInterval(id);
+    if (!el || !playing) return undefined;
+    let raf = 0, last = 0, pos = el.scrollLeft;
+    const SPEED = 38; // px per second
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(64, t - last) : 0; last = t;
+      const half = el.scrollWidth / 2;
+      if (hold.current || document.hidden || half <= el.clientWidth) { pos = el.scrollLeft; return; }
+      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft; // user moved it
+      pos += (SPEED * dt) / 1000;
+      if (pos >= half) pos -= half;
+      el.scrollLeft = pos;
+    };
+    raf = requestAnimationFrame(tick);
+    const on = () => { hold.current = true; }, off = () => { hold.current = false; };
+    const evs = [['pointerenter', on], ['pointerleave', off], ['focusin', on], ['focusout', off], ['touchstart', on], ['touchend', off]];
+    evs.forEach(([e, f]) => el.addEventListener(e, f, { passive: true }));
+    const wrap = () => { const half = el.scrollWidth / 2; if (el.scrollLeft >= half) el.scrollLeft -= half; else if (el.scrollLeft <= 0) el.scrollLeft += half; };
+    el.addEventListener('scroll', wrap, { passive: true });
+    return () => { cancelAnimationFrame(raf); evs.forEach(([e, f]) => el.removeEventListener(e, f)); el.removeEventListener('scroll', wrap); };
+  }, [playing, team]);
+  // mouse drag (touch already swipes natively)
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return undefined;
+    let x0 = 0, s0 = 0, down = false;
+    const dn = (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.style.cursor = 'grabbing'; };
+    const mv = (e) => { if (down) { el.scrollLeft = s0 - (e.clientX - x0); } };
+    const up = () => { down = false; el.style.cursor = ''; };
+    el.addEventListener('pointerdown', dn); window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    return () => { el.removeEventListener('pointerdown', dn); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
   }, [team]);
 
   if (!team?.length) return null;
+  const card = (t, i, dup) => (
+    <figure key={(dup ? 'd' : '') + (t.id ?? i)} className="people__card" aria-hidden={dup || undefined}>
+      {t.photo ? <img src={t.photo} alt={dup ? '' : t.name} loading="lazy" draggable="false" /> : <div className="people__ph" aria-hidden="true">{initials(t.name)}</div>}
+      <figcaption><b>{t.name}</b><span className="people__pill">{t.role}</span></figcaption>
+    </figure>
+  );
   return (
-    <section className="sec">
+    <section className="sec people" aria-labelledby="people-h">
+      <div className="wrap people__head">
+        <div>
+          <p className="people__eyebrow">Real connection starts here</p>
+          <h2 id="people-h">The people behind<br />your <em>perspective.</em></h2>
+        </div>
+        <p className="people__side">Astrologers, our founder and the team.<br />One shared vision: a more thoughtful way forward.</p>
+      </div>
       <div className="wrap">
-        <SectionHead title="Our founder, team & astrologers" />
-        <div className="slider" ref={track} tabIndex={0} aria-label="Our team">
-          {team.map((t) => (
-            <figure key={t.id} className="slider__item">
-              {t.photo ? <img src={t.photo} alt={t.name} loading="lazy" /> : <div className="slider__ph" aria-hidden="true">{initials(t.name)}</div>}
-              <figcaption><b>{t.name}</b><span>{t.role}</span></figcaption>
-            </figure>
-          ))}
+        <div className="people__track" ref={track} tabIndex={0} aria-label="Our team">
+          {team.map((t, i) => card(t, i, false))}
+          {team.map((t, i) => card(t, i, true))}
+        </div>
+        <div className="people__foot">
+          <span>Meet the Jeevaniti collective</span>
+          <button type="button" className="people__toggle" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing}>
+            {playing ? 'Pause motion' : 'Play motion'}
+          </button>
         </div>
       </div>
     </section>

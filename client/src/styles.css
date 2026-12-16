@@ -624,3 +624,25 @@ button { font: inherit; }
 @media (max-width: 420px) { .csearch .lang-toggle { display: none; } }
 @media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 14px; font-size: 30px; } .cosmos__sub { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .cosmos { height: auto; } .cosmos__stage { position: relative; top: 0; } }
+
+/* people: endless horizontal drift */
+.people { overflow: hidden; }
+.people__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 36px; }
+.people__eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A97C3A; }
+.people h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5.4vw, 66px); line-height: 1.08; color: var(--dark); }
+.people h2 em { font-style: italic; color: #6B3A7A; }
+.people__side { margin: 0 0 8px; max-width: 430px; color: var(--muted); line-height: 1.9; }
+.people__track { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.people__track::-webkit-scrollbar { display: none; }
+.people__card { position: relative; flex: 0 0 clamp(210px, 21vw, 290px); aspect-ratio: 4/5; margin: 0; border-radius: 16px; overflow: hidden; background: #e9e2d6; }
+.people__card img, .people__ph { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; user-select: none; }
+.people__card:hover img { transform: scale(1.04); }
+.people__ph { display: grid; place-items: center; font: 54px var(--serif); color: #fff; background: linear-gradient(135deg, #3a2470, #6B3A7A 55%, #D9692A); }
+.people__card figcaption { position: absolute; inset: auto 0 0; padding: 48px 18px 18px; display: grid; justify-items: start; gap: 8px;
+  background: linear-gradient(transparent, rgba(20, 10, 40, .62)); color: #fff; }
+.people__card figcaption b { font-weight: 600; font-size: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.people__pill { padding: 6px 14px; border-radius: 999px; font-size: 14px; background: rgba(40, 22, 70, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.people__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
+.people__toggle { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 640px) { .people__card { flex-basis: 64vw; } .people__track { gap: 14px; } }
