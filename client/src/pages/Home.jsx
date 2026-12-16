@@ -4,7 +4,6 @@ import SearchHero from '../components/SearchHero';
 import { AstrologerCard, DristiCTA, PhotoSlider, ProductCard, Rail, SectionHead, Testimonials } from '../components/Bits';
 import { useApi } from '../lib/api';
 import { useConfig } from '../App';
-import { StoryBody, STORY_INTRO } from './OurStory';
 import { ARTICLES } from '../lib/articles';
 
 export default function Home() {
@@ -14,7 +13,7 @@ export default function Home() {
   const [testi] = useApi('/testimonials');
   const [best] = useApi('/products?bestseller=1');
 
-  // Our Story and Library live on this page: /our-story and /library land here and glide to their section.
+  // Library lives on this page: /library lands here and glides to its section.
   const { state, key } = useLocation();
   const section = state?.section;
   useEffect(() => {
@@ -75,14 +74,6 @@ export default function Home() {
           <div className="grid grid--4 grid--m2">{(best || []).map((p) => <ProductCard key={p.slug} p={p} />)}</div>
           <p className="center mt"><Link to="/shop" className="btn btn--ghost">Shop all</Link></p>
         </div>
-      </section>
-
-      <section className="sec" id="our-story">
-        <div className="wrap narrow center story-head">
-          <h2>Jeevaniti – Our Story</h2>
-          <p className="lead muted">{STORY_INTRO}</p>
-        </div>
-        <StoryBody />
       </section>
 
       <section className="sec sec--cream" id="library">
