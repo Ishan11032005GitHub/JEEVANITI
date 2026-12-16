@@ -1,6 +1,7 @@
 // Team shown in "Our founder, team & astrologers". Edit here; it is re-synced on every server start.
 // [name, role, photo URL (optional, files in server/media/team/)]
 const team = [
+  ['Inder Arora', 'Chief Executive Officer (CEO)', '/media/team/inder-arora.jpg'],
   ['Founder', 'Founder, Jeevan Niti'],
   ['Anurodh Shakya', 'Chief Operating Officer (COO)', '/media/team/anurodh-shakya.jpg'],
   ['Acharya Mahesh Joshi', 'Vedic astrologer'],
