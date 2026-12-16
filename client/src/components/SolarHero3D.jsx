@@ -166,7 +166,7 @@ const SolarHero3D = forwardRef(function SolarHero3D({ progress, onSelect, onRead
         const content = stage.querySelector('.cosmos__content'); const ctrl = stage.querySelector('.cosmos__ctrl');
         const top = content ? (content.offsetTop + content.offsetHeight + 14) / sr.height : 0.4;
         const bottom = ctrl ? (ctrl.offsetTop - 10) / sr.height : 0.88;
-        if (bottom - top > 0.12) band = { top, bottom };
+        if (bottom - top > 0.06) band = { top, bottom };
       };
       const baseDist = (frac = 0.5) => {
         const tan = Math.tan((camera.fov * Math.PI) / 360);

@@ -626,7 +626,7 @@ html { scroll-behavior: smooth; }
   .cinfo { bottom: 120px; }
 }
 @media (max-width: 420px) { .csearch .lang-toggle { display: none; } }
-@media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 6px; font-size: 30px; } .cosmos__sub { font-size: 15px; } }
+@media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 6px; font-size: 30px; } .cosmos__sub { font-size: 15px; } } @media (max-width: 400px) { .csearch { padding-left: 14px; } .csearch__go { padding: 11px 16px; font-size: 16px; } .cicon { width: 34px; height: 34px; } .cosmos__hint { font-size: 12px; } .cchip { padding: 7px 14px; font-size: 14px; } } @media (max-height: 700px) and (max-width: 760px) { .csearch { margin-top: 16px; } .cchips { margin-top: 12px; } .cosmos__sub { margin-bottom: 0; } } @media (max-width: 360px) { .cbar { gap: 6px; } .cselect, .cbar__btns { height: 44px; } .cselect { padding: 0 8px 0 14px; } .cselect select { font-size: 14px; padding-right: 22px; } .cbar__btns { padding: 0 4px; } .cbar__btns button { width: 34px; height: 34px; } .cbar { max-width: 100%; } .cosmos__ctrl { padding: 0 8px; bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .cosmos { height: auto; } .cosmos__stage { position: relative; top: 0; } }
 
 /* people: endless horizontal drift (matches reference: 230x290 cards, 18px gap, ~28px/s) */
