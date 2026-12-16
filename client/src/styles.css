@@ -625,24 +625,26 @@ button { font: inherit; }
 @media (max-height: 640px) and (max-width: 760px) { .cosmos__title { margin-top: 14px; font-size: 30px; } .cosmos__sub { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .cosmos { height: auto; } .cosmos__stage { position: relative; top: 0; } }
 
-/* people: endless horizontal drift */
-.people { overflow: hidden; }
-.people__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 36px; }
-.people__eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A97C3A; }
-.people h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5.4vw, 66px); line-height: 1.08; color: var(--dark); }
+/* people: endless horizontal drift (matches reference: 230x290 cards, 18px gap, ~28px/s) */
+.people { overflow: hidden; padding-top: 65px; }
+.people__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 38px; }
+.people__eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A97C3A; }
+.people h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.08; color: #2F1B32; }
 .people h2 em { font-style: italic; color: #6B3A7A; }
-.people__side { margin: 0 0 8px; max-width: 430px; color: var(--muted); line-height: 1.9; }
-.people__track { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.people__side { margin: 0 0 4px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.people__track { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 12px; cursor: grab; }
 .people__track::-webkit-scrollbar { display: none; }
-.people__card { position: relative; flex: 0 0 clamp(210px, 21vw, 290px); aspect-ratio: 4/5; margin: 0; border-radius: 16px; overflow: hidden; background: #e9e2d6; }
-.people__card img, .people__ph { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; user-select: none; }
-.people__card:hover img { transform: scale(1.04); }
-.people__ph { display: grid; place-items: center; font: 54px var(--serif); color: #fff; background: linear-gradient(135deg, #3a2470, #6B3A7A 55%, #D9692A); }
-.people__card figcaption { position: absolute; inset: auto 0 0; padding: 48px 18px 18px; display: grid; justify-items: start; gap: 8px;
-  background: linear-gradient(transparent, rgba(20, 10, 40, .62)); color: #fff; }
-.people__card figcaption b { font-weight: 600; font-size: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
-.people__pill { padding: 6px 14px; border-radius: 999px; font-size: 14px; background: rgba(40, 22, 70, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.people__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
+.people__card { position: relative; flex: 0 0 230px; height: 290px; margin: 0; border-radius: 10px; overflow: hidden; background: #e9e2d6; }
+.people__card img, .people__ph { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none;
+  filter: saturate(.6); transition: filter .5s, transform .5s; }
+.people__card:hover img, .people__card:hover .people__ph { filter: saturate(1); transform: scale(1.02); }
+.people__ph { display: grid; place-items: center; font: 48px var(--serif); color: #fff; background: linear-gradient(135deg, #3a2470, #6B3A7A 55%, #D9692A); }
+.people__card figcaption { position: absolute; left: 15px; right: 15px; bottom: 15px; display: grid; justify-items: start; gap: 6px; color: #fff; }
+.people__card figcaption b { font-weight: 600; font-size: 14px; text-shadow: 0 1px 10px #000; }
+.people__pill { padding: 5px 12px; border-radius: 20px; font-size: 12px; text-shadow: 0 1px 10px #000; background: rgba(47, 27, 50, .5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.people__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; font-size: 13px; color: var(--muted); }
 .people__toggle { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-@media (max-width: 640px) { .people__card { flex-basis: 64vw; } .people__track { gap: 14px; } }
+.reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s, transform .8s; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (max-width: 950px) { .people__head { align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .people__card img, .people__ph { transition: none; } }
