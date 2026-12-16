@@ -59,13 +59,7 @@ const videos = [
   ['Customer 1', '', null], ['Customer 2', '', null], ['Customer 3', '', null], ['Customer 4', '', null],
 ];
 
-const team = [
-  ['Founder', 'Founder, Jeevan Niti'],
-  ['Acharya Mahesh Joshi', 'Vedic astrologer'],
-  ['Acharya Dhanush Mishra', 'Vedic astrologer'],
-  ['Manish Mishra', 'Vedic astrologer'],
-  ['Support team', 'Customer care'],
-];
+const { team } = require('./team');
 
 const packages = [
   { code: 'p499', label: 'Starter', price: 499, duration: 'Duration to be confirmed',
@@ -90,8 +84,8 @@ const run = db.transaction(() => {
   const it = db.prepare('INSERT INTO testimonials (kind,name,place,text,rating,video_url,topic,date_label,sort) VALUES (?,?,?,?,?,?,?,?,?)');
   videos.forEach((v, i) => it.run('video', v[0], v[1], null, null, v[2], null, null, i));
   quotes.forEach((q, i) => it.run('quote', q[0], q[1], q[2], q[3], null, q[4], q[5], i));
-  const im = db.prepare('INSERT INTO team (name,role,sort) VALUES (?,?,?)');
-  team.forEach((t, i) => im.run(t[0], t[1], i));
+  const im = db.prepare('INSERT INTO team (name,role,photo,sort) VALUES (?,?,?,?)');
+  team.forEach((t, i) => im.run(t[0], t[1], t[2] || null, i));
   const ik = db.prepare('INSERT INTO packages (code,label,price,duration,badge,benefits,is_custom,sort) VALUES (?,?,?,?,?,?,?,?)');
   packages.forEach((k, i) => ik.run(k.code, k.label, k.price, k.duration, k.badge || null, J(k.benefits), k.is_custom || 0, i));
 });

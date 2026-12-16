@@ -224,6 +224,7 @@ app.use((err, _req, res, _next) => { console.error(err); res.status(500).json({ 
 
 if (require.main === module) {
   if (!db.prepare('SELECT COUNT(*) n FROM astrologers').get().n) require('./seed');
+  require('./team').syncTeam(db);
   app.listen(config.port, () => console.log(`Jeevan Niti API on http://localhost:${config.port}`));
 }
 module.exports = app;
