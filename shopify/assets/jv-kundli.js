@@ -1,19 +1,19 @@
-import { jsx as _, jsxs as D } from "https://cdn.jsdelivr.net/npm/react@18.3.1/jsx-runtime/+esm";
-import { createRoot as Qt } from "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/client/+esm";
-import { lazy as Ht, useState as J, useRef as tt, useEffect as et, useMemo as te, Suspense as ee } from "https://cdn.jsdelivr.net/npm/react@18.3.1/+esm";
-import { Controls as ne, Vector3 as $, MOUSE as v0, TOUCH as w0, Quaternion as yt, Spherical as bt, Vector2 as W, Ray as se, Plane as oe, MathUtils as ae } from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
-function ie(n) {
+import { jsx as _, jsxs as P } from "https://cdn.jsdelivr.net/npm/react@18.3.1/jsx-runtime/+esm";
+import { createRoot as te } from "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/client/+esm";
+import { lazy as ee, useState as J, useRef as nt, useEffect as st, useMemo as ne, Suspense as se } from "https://cdn.jsdelivr.net/npm/react@18.3.1/+esm";
+import { Controls as oe, Vector3 as $, MOUSE as x0, TOUCH as P0, Quaternion as gt, Spherical as Mt, Vector2 as X, Ray as ae, Plane as ie, MathUtils as re } from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+function ce(n) {
   const t = window.JVH_CONFIG || {}, e = new URL(n, "https://x.invalid"), s = e.pathname, o = e.searchParams, i = (a) => {
     const c = new URLSearchParams(a).toString();
     return c ? "?" + c : "";
   };
   return s === "/astrologers" ? (t.astrologersUrl || "/pages/astrologers") + i(Object.fromEntries(o)) : s.startsWith("/book/") ? "/pages/astrologer-" + s.slice(6).replace(/^acharya-/, (a) => a) : s.startsWith("/product/") ? "/products/" + s.slice(9) : s === "/shop" ? o.get("q") ? "/search" + i({ type: "product", q: o.get("q") }) : t.shopUrl || "/collections/all" : s === "/cart" ? "/cart" : s === "/kundli" ? t.kundliUrl || "/pages/astrologers" : s === "/our-story" ? t.storyUrl || "/#our-story" : s === "/library" ? t.journalUrl || "/journal" : s.startsWith("/library/") ? t.articles && t.articles[s.slice(9)] || t.journalUrl || "/journal" : n;
 }
-function re({ to: n, children: t, ...e }) {
-  return /* @__PURE__ */ _("a", { href: ie(n), ...e, children: t });
+function le({ to: n, children: t, ...e }) {
+  return /* @__PURE__ */ _("a", { href: ce(n), ...e, children: t });
 }
-function ce({ eyebrow: n, title: t, sub: e }) {
-  return /* @__PURE__ */ D("div", { className: "shead", children: [
+function he({ eyebrow: n, title: t, sub: e }) {
+  return /* @__PURE__ */ P("div", { className: "shead", children: [
     n && /* @__PURE__ */ _("p", { className: "eyebrow", children: n }),
     /* @__PURE__ */ _("h2", { children: t }),
     e && /* @__PURE__ */ _("p", { className: "muted", children: e })
@@ -52,20 +52,20 @@ function ce({ eyebrow: n, title: t, sub: e }) {
  * @author Don Cross <cosinekitty@gmail.com>
  * @license MIT
  */
-const Ct = 173.1446326846693, le = 14959787069098932e-8, a0 = 0.017453292519943295, gt = 57.29577951308232, he = 365.24217, Mt = /* @__PURE__ */ new Date("2000-01-01T12:00:00Z"), t0 = 2 * Math.PI, n0 = 3600 * (180 / Math.PI), S0 = 484813681109536e-20, ue = 180 * 60 * 60, de = 2 * ue, pe = 6378.1366, me = pe / le, Ot = 81.30056, mt = 2959122082855911e-19, nt = 2825345909524226e-22, st = 8459715185680659e-23, ot = 1292024916781969e-23, at = 1524358900784276e-23;
-function C0(n) {
+const It = 173.1446326846693, ue = 14959787069098932e-8, a0 = 0.017453292519943295, wt = 57.29577951308232, de = 365.24217, St = /* @__PURE__ */ new Date("2000-01-01T12:00:00Z"), t0 = 2 * Math.PI, n0 = 3600 * (180 / Math.PI), v0 = 484813681109536e-20, pe = 180 * 60 * 60, me = 2 * pe, fe = 6378.1366, _e = fe / ue, jt = 81.30056, _t = 2959122082855911e-19, ot = 2825345909524226e-22, at = 8459715185680659e-23, it = 1292024916781969e-23, rt = 1524358900784276e-23;
+function O0(n) {
   if (!Number.isFinite(n))
     throw console.trace(), `Value is not a finite number: ${n}`;
   return n;
 }
-function M0(n) {
+function S0(n) {
   return n - Math.floor(n);
 }
 var b;
 (function(n) {
   n.Sun = "Sun", n.Moon = "Moon", n.Mercury = "Mercury", n.Venus = "Venus", n.Earth = "Earth", n.Mars = "Mars", n.Jupiter = "Jupiter", n.Saturn = "Saturn", n.Uranus = "Uranus", n.Neptune = "Neptune", n.Pluto = "Pluto", n.SSB = "SSB", n.EMB = "EMB", n.Star1 = "Star1", n.Star2 = "Star2", n.Star3 = "Star3", n.Star4 = "Star4", n.Star5 = "Star5", n.Star6 = "Star6", n.Star7 = "Star7", n.Star8 = "Star8";
 })(b || (b = {}));
-const fe = [
+const ye = [
   b.Star1,
   b.Star2,
   b.Star3,
@@ -74,7 +74,7 @@ const fe = [
   b.Star6,
   b.Star7,
   b.Star8
-], _e = [
+], be = [
   { ra: 0, dec: 0, dist: 0 },
   { ra: 0, dec: 0, dist: 0 },
   { ra: 0, dec: 0, dist: 0 },
@@ -84,12 +84,12 @@ const fe = [
   { ra: 0, dec: 0, dist: 0 },
   { ra: 0, dec: 0, dist: 0 }
 ];
-function ye(n) {
-  const t = fe.indexOf(n);
-  return t >= 0 ? _e[t] : null;
+function ge(n) {
+  const t = ye.indexOf(n);
+  return t >= 0 ? be[t] : null;
 }
-function ft(n) {
-  const t = ye(n);
+function yt(n) {
+  const t = ge(n);
   return t && t.dist > 0 ? t : null;
 }
 var Q;
@@ -733,32 +733,32 @@ const s0 = {
     ]
   ]
 };
-function be(n) {
+function Me(n) {
   var t, e, s, o, i, a, c;
-  const r = 2e3 + (n - 14) / he;
+  const r = 2e3 + (n - 14) / de;
   return r < -500 ? (t = (r - 1820) / 100, -20 + 32 * t * t) : r < 500 ? (t = r / 100, e = t * t, s = t * e, o = e * e, i = e * s, a = s * s, 10583.6 - 1014.41 * t + 33.78311 * e - 5.952053 * s - 0.1798452 * o + 0.022174192 * i + 0.0090316521 * a) : r < 1600 ? (t = (r - 1e3) / 100, e = t * t, s = t * e, o = e * e, i = e * s, a = s * s, 1574.2 - 556.01 * t + 71.23472 * e + 0.319781 * s - 0.8503463 * o - 5050998e-9 * i + 0.0083572073 * a) : r < 1700 ? (t = r - 1600, e = t * t, s = t * e, 120 - 0.9808 * t - 0.01532 * e + s / 7129) : r < 1800 ? (t = r - 1700, e = t * t, s = t * e, o = e * e, 8.83 + 0.1603 * t - 59285e-7 * e + 13336e-8 * s - o / 1174e3) : r < 1860 ? (t = r - 1800, e = t * t, s = t * e, o = e * e, i = e * s, a = s * s, c = s * o, 13.72 - 0.332447 * t + 68612e-7 * e + 41116e-7 * s - 37436e-8 * o + 121272e-10 * i - 1699e-10 * a + 875e-12 * c) : r < 1900 ? (t = r - 1860, e = t * t, s = t * e, o = e * e, i = e * s, 7.62 + 0.5737 * t - 0.251754 * e + 0.01680668 * s - 4473624e-10 * o + i / 233174) : r < 1920 ? (t = r - 1900, e = t * t, s = t * e, o = e * e, -2.79 + 1.494119 * t - 0.0598939 * e + 61966e-7 * s - 197e-6 * o) : r < 1941 ? (t = r - 1920, e = t * t, s = t * e, 21.2 + 0.84493 * t - 0.0761 * e + 20936e-7 * s) : r < 1961 ? (t = r - 1950, e = t * t, s = t * e, 29.07 + 0.407 * t - e / 233 + s / 2547) : r < 1986 ? (t = r - 1975, e = t * t, s = t * e, 45.45 + 1.067 * t - e / 260 - s / 718) : r < 2005 ? (t = r - 2e3, e = t * t, s = t * e, o = e * e, i = e * s, 63.86 + 0.3345 * t - 0.060374 * e + 17275e-7 * s + 651814e-9 * o + 2373599e-11 * i) : r < 2050 ? (t = r - 2e3, 62.92 + 0.32217 * t + 5589e-6 * t * t) : r < 2150 ? (t = (r - 1820) / 100, -20 + 32 * t * t - 0.5628 * (2150 - r)) : (t = (r - 1820) / 100, -20 + 32 * t * t);
 }
-let ge = be;
-function wt(n) {
-  return n + ge(n) / 86400;
+let we = Me;
+function Pt(n) {
+  return n + we(n) / 86400;
 }
-class D0 {
+class A0 {
   /**
    * @param {FlexibleDateTime} date
    *      A JavaScript Date object, a numeric UTC value expressed in J2000 days, or another AstroTime object.
    */
   constructor(t) {
-    if (t instanceof D0) {
+    if (t instanceof A0) {
       this.date = t.date, this.ut = t.ut, this.tt = t.tt;
       return;
     }
     const e = 1e3 * 3600 * 24;
     if (t instanceof Date && Number.isFinite(t.getTime())) {
-      this.date = t, this.ut = (t.getTime() - Mt.getTime()) / e, this.tt = wt(this.ut);
+      this.date = t, this.ut = (t.getTime() - St.getTime()) / e, this.tt = Pt(this.ut);
       return;
     }
     if (Number.isFinite(t)) {
-      this.date = new Date(Mt.getTime() + t * e), this.ut = t, this.tt = wt(this.ut);
+      this.date = new Date(St.getTime() + t * e), this.ut = t, this.tt = Pt(this.ut);
       return;
     }
     throw "Argument must be a Date object, an AstroTime object, or a numeric UTC Julian date.";
@@ -782,7 +782,7 @@ class D0 {
    *      An `AstroTime` object for the specified terrestrial time.
    */
   static FromTerrestrialTime(t) {
-    let e = new D0(t);
+    let e = new A0(t);
     for (; ; ) {
       const s = t - e.tt;
       if (Math.abs(s) < 1e-12)
@@ -811,15 +811,15 @@ class D0 {
    * @returns {AstroTime}
    */
   AddDays(t) {
-    return new D0(this.ut + t);
+    return new A0(this.ut + t);
   }
 }
 function B(n) {
-  return n instanceof D0 ? n : new D0(n);
+  return n instanceof A0 ? n : new A0(n);
 }
-function Me(n) {
+function Se(n) {
   function t(g) {
-    return g % de * S0;
+    return g % me * v0;
   }
   const e = n.tt / 36525, s = t(128710479305e-5 + e * 1295965810481e-4), o = t(335779.526232 + e * 17395272628478e-4), i = t(107226070369e-5 + e * 1602961601209e-3), a = t(450160.398036 - e * 69628905431e-4);
   let c = Math.sin(a), r = Math.cos(a), d = (-172064161 - 174666 * e) * c + 33386 * r, l = (92052331 + 9086 * e) * r + 15377 * c, p = 2 * (o - i + a);
@@ -828,15 +828,15 @@ function Me(n) {
     deps: 388e-6 + l * 1e-7
   };
 }
-function It(n) {
+function Et(n) {
   var t = n.tt / 36525, e = ((((-434e-10 * t - 576e-9) * t + 20034e-7) * t - 1831e-7) * t - 46.836769) * t + 84381.406;
   return e / 3600;
 }
-var R0;
-function W0(n) {
-  if (!R0 || Math.abs(R0.tt - n.tt) > 1e-6) {
-    const t = Me(n), e = It(n), s = e + t.deps / 3600;
-    R0 = {
+var F0;
+function X0(n) {
+  if (!F0 || Math.abs(F0.tt - n.tt) > 1e-6) {
+    const t = Se(n), e = Et(n), s = e + t.deps / 3600;
+    F0 = {
       tt: n.tt,
       dpsi: t.dpsi,
       deps: t.deps,
@@ -845,9 +845,9 @@ function W0(n) {
       tobl: s
     };
   }
-  return R0;
+  return F0;
 }
-function jt(n, t) {
+function Ut(n, t) {
   const e = n * a0, s = Math.cos(e), o = Math.sin(e);
   return [
     t[0],
@@ -855,170 +855,170 @@ function jt(n, t) {
     t[1] * o + t[2] * s
   ];
 }
-function we(n, t) {
-  return jt(It(n), t);
+function Pe(n, t) {
+  return Ut(Et(n), t);
 }
-function Ut(n) {
+function Rt(n) {
   const t = n.tt / 36525;
-  function e(u, m) {
+  function e(v, A) {
+    const u = [];
+    let f;
+    for (f = 0; f <= A - v; ++f)
+      u.push(0);
+    return { min: v, array: u };
+  }
+  function s(v, A, u, f) {
     const w = [];
-    let S;
-    for (S = 0; S <= m - u; ++S)
-      w.push(0);
-    return { min: u, array: w };
+    for (let D = 0; D <= A - v; ++D)
+      w.push(e(u, f));
+    return { min: v, array: w };
   }
-  function s(u, m, w, S) {
-    const v = [];
-    for (let A = 0; A <= m - u; ++A)
-      v.push(e(w, S));
-    return { min: u, array: v };
+  function o(v, A, u) {
+    const f = v.array[A - v.min];
+    return f.array[u - f.min];
   }
-  function o(u, m, w) {
-    const S = u.array[m - u.min];
-    return S.array[w - S.min];
+  function i(v, A, u, f) {
+    const w = v.array[A - v.min];
+    w.array[u - w.min] = f;
   }
-  function i(u, m, w, S) {
-    const v = u.array[m - u.min];
-    v.array[w - v.min] = S;
+  let a, c, r, d, l, p, g, M, m, S, T, j, I, K, z, y, L, C, G, H, f0, T0, N0, _0 = s(-6, 6, 1, 4), E0 = s(-6, 6, 1, 4);
+  function y0(v, A) {
+    return o(_0, v, A);
   }
-  let a, c, r, d, l, p, g, M, f, P, x, O, L, j, U, y, T, C, K, X, j0, d0, A0, U0 = s(-6, 6, 1, 4), k0 = s(-6, 6, 1, 4);
-  function Z(u, m) {
-    return o(U0, u, m);
+  function i0(v, A) {
+    return o(E0, v, A);
   }
-  function q(u, m) {
-    return o(k0, u, m);
+  function Z(v, A, u) {
+    return i(_0, v, A, u);
   }
-  function p0(u, m, w) {
-    return i(U0, u, m, w);
+  function q(v, A, u) {
+    return i(E0, v, A, u);
   }
-  function m0(u, m, w) {
-    return i(k0, u, m, w);
+  function U0(v, A, u, f, w) {
+    w(v * u - A * f, A * u + v * f);
   }
-  function T0(u, m, w, S, v) {
-    v(u * w - m * S, m * w + u * S);
+  function O(v) {
+    return Math.sin(t0 * v);
   }
-  function N(u) {
-    return Math.sin(t0 * u);
-  }
-  g = t * t, f = 0, A0 = 0, x = 0, O = 3422.7;
-  var i0 = N(0.19833 + 0.05611 * t), f0 = N(0.27869 + 0.04508 * t), _0 = N(0.16827 - 0.36903 * t), y0 = N(0.34734 - 5.37261 * t), b0 = N(0.10498 - 5.37899 * t), H = N(0.42681 - 0.41855 * t), g0 = N(0.14943 - 5.37511 * t);
-  for (C = 0.84 * i0 + 0.31 * f0 + 14.27 * _0 + 7.26 * y0 + 0.28 * b0 + 0.24 * H, K = 2.94 * i0 + 0.31 * f0 + 14.27 * _0 + 9.34 * y0 + 1.12 * b0 + 0.83 * H, X = -6.4 * i0 - 1.89 * H, j0 = 0.21 * i0 + 0.31 * f0 + 14.27 * _0 - 88.7 * y0 - 15.3 * b0 + 0.24 * H - 1.86 * g0, d0 = C - X, M = -3332e-9 * N(0.59734 - 5.37261 * t) - 539e-9 * N(0.35498 - 5.37899 * t) - 64e-9 * N(0.39943 - 5.37511 * t), L = t0 * M0(0.60643382 + 1336.85522467 * t - 313e-8 * g) + C / n0, j = t0 * M0(0.37489701 + 1325.55240982 * t + 2565e-8 * g) + K / n0, U = t0 * M0(0.99312619 + 99.99735956 * t - 44e-8 * g) + X / n0, y = t0 * M0(0.25909118 + 1342.2278298 * t - 892e-8 * g) + j0 / n0, T = t0 * M0(0.82736186 + 1236.85308708 * t - 397e-8 * g) + d0 / n0, l = 1; l <= 4; ++l) {
+  g = t * t, m = 0, N0 = 0, T = 0, j = 3422.7;
+  var r0 = O(0.19833 + 0.05611 * t), b0 = O(0.27869 + 0.04508 * t), g0 = O(0.16827 - 0.36903 * t), M0 = O(0.34734 - 5.37261 * t), w0 = O(0.10498 - 5.37899 * t), c0 = O(0.42681 - 0.41855 * t), R0 = O(0.14943 - 5.37511 * t);
+  for (C = 0.84 * r0 + 0.31 * b0 + 14.27 * g0 + 7.26 * M0 + 0.28 * w0 + 0.24 * c0, G = 2.94 * r0 + 0.31 * b0 + 14.27 * g0 + 9.34 * M0 + 1.12 * w0 + 0.83 * c0, H = -6.4 * r0 - 1.89 * c0, f0 = 0.21 * r0 + 0.31 * b0 + 14.27 * g0 - 88.7 * M0 - 15.3 * w0 + 0.24 * c0 - 1.86 * R0, T0 = C - H, M = -3332e-9 * O(0.59734 - 5.37261 * t) - 539e-9 * O(0.35498 - 5.37899 * t) - 64e-9 * O(0.39943 - 5.37511 * t), I = t0 * S0(0.60643382 + 1336.85522467 * t - 313e-8 * g) + C / n0, K = t0 * S0(0.37489701 + 1325.55240982 * t + 2565e-8 * g) + G / n0, z = t0 * S0(0.99312619 + 99.99735956 * t - 44e-8 * g) + H / n0, y = t0 * S0(0.25909118 + 1342.2278298 * t - 892e-8 * g) + f0 / n0, L = t0 * S0(0.82736186 + 1236.85308708 * t - 397e-8 * g) + T0 / n0, l = 1; l <= 4; ++l) {
     switch (l) {
       case 1:
-        r = j, c = 4, d = 1.000002208;
+        r = K, c = 4, d = 1.000002208;
         break;
       case 2:
-        r = U, c = 3, d = 0.997504612 - 2495388e-9 * t;
+        r = z, c = 3, d = 0.997504612 - 2495388e-9 * t;
         break;
       case 3:
         r = y, c = 4, d = 1.000002708 + 139.978 * M;
         break;
       case 4:
-        r = T, c = 6, d = 1;
+        r = L, c = 6, d = 1;
         break;
       default:
         throw `Internal error: I = ${l}`;
     }
-    for (p0(0, l, 1), p0(1, l, Math.cos(r) * d), m0(0, l, 0), m0(1, l, Math.sin(r) * d), p = 2; p <= c; ++p)
-      T0(Z(p - 1, l), q(p - 1, l), Z(1, l), q(1, l), (u, m) => (p0(p, l, u), m0(p, l, m)));
+    for (Z(0, l, 1), Z(1, l, Math.cos(r) * d), q(0, l, 0), q(1, l, Math.sin(r) * d), p = 2; p <= c; ++p)
+      U0(y0(p - 1, l), i0(p - 1, l), y0(1, l), i0(1, l), (v, A) => (Z(p, l, v), q(p, l, A)));
     for (p = 1; p <= c; ++p)
-      p0(-p, l, Z(p, l)), m0(-p, l, -q(p, l));
+      Z(-p, l, y0(p, l)), q(-p, l, -i0(p, l));
   }
-  function N0(u, m, w, S) {
-    for (var v = { x: 1, y: 0 }, A = [0, u, m, w, S], z = 1; z <= 4; ++z)
-      A[z] !== 0 && T0(v.x, v.y, Z(A[z], z), q(A[z], z), (F, V) => (v.x = F, v.y = V));
-    return v;
+  function l0(v, A, u, f) {
+    for (var w = { x: 1, y: 0 }, D = [0, v, A, u, f], x = 1; x <= 4; ++x)
+      D[x] !== 0 && U0(w.x, w.y, y0(D[x], x), i0(D[x], x), (N, E) => (w.x = N, w.y = E));
+    return w;
   }
-  function h(u, m, w, S, v, A, z, F) {
-    var V = N0(v, A, z, F);
-    f += u * V.y, A0 += m * V.y, x += w * V.x, O += S * V.x;
+  function h(v, A, u, f, w, D, x, N) {
+    var E = l0(w, D, x, N);
+    m += v * E.y, N0 += A * E.y, T += u * E.x, j += f * E.x;
   }
   h(13.902, 14.06, -1e-3, 0.2607, 0, 0, 0, 4), h(0.403, -4.01, 0.394, 23e-4, 0, 0, 0, 3), h(2369.912, 2373.36, 0.601, 28.2333, 0, 0, 0, 2), h(-125.154, -112.79, -0.725, -0.9781, 0, 0, 0, 1), h(1.979, 6.98, -0.445, 0.0433, 1, 0, 0, 4), h(191.953, 192.72, 0.029, 3.0861, 1, 0, 0, 2), h(-8.466, -13.51, 0.455, -0.1093, 1, 0, 0, 1), h(22639.5, 22609.07, 0.079, 186.5398, 1, 0, 0, 0), h(18.609, 3.59, -0.094, 0.0118, 1, 0, 0, -1), h(-4586.465, -4578.13, -0.077, 34.3117, 1, 0, 0, -2), h(3.215, 5.44, 0.192, -0.0386, 1, 0, 0, -3), h(-38.428, -38.64, 1e-3, 0.6008, 1, 0, 0, -4), h(-0.393, -1.43, -0.092, 86e-4, 1, 0, 0, -6), h(-0.289, -1.59, 0.123, -53e-4, 0, 1, 0, 4), h(-24.42, -25.1, 0.04, -0.3, 0, 1, 0, 2), h(18.023, 17.93, 7e-3, 0.1494, 0, 1, 0, 1), h(-668.146, -126.98, -1.302, -0.3997, 0, 1, 0, 0), h(0.56, 0.32, -1e-3, -37e-4, 0, 1, 0, -1), h(-165.145, -165.06, 0.054, 1.9178, 0, 1, 0, -2), h(-1.877, -6.46, -0.416, 0.0339, 0, 1, 0, -4), h(0.213, 1.02, -0.074, 54e-4, 2, 0, 0, 4), h(14.387, 14.78, -0.017, 0.2833, 2, 0, 0, 2), h(-0.586, -1.2, 0.054, -0.01, 2, 0, 0, 1), h(769.016, 767.96, 0.107, 10.1657, 2, 0, 0, 0), h(1.75, 2.01, -0.018, 0.0155, 2, 0, 0, -1), h(-211.656, -152.53, 5.679, -0.3039, 2, 0, 0, -2), h(1.225, 0.91, -0.03, -88e-4, 2, 0, 0, -3), h(-30.773, -34.07, -0.308, 0.3722, 2, 0, 0, -4), h(-0.57, -1.4, -0.074, 0.0109, 2, 0, 0, -6), h(-2.921, -11.75, 0.787, -0.0484, 1, 1, 0, 2), h(1.267, 1.52, -0.022, 0.0164, 1, 1, 0, 1), h(-109.673, -115.18, 0.461, -0.949, 1, 1, 0, 0), h(-205.962, -182.36, 2.056, 1.4437, 1, 1, 0, -2), h(0.233, 0.36, 0.012, -25e-4, 1, 1, 0, -3), h(-4.391, -9.66, -0.471, 0.0673, 1, 1, 0, -4), h(0.283, 1.53, -0.111, 6e-3, 1, -1, 0, 4), h(14.577, 31.7, -1.54, 0.2302, 1, -1, 0, 2), h(147.687, 138.76, 0.679, 1.1528, 1, -1, 0, 0), h(-1.089, 0.55, 0.021, 0, 1, -1, 0, -1), h(28.475, 23.59, -0.443, -0.2257, 1, -1, 0, -2), h(-0.276, -0.38, -6e-3, -36e-4, 1, -1, 0, -3), h(0.636, 2.27, 0.146, -0.0102, 1, -1, 0, -4), h(-0.189, -1.68, 0.131, -28e-4, 0, 2, 0, 2), h(-7.486, -0.66, -0.037, -86e-4, 0, 2, 0, 0), h(-8.096, -16.35, -0.74, 0.0918, 0, 2, 0, -2), h(-5.741, -0.04, 0, -9e-4, 0, 0, 2, 2), h(0.255, 0, 0, 0, 0, 0, 2, 1), h(-411.608, -0.2, 0, -0.0124, 0, 0, 2, 0), h(0.584, 0.84, 0, 71e-4, 0, 0, 2, -1), h(-55.173, -52.14, 0, -0.1052, 0, 0, 2, -2), h(0.254, 0.25, 0, -17e-4, 0, 0, 2, -3), h(0.025, -1.67, 0, 31e-4, 0, 0, 2, -4), h(1.06, 2.96, -0.166, 0.0243, 3, 0, 0, 2), h(36.124, 50.64, -1.3, 0.6215, 3, 0, 0, 0), h(-13.193, -16.4, 0.258, -0.1187, 3, 0, 0, -2), h(-1.187, -0.74, 0.042, 74e-4, 3, 0, 0, -4), h(-0.293, -0.31, -2e-3, 46e-4, 3, 0, 0, -6), h(-0.29, -1.45, 0.116, -51e-4, 2, 1, 0, 2), h(-7.649, -10.56, 0.259, -0.1038, 2, 1, 0, 0), h(-8.627, -7.59, 0.078, -0.0192, 2, 1, 0, -2), h(-2.74, -2.54, 0.022, 0.0324, 2, 1, 0, -4), h(1.181, 3.32, -0.212, 0.0213, 2, -1, 0, 2), h(9.703, 11.67, -0.151, 0.1268, 2, -1, 0, 0), h(-0.352, -0.37, 1e-3, -28e-4, 2, -1, 0, -1), h(-2.494, -1.17, -3e-3, -17e-4, 2, -1, 0, -2), h(0.36, 0.2, -0.012, -43e-4, 2, -1, 0, -4), h(-1.167, -1.25, 8e-3, -0.0106, 1, 2, 0, 0), h(-7.412, -6.12, 0.117, 0.0484, 1, 2, 0, -2), h(-0.311, -0.65, -0.032, 44e-4, 1, 2, 0, -4), h(0.757, 1.82, -0.105, 0.0112, 1, -2, 0, 2), h(2.58, 2.32, 0.027, 0.0196, 1, -2, 0, 0), h(2.533, 2.4, -0.014, -0.0212, 1, -2, 0, -2), h(-0.344, -0.57, -0.025, 36e-4, 0, 3, 0, -2), h(-0.992, -0.02, 0, 0, 1, 0, 2, 2), h(-45.099, -0.02, 0, -1e-3, 1, 0, 2, 0), h(-0.179, -9.52, 0, -0.0833, 1, 0, 2, -2), h(-0.301, -0.33, 0, 14e-4, 1, 0, 2, -4), h(-6.382, -3.37, 0, -0.0481, 1, 0, -2, 2), h(39.528, 85.13, 0, -0.7136, 1, 0, -2, 0), h(9.366, 0.71, 0, -0.0112, 1, 0, -2, -2), h(0.202, 0.02, 0, 0, 1, 0, -2, -4), h(0.415, 0.1, 0, 13e-4, 0, 1, 2, 0), h(-2.152, -2.26, 0, -66e-4, 0, 1, 2, -2), h(-1.44, -1.3, 0, 14e-4, 0, 1, -2, 2), h(0.384, -0.04, 0, 0, 0, 1, -2, -2), h(1.938, 3.6, -0.145, 0.0401, 4, 0, 0, 0), h(-0.952, -1.58, 0.052, -0.013, 4, 0, 0, -2), h(-0.551, -0.94, 0.032, -97e-4, 3, 1, 0, 0), h(-0.482, -0.57, 5e-3, -45e-4, 3, 1, 0, -2), h(0.681, 0.96, -0.026, 0.0115, 3, -1, 0, 0), h(-0.297, -0.27, 2e-3, -9e-4, 2, 2, 0, -2), h(0.254, 0.21, -3e-3, 0, 2, -2, 0, -2), h(-0.25, -0.22, 4e-3, 14e-4, 1, 3, 0, -2), h(-3.996, 0, 0, 4e-4, 2, 0, 2, 0), h(0.557, -0.75, 0, -9e-3, 2, 0, 2, -2), h(-0.459, -0.38, 0, -53e-4, 2, 0, -2, 2), h(-1.298, 0.74, 0, 4e-4, 2, 0, -2, 0), h(0.538, 1.14, 0, -0.0141, 2, 0, -2, -2), h(0.263, 0.02, 0, 0, 1, 1, 2, 0), h(0.426, 0.07, 0, -6e-4, 1, 1, -2, -2), h(-0.304, 0.03, 0, 3e-4, 1, -1, 2, 0), h(-0.372, -0.19, 0, -27e-4, 1, -1, -2, 2), h(0.418, 0, 0, 0, 0, 0, 4, 0), h(-0.33, -0.04, 0, 0, 3, 0, 2, 0);
-  function G(u, m, w, S, v) {
-    return u * N0(m, w, S, v).y;
+  function V(v, A, u, f, w) {
+    return v * l0(A, u, f, w).y;
   }
-  P = 0, P += G(-526.069, 0, 0, 1, -2), P += G(-3.352, 0, 0, 1, -4), P += G(44.297, 1, 0, 1, -2), P += G(-6, 1, 0, 1, -4), P += G(20.599, -1, 0, 1, 0), P += G(-30.598, -1, 0, 1, -2), P += G(-24.649, -2, 0, 1, 0), P += G(-2, -2, 0, 1, -2), P += G(-22.571, 0, 1, 1, -2), P += G(10.985, 0, -1, 1, -2), f += 0.82 * N(0.7736 - 62.5512 * t) + 0.31 * N(0.0466 - 125.1025 * t) + 0.35 * N(0.5785 - 25.1042 * t) + 0.66 * N(0.4591 + 1335.8075 * t) + 0.64 * N(0.313 - 91.568 * t) + 1.14 * N(0.148 + 1331.2898 * t) + 0.21 * N(0.5918 + 1056.5859 * t) + 0.44 * N(0.5784 + 1322.8595 * t) + 0.24 * N(0.2275 - 5.7374 * t) + 0.28 * N(0.2965 + 2.6929 * t) + 0.33 * N(0.3132 + 6.3368 * t), a = y + A0 / n0;
-  let E0 = (1.000002708 + 139.978 * M) * (18518.511 + 1.189 + x) * Math.sin(a) - 6.24 * Math.sin(3 * a) + P;
+  S = 0, S += V(-526.069, 0, 0, 1, -2), S += V(-3.352, 0, 0, 1, -4), S += V(44.297, 1, 0, 1, -2), S += V(-6, 1, 0, 1, -4), S += V(20.599, -1, 0, 1, 0), S += V(-30.598, -1, 0, 1, -2), S += V(-24.649, -2, 0, 1, 0), S += V(-2, -2, 0, 1, -2), S += V(-22.571, 0, 1, 1, -2), S += V(10.985, 0, -1, 1, -2), m += 0.82 * O(0.7736 - 62.5512 * t) + 0.31 * O(0.0466 - 125.1025 * t) + 0.35 * O(0.5785 - 25.1042 * t) + 0.66 * O(0.4591 + 1335.8075 * t) + 0.64 * O(0.313 - 91.568 * t) + 1.14 * O(0.148 + 1331.2898 * t) + 0.21 * O(0.5918 + 1056.5859 * t) + 0.44 * O(0.5784 + 1322.8595 * t) + 0.24 * O(0.2275 - 5.7374 * t) + 0.28 * O(0.2965 + 2.6929 * t) + 0.33 * O(0.3132 + 6.3368 * t), a = y + N0 / n0;
+  let Q0 = (1.000002708 + 139.978 * M) * (18518.511 + 1.189 + T) * Math.sin(a) - 6.24 * Math.sin(3 * a) + S;
   return {
-    geo_eclip_lon: t0 * M0((L + f / n0) / t0),
-    geo_eclip_lat: Math.PI / (180 * 3600) * E0,
-    distance_au: n0 * me / (0.999953253 * O)
+    geo_eclip_lon: t0 * S0((I + m / n0) / t0),
+    geo_eclip_lat: Math.PI / (180 * 3600) * Q0,
+    distance_au: n0 * _e / (0.999953253 * j)
   };
 }
-function Et(n, t) {
+function Ft(n, t) {
   return [
     n.rot[0][0] * t[0] + n.rot[1][0] * t[1] + n.rot[2][0] * t[2],
     n.rot[0][1] * t[0] + n.rot[1][1] * t[1] + n.rot[2][1] * t[2],
     n.rot[0][2] * t[0] + n.rot[1][2] * t[1] + n.rot[2][2] * t[2]
   ];
 }
-function Rt(n, t, e) {
-  const s = Se(t, e);
-  return Et(s, n);
+function Kt(n, t, e) {
+  const s = ve(t, e);
+  return Ft(s, n);
 }
-function Se(n, t) {
+function ve(n, t) {
   const e = n.tt / 36525;
   let s = 84381.406, o = ((((-951e-10 * e + 132851e-9) * e - 114045e-8) * e - 1.0790069) * e + 5038.481507) * e, i = ((((3337e-10 * e - 467e-9) * e - 772503e-8) * e + 0.0512623) * e - 0.025754) * e + s, a = ((((-56e-9 * e + 170663e-9) * e - 121197e-8) * e - 2.3814292) * e + 10.556403) * e;
-  s *= S0, o *= S0, i *= S0, a *= S0;
-  const c = Math.sin(s), r = Math.cos(s), d = Math.sin(-o), l = Math.cos(-o), p = Math.sin(-i), g = Math.cos(-i), M = Math.sin(a), f = Math.cos(a), P = f * l - d * M * g, x = f * d * r + M * g * l * r - c * M * p, O = f * d * c + M * g * l * c + r * M * p, L = -M * l - d * f * g, j = -M * d * r + f * g * l * r - c * f * p, U = -M * d * c + f * g * l * c + r * f * p, y = d * p, T = -p * l * r - c * g, C = -p * l * c + g * r;
+  s *= v0, o *= v0, i *= v0, a *= v0;
+  const c = Math.sin(s), r = Math.cos(s), d = Math.sin(-o), l = Math.cos(-o), p = Math.sin(-i), g = Math.cos(-i), M = Math.sin(a), m = Math.cos(a), S = m * l - d * M * g, T = m * d * r + M * g * l * r - c * M * p, j = m * d * c + M * g * l * c + r * M * p, I = -M * l - d * m * g, K = -M * d * r + m * g * l * r - c * m * p, z = -M * d * c + m * g * l * c + r * m * p, y = d * p, L = -p * l * r - c * g, C = -p * l * c + g * r;
   if (t === Q.Into2000)
-    return new Z0([
-      [P, x, O],
-      [L, j, U],
-      [y, T, C]
+    return new q0([
+      [S, T, j],
+      [I, K, z],
+      [y, L, C]
     ]);
   if (t === Q.From2000)
-    return new Z0([
-      [P, L, y],
-      [x, j, T],
-      [O, U, C]
+    return new q0([
+      [S, I, y],
+      [T, K, L],
+      [j, z, C]
     ]);
   throw "Invalid precess direction";
 }
-function Pe(n) {
+function De(n) {
   const t = 0.779057273264 + 0.00273781191135448 * n.ut, e = n.ut % 1;
   let s = 360 * ((t + e) % 1);
   return s < 0 && (s += 360), s;
 }
-let F0;
-function ve(n) {
-  if (!F0 || F0.tt !== n.tt) {
+let K0;
+function xe(n) {
+  if (!K0 || K0.tt !== n.tt) {
     const t = n.tt / 36525;
-    let e = 15 * W0(n).ee;
-    const s = Pe(n);
+    let e = 15 * X0(n).ee;
+    const s = De(n);
     let i = ((e + 0.014506 + ((((-368e-10 * t - 29956e-9) * t - 44e-8) * t + 1.3915817) * t + 4612.156534) * t) / 3600 + s) % 360 / 15;
-    i < 0 && (i += 24), F0 = {
+    i < 0 && (i += 24), K0 = {
       tt: n.tt,
       st: i
     };
   }
-  return F0.st;
+  return K0.st;
 }
-function De(n) {
+function Ae(n) {
   const t = B(n);
-  return ve(t);
+  return xe(t);
 }
-function Ft(n, t, e) {
-  const s = xe(t, e);
-  return Et(s, n);
+function Yt(n, t, e) {
+  const s = ke(t, e);
+  return Ft(s, n);
 }
-function xe(n, t) {
-  const e = W0(n), s = e.mobl * a0, o = e.tobl * a0, i = e.dpsi * S0, a = Math.cos(s), c = Math.sin(s), r = Math.cos(o), d = Math.sin(o), l = Math.cos(i), p = Math.sin(i), g = l, M = -p * a, f = -p * c, P = p * r, x = l * a * r + c * d, O = l * c * r - a * d, L = p * d, j = l * a * d - c * r, U = l * c * d + a * r;
+function ke(n, t) {
+  const e = X0(n), s = e.mobl * a0, o = e.tobl * a0, i = e.dpsi * v0, a = Math.cos(s), c = Math.sin(s), r = Math.cos(o), d = Math.sin(o), l = Math.cos(i), p = Math.sin(i), g = l, M = -p * a, m = -p * c, S = p * r, T = l * a * r + c * d, j = l * c * r - a * d, I = p * d, K = l * a * d - c * r, z = l * c * d + a * r;
   if (t === Q.From2000)
-    return new Z0([
-      [g, P, L],
-      [M, x, j],
-      [f, O, U]
+    return new q0([
+      [g, S, I],
+      [M, T, K],
+      [m, j, z]
     ]);
   if (t === Q.Into2000)
-    return new Z0([
-      [g, M, f],
-      [P, x, O],
-      [L, j, U]
+    return new q0([
+      [g, M, m],
+      [S, T, j],
+      [I, K, z]
     ]);
   throw "Invalid precess direction";
 }
-class R {
+class F {
   constructor(t, e, s, o) {
     this.x = t, this.y = e, this.z = s, this.t = o;
   }
@@ -1035,60 +1035,60 @@ class o0 {
     this.x = t, this.y = e, this.z = s, this.vx = o, this.vy = i, this.vz = a, this.t = c;
   }
 }
-class Kt {
+class Gt {
   constructor(t, e, s) {
-    this.lat = C0(t), this.lon = C0(e), this.dist = C0(s);
+    this.lat = O0(t), this.lon = O0(e), this.dist = O0(s);
   }
 }
-class Z0 {
+class q0 {
   constructor(t) {
     this.rot = t;
   }
 }
-class Ae {
+class Te {
   constructor(t, e, s) {
-    this.vec = t, this.elat = C0(e), this.elon = C0(s);
+    this.vec = t, this.elat = O0(e), this.elon = O0(s);
   }
 }
-function ke(n, t) {
-  return new R(n[0], n[1], n[2], t);
+function Ne(n, t) {
+  return new F(n[0], n[1], n[2], t);
 }
-function Gt(n, t, e) {
+function Vt(n, t, e) {
   const s = n.x, o = n.y * t + n.z * e, i = -n.y * e + n.z * t, a = Math.hypot(s, o);
   let c = 0;
-  a > 0 && (c = gt * Math.atan2(o, s), c < 0 && (c += 360));
-  let r = gt * Math.atan2(i, a), d = new R(s, o, i, n.t);
-  return new Ae(d, r, c);
+  a > 0 && (c = wt * Math.atan2(o, s), c < 0 && (c += 360));
+  let r = wt * Math.atan2(i, a), d = new F(s, o, i, n.t);
+  return new Te(d, r, c);
 }
-function Yt(n) {
-  const t = W0(n.t), e = [n.x, n.y, n.z], s = Rt(e, n.t, Q.From2000), [o, i, a] = Ft(s, n.t, Q.From2000), c = new R(o, i, a, n.t), r = t.tobl * a0;
-  return Gt(c, Math.cos(r), Math.sin(r));
+function Bt(n) {
+  const t = X0(n.t), e = [n.x, n.y, n.z], s = Kt(e, n.t, Q.From2000), [o, i, a] = Yt(s, n.t, Q.From2000), c = new F(o, i, a, n.t), r = t.tobl * a0;
+  return Vt(c, Math.cos(r), Math.sin(r));
 }
-function O0(n) {
-  const t = B(n), e = Ut(t), s = e.distance_au * Math.cos(e.geo_eclip_lat), o = [
+function I0(n) {
+  const t = B(n), e = Rt(t), s = e.distance_au * Math.cos(e.geo_eclip_lat), o = [
     s * Math.cos(e.geo_eclip_lon),
     s * Math.sin(e.geo_eclip_lon),
     e.distance_au * Math.sin(e.geo_eclip_lat)
-  ], i = we(t, o), a = Rt(i, t, Q.Into2000);
-  return new R(a[0], a[1], a[2], t);
+  ], i = Pe(t, o), a = Kt(i, t, Q.Into2000);
+  return new F(a[0], a[1], a[2], t);
 }
-function Te(n) {
-  const t = B(n), e = Ut(t), s = e.distance_au * Math.cos(e.geo_eclip_lat), o = [
+function ze(n) {
+  const t = B(n), e = Rt(t), s = e.distance_au * Math.cos(e.geo_eclip_lat), o = [
     s * Math.cos(e.geo_eclip_lon),
     s * Math.sin(e.geo_eclip_lon),
     e.distance_au * Math.sin(e.geo_eclip_lat)
-  ], i = W0(t), a = jt(i.mobl, o), c = Ft(a, t, Q.From2000), r = ke(c, t), d = i.tobl * a0, l = Math.cos(d), p = Math.sin(d), g = Gt(r, l, p);
-  return new Kt(g.elat, g.elon, e.distance_au);
+  ], i = X0(t), a = Ut(i.mobl, o), c = Yt(a, t, Q.From2000), r = Ne(c, t), d = i.tobl * a0, l = Math.cos(d), p = Math.sin(d), g = Vt(r, l, p);
+  return new Gt(g.elat, g.elon, e.distance_au);
 }
-function Vt(n) {
-  const t = B(n), e = 1e-5, s = t.AddDays(-e), o = t.AddDays(+e), i = O0(s), a = O0(o);
+function Zt(n) {
+  const t = B(n), e = 1e-5, s = t.AddDays(-e), o = t.AddDays(+e), i = I0(s), a = I0(o);
   return new o0((i.x + a.x) / 2, (i.y + a.y) / 2, (i.z + a.z) / 2, (a.x - i.x) / (2 * e), (a.y - i.y) / (2 * e), (a.z - i.z) / (2 * e), t);
 }
-function Ne(n) {
-  const t = B(n), e = Vt(t), s = 1 + Ot;
+function Le(n) {
+  const t = B(n), e = Zt(t), s = 1 + jt;
   return new o0(e.x / s, e.y / s, e.z / s, e.vx / s, e.vy / s, e.vz / s, t);
 }
-function x0(n, t, e) {
+function k0(n, t, e) {
   let s = 1, o = 0;
   for (let i of n) {
     let a = 0;
@@ -1099,7 +1099,7 @@ function x0(n, t, e) {
   }
   return o;
 }
-function J0(n, t) {
+function H0(n, t) {
   let e = 1, s = 0, o = 0, i = 0;
   for (let a of n) {
     let c = 0, r = 0;
@@ -1111,11 +1111,11 @@ function J0(n, t) {
   }
   return o;
 }
-const L0 = 365250, it = 0, rt = 1, ct = 2;
-function lt(n) {
-  return new E(n[0] + 44036e-11 * n[1] - 190919e-12 * n[2], -479966e-12 * n[0] + 0.917482137087 * n[1] - 0.397776982902 * n[2], 0.397776982902 * n[1] + 0.917482137087 * n[2]);
+const C0 = 365250, ct = 0, lt = 1, ht = 2;
+function ut(n) {
+  return new R(n[0] + 44036e-11 * n[1] - 190919e-12 * n[2], -479966e-12 * n[0] + 0.917482137087 * n[1] - 0.397776982902 * n[2], 0.397776982902 * n[1] + 0.917482137087 * n[2]);
 }
-function Bt(n, t, e) {
+function qt(n, t, e) {
   const s = e * Math.cos(t), o = Math.cos(n), i = Math.sin(n);
   return [
     s * o,
@@ -1123,27 +1123,27 @@ function Bt(n, t, e) {
     e * Math.sin(t)
   ];
 }
-function B0(n, t) {
-  const e = t.tt / L0, s = x0(n[it], e, !0), o = x0(n[rt], e, !1), i = x0(n[ct], e, !1), a = Bt(s, o, i);
-  return lt(a).ToAstroVector(t);
+function Z0(n, t) {
+  const e = t.tt / C0, s = k0(n[ct], e, !0), o = k0(n[lt], e, !1), i = k0(n[ht], e, !1), a = qt(s, o, i);
+  return ut(a).ToAstroVector(t);
 }
-function ht(n, t) {
-  const e = t / L0, s = x0(n[it], e, !0), o = x0(n[rt], e, !1), i = x0(n[ct], e, !1), a = J0(n[it], e), c = J0(n[rt], e), r = J0(n[ct], e), d = Math.cos(s), l = Math.sin(s), p = Math.cos(o), g = Math.sin(o), M = +(r * p * d) - i * g * d * c - i * p * l * a, f = +(r * p * l) - i * g * l * c + i * p * d * a, P = +(r * g) + i * p * c, x = Bt(s, o, i), O = [
-    M / L0,
-    f / L0,
-    P / L0
-  ], L = lt(x), j = lt(O);
-  return new u0(t, L, j);
+function dt(n, t) {
+  const e = t / C0, s = k0(n[ct], e, !0), o = k0(n[lt], e, !1), i = k0(n[ht], e, !1), a = H0(n[ct], e), c = H0(n[lt], e), r = H0(n[ht], e), d = Math.cos(s), l = Math.sin(s), p = Math.cos(o), g = Math.sin(o), M = +(r * p * d) - i * g * d * c - i * p * l * a, m = +(r * p * l) - i * g * l * c + i * p * d * a, S = +(r * g) + i * p * c, T = qt(s, o, i), j = [
+    M / C0,
+    m / C0,
+    S / C0
+  ], I = ut(T), K = ut(j);
+  return new m0(t, I, K);
 }
-function K0(n, t, e, s) {
-  const o = s / (s + mt), i = B0(s0[e], t);
+function Y0(n, t, e, s) {
+  const o = s / (s + _t), i = Z0(s0[e], t);
   n.x += o * i.x, n.y += o * i.y, n.z += o * i.z;
 }
-function ze(n) {
-  const t = new R(0, 0, 0, n);
-  return K0(t, n, b.Jupiter, nt), K0(t, n, b.Saturn, st), K0(t, n, b.Uranus, ot), K0(t, n, b.Neptune, at), t;
+function Ce(n) {
+  const t = new F(0, 0, 0, n);
+  return Y0(t, n, b.Jupiter, ot), Y0(t, n, b.Saturn, at), Y0(t, n, b.Uranus, it), Y0(t, n, b.Neptune, rt), t;
 }
-const ut = 51, Le = 29200, P0 = 146, e0 = 201, c0 = [
+const pt = 51, Oe = 29200, D0 = 146, e0 = 201, u0 = [
   [-73e4, [-26.118207232108, -14.376168177825, 3.384402515299], [0.0016339372163656, -0.0027861699588508, -0.0013585880229445]],
   [-700800, [41.974905202127, -0.448502952929, -12.770351505989], [73458569351457e-17, 0.0022785014891658, 48619778602049e-17]],
   [-671600, [14.706930780744, 44.269110540027, 9.353698474772], [-0.00210001479998, 22295915939915e-17, 70143443551414e-17]],
@@ -1196,27 +1196,27 @@ const ut = 51, Le = 29200, P0 = 146, e0 = 201, c0 = [
   [700800, [-15.576200701394, 34.399412961275, 15.466033737854], [-0.0020098814612884, -0.0017191109825989, 70414782780416e-18]],
   [73e4, [4.24325283709, -30.118201690825, -10.707441231349], [0.0031725847067411, 1609846120227e-16, -90672150593868e-17]]
 ];
-class E {
+class R {
   constructor(t, e, s) {
     this.x = t, this.y = e, this.z = s;
   }
   clone() {
-    return new E(this.x, this.y, this.z);
+    return new R(this.x, this.y, this.z);
   }
   ToAstroVector(t) {
-    return new R(this.x, this.y, this.z, t);
+    return new F(this.x, this.y, this.z, t);
   }
   static zero() {
-    return new E(0, 0, 0);
+    return new R(0, 0, 0);
   }
   quadrature() {
     return this.x * this.x + this.y * this.y + this.z * this.z;
   }
   add(t) {
-    return new E(this.x + t.x, this.y + t.y, this.z + t.z);
+    return new R(this.x + t.x, this.y + t.y, this.z + t.z);
   }
   sub(t) {
-    return new E(this.x - t.x, this.y - t.y, this.z - t.z);
+    return new R(this.x - t.x, this.y - t.y, this.z - t.z);
   }
   incr(t) {
     this.x += t.x, this.y += t.y, this.z += t.z;
@@ -1225,98 +1225,98 @@ class E {
     this.x -= t.x, this.y -= t.y, this.z -= t.z;
   }
   mul(t) {
-    return new E(t * this.x, t * this.y, t * this.z);
+    return new R(t * this.x, t * this.y, t * this.z);
   }
   div(t) {
-    return new E(this.x / t, this.y / t, this.z / t);
+    return new R(this.x / t, this.y / t, this.z / t);
   }
   mean(t) {
-    return new E((this.x + t.x) / 2, (this.y + t.y) / 2, (this.z + t.z) / 2);
+    return new R((this.x + t.x) / 2, (this.y + t.y) / 2, (this.z + t.z) / 2);
   }
   neg() {
-    return new E(-this.x, -this.y, -this.z);
+    return new R(-this.x, -this.y, -this.z);
   }
 }
-class u0 {
+class m0 {
   constructor(t, e, s) {
     this.tt = t, this.r = e, this.v = s;
   }
   clone() {
-    return new u0(this.tt, this.r, this.v);
+    return new m0(this.tt, this.r, this.v);
   }
   sub(t) {
-    return new u0(this.tt, this.r.sub(t.r), this.v.sub(t.v));
+    return new m0(this.tt, this.r.sub(t.r), this.v.sub(t.v));
   }
 }
-function Ce(n) {
+function Ie(n) {
   let [t, [e, s, o], [i, a, c]] = n;
-  return new u0(t, new E(e, s, o), new E(i, a, c));
+  return new m0(t, new R(e, s, o), new R(i, a, c));
 }
 function G0(n, t, e, s) {
-  const o = s / (s + mt), i = ht(s0[e], t);
+  const o = s / (s + _t), i = dt(s0[e], t);
   return n.r.incr(i.r.mul(o)), n.v.incr(i.v.mul(o)), i;
 }
-function z0(n, t, e) {
+function L0(n, t, e) {
   const s = e.sub(n), o = s.quadrature();
   return s.mul(t / (o * Math.sqrt(o)));
 }
-class X0 {
+class $0 {
   constructor(t) {
-    let e = new u0(t, new E(0, 0, 0), new E(0, 0, 0));
-    this.Jupiter = G0(e, t, b.Jupiter, nt), this.Saturn = G0(e, t, b.Saturn, st), this.Uranus = G0(e, t, b.Uranus, ot), this.Neptune = G0(e, t, b.Neptune, at), this.Jupiter.r.decr(e.r), this.Jupiter.v.decr(e.v), this.Saturn.r.decr(e.r), this.Saturn.v.decr(e.v), this.Uranus.r.decr(e.r), this.Uranus.v.decr(e.v), this.Neptune.r.decr(e.r), this.Neptune.v.decr(e.v), this.Sun = new u0(t, e.r.mul(-1), e.v.mul(-1));
+    let e = new m0(t, new R(0, 0, 0), new R(0, 0, 0));
+    this.Jupiter = G0(e, t, b.Jupiter, ot), this.Saturn = G0(e, t, b.Saturn, at), this.Uranus = G0(e, t, b.Uranus, it), this.Neptune = G0(e, t, b.Neptune, rt), this.Jupiter.r.decr(e.r), this.Jupiter.v.decr(e.v), this.Saturn.r.decr(e.r), this.Saturn.v.decr(e.v), this.Uranus.r.decr(e.r), this.Uranus.v.decr(e.v), this.Neptune.r.decr(e.r), this.Neptune.v.decr(e.v), this.Sun = new m0(t, e.r.mul(-1), e.v.mul(-1));
   }
   Acceleration(t) {
-    let e = z0(t, mt, this.Sun.r);
-    return e.incr(z0(t, nt, this.Jupiter.r)), e.incr(z0(t, st, this.Saturn.r)), e.incr(z0(t, ot, this.Uranus.r)), e.incr(z0(t, at, this.Neptune.r)), e;
+    let e = L0(t, _t, this.Sun.r);
+    return e.incr(L0(t, ot, this.Jupiter.r)), e.incr(L0(t, at, this.Saturn.r)), e.incr(L0(t, it, this.Uranus.r)), e.incr(L0(t, rt, this.Neptune.r)), e;
   }
 }
-class $0 {
+class J0 {
   constructor(t, e, s, o) {
     this.tt = t, this.r = e, this.v = s, this.a = o;
   }
   clone() {
-    return new $0(this.tt, this.r.clone(), this.v.clone(), this.a.clone());
+    return new J0(this.tt, this.r.clone(), this.v.clone(), this.a.clone());
   }
 }
-class Zt {
+class Wt {
   constructor(t, e) {
     this.bary = t, this.grav = e;
   }
 }
-function q0(n, t, e, s) {
-  return new E(t.x + n * (e.x + n * s.x / 2), t.y + n * (e.y + n * s.y / 2), t.z + n * (e.z + n * s.z / 2));
+function W0(n, t, e, s) {
+  return new R(t.x + n * (e.x + n * s.x / 2), t.y + n * (e.y + n * s.y / 2), t.z + n * (e.z + n * s.z / 2));
 }
-function St(n, t, e) {
-  return new E(t.x + n * e.x, t.y + n * e.y, t.z + n * e.z);
+function vt(n, t, e) {
+  return new R(t.x + n * e.x, t.y + n * e.y, t.z + n * e.z);
 }
-function dt(n, t) {
-  const e = n - t.tt, s = new X0(n), o = q0(e, t.r, t.v, t.a), i = s.Acceleration(o).mean(t.a), a = q0(e, t.r, t.v, i), c = t.v.add(i.mul(e)), r = s.Acceleration(a), d = new $0(n, a, c, r);
-  return new Zt(s, d);
+function mt(n, t) {
+  const e = n - t.tt, s = new $0(n), o = W0(e, t.r, t.v, t.a), i = s.Acceleration(o).mean(t.a), a = W0(e, t.r, t.v, i), c = t.v.add(i.mul(e)), r = s.Acceleration(a), d = new J0(n, a, c, r);
+  return new Wt(s, d);
 }
-const Oe = [];
-function qt(n, t) {
+const je = [];
+function Xt(n, t) {
   const e = Math.floor(n);
   return e < 0 ? 0 : e >= t ? t - 1 : e;
 }
-function pt(n) {
-  const t = Ce(n), e = new X0(t.tt), s = t.r.add(e.Sun.r), o = t.v.add(e.Sun.v), i = e.Acceleration(s), a = new $0(t.tt, s, o, i);
-  return new Zt(e, a);
+function ft(n) {
+  const t = Ie(n), e = new $0(t.tt), s = t.r.add(e.Sun.r), o = t.v.add(e.Sun.v), i = e.Acceleration(s), a = new J0(t.tt, s, o, i);
+  return new Wt(e, a);
 }
-function Ie(n, t) {
-  const e = c0[0][0];
-  if (t < e || t > c0[ut - 1][0])
+function Ee(n, t) {
+  const e = u0[0][0];
+  if (t < e || t > u0[pt - 1][0])
     return null;
-  const s = qt((t - e) / Le, ut - 1);
+  const s = Xt((t - e) / Oe, pt - 1);
   if (!n[s]) {
     const i = n[s] = [];
-    i[0] = pt(c0[s]).grav, i[e0 - 1] = pt(c0[s + 1]).grav;
+    i[0] = ft(u0[s]).grav, i[e0 - 1] = ft(u0[s + 1]).grav;
     let a, c = i[0].tt;
     for (a = 1; a < e0 - 1; ++a)
-      i[a] = dt(c += P0, i[a - 1]).grav;
+      i[a] = mt(c += D0, i[a - 1]).grav;
     c = i[e0 - 1].tt;
     var o = [];
     for (o[e0 - 1] = i[e0 - 1], a = e0 - 2; a > 0; --a)
-      o[a] = dt(c -= P0, o[a + 1]).grav;
+      o[a] = mt(c -= D0, o[a + 1]).grav;
     for (a = e0 - 2; a > 0; --a) {
       const r = a / (e0 - 1);
       i[a].r = i[a].r.mul(1 - r).add(o[a].r.mul(r)), i[a].v = i[a].v.mul(1 - r).add(o[a].v.mul(r)), i[a].a = i[a].a.mul(1 - r).add(o[a].a.mul(r));
@@ -1324,56 +1324,56 @@ function Ie(n, t) {
   }
   return n[s];
 }
-function Pt(n, t, e) {
-  let s = pt(n);
+function Dt(n, t, e) {
+  let s = ft(n);
   const o = Math.ceil((t - s.grav.tt) / e);
   for (let i = 0; i < o; ++i)
-    s = dt(i + 1 === o ? t : s.grav.tt + e, s.grav);
+    s = mt(i + 1 === o ? t : s.grav.tt + e, s.grav);
   return s;
 }
-function Wt(n, t) {
+function $t(n, t) {
   let e, s, o;
-  const i = Ie(Oe, n.tt);
+  const i = Ee(je, n.tt);
   if (i) {
-    const a = qt((n.tt - i[0].tt) / P0, e0 - 1), c = i[a], r = i[a + 1], d = c.a.mean(r.a), l = q0(n.tt - c.tt, c.r, c.v, d), p = St(n.tt - c.tt, c.v, d), g = q0(n.tt - r.tt, r.r, r.v, d), M = St(n.tt - r.tt, r.v, d), f = (n.tt - c.tt) / P0;
-    e = l.mul(1 - f).add(g.mul(f)), s = p.mul(1 - f).add(M.mul(f));
+    const a = Xt((n.tt - i[0].tt) / D0, e0 - 1), c = i[a], r = i[a + 1], d = c.a.mean(r.a), l = W0(n.tt - c.tt, c.r, c.v, d), p = vt(n.tt - c.tt, c.v, d), g = W0(n.tt - r.tt, r.r, r.v, d), M = vt(n.tt - r.tt, r.v, d), m = (n.tt - c.tt) / D0;
+    e = l.mul(1 - m).add(g.mul(m)), s = p.mul(1 - m).add(M.mul(m));
   } else {
     let a;
-    n.tt < c0[0][0] ? a = Pt(c0[0], n.tt, -P0) : a = Pt(c0[ut - 1], n.tt, +P0), e = a.grav.r, s = a.grav.v, o = a.bary;
+    n.tt < u0[0][0] ? a = Dt(u0[0], n.tt, -D0) : a = Dt(u0[pt - 1], n.tt, +D0), e = a.grav.r, s = a.grav.v, o = a.bary;
   }
-  return o || (o = new X0(n.tt)), e = e.sub(o.Sun.r), s = s.sub(o.Sun.v), new o0(e.x, e.y, e.z, s.x, s.y, s.z, n);
+  return o || (o = new $0(n.tt)), e = e.sub(o.Sun.r), s = s.sub(o.Sun.v), new o0(e.x, e.y, e.z, s.x, s.y, s.z, n);
 }
-function I0(n, t) {
+function j0(n, t) {
   var e = B(t);
   if (n in s0)
-    return B0(s0[n], e);
+    return Z0(s0[n], e);
   if (n === b.Pluto) {
-    const a = Wt(e);
-    return new R(a.x, a.y, a.z, e);
+    const a = $t(e);
+    return new F(a.x, a.y, a.z, e);
   }
   if (n === b.Sun)
-    return new R(0, 0, 0, e);
+    return new F(0, 0, 0, e);
   if (n === b.Moon) {
-    var s = B0(s0.Earth, e), o = O0(e);
-    return new R(s.x + o.x, s.y + o.y, s.z + o.z, e);
+    var s = Z0(s0.Earth, e), o = I0(e);
+    return new F(s.x + o.x, s.y + o.y, s.z + o.z, e);
   }
   if (n === b.EMB) {
-    const a = B0(s0.Earth, e), c = O0(e), r = 1 + Ot;
-    return new R(a.x + c.x / r, a.y + c.y / r, a.z + c.z / r, e);
+    const a = Z0(s0.Earth, e), c = I0(e), r = 1 + jt;
+    return new F(a.x + c.x / r, a.y + c.y / r, a.z + c.z / r, e);
   }
   if (n === b.SSB)
-    return ze(e);
-  const i = ft(n);
+    return Ce(e);
+  const i = yt(n);
   if (i) {
-    const a = new Kt(i.dec, 15 * i.ra, i.dist);
-    return Ge(a, e);
+    const a = new Gt(i.dec, 15 * i.ra, i.dist);
+    return Ve(a, e);
   }
   throw `HelioVector: Unknown body "${n}"`;
 }
-function je(n, t) {
+function Ue(n, t) {
   let e = t, s = 0;
   for (let o = 0; o < 10; ++o) {
-    const i = n(e), a = i.Length() / Ct;
+    const i = n(e), a = i.Length() / It;
     if (a > 1)
       throw "Object is too distant for light-travel solver.";
     const c = t.AddDays(-a);
@@ -1383,52 +1383,52 @@ function je(n, t) {
   }
   throw `Light-travel time solver did not converge: dt = ${s}`;
 }
-class Ue {
+class Re {
   constructor(t, e, s, o) {
     this.observerBody = t, this.targetBody = e, this.aberration = s, this.observerPos = o;
   }
   Position(t) {
-    this.aberration && (this.observerPos = I0(this.observerBody, t));
-    const e = I0(this.targetBody, t);
-    return new R(e.x - this.observerPos.x, e.y - this.observerPos.y, e.z - this.observerPos.z, t);
+    this.aberration && (this.observerPos = j0(this.observerBody, t));
+    const e = j0(this.targetBody, t);
+    return new F(e.x - this.observerPos.x, e.y - this.observerPos.y, e.z - this.observerPos.z, t);
   }
 }
-function Ee(n, t, e, s) {
+function Fe(n, t, e, s) {
   const o = B(n);
-  if (ft(e)) {
-    const c = I0(e, o);
+  if (yt(e)) {
+    const c = j0(e, o);
     {
-      const r = Ke(t, o), d = new R(c.x - r.x, c.y - r.y, c.z - r.z, o), l = Ct / d.Length();
-      return new R(d.x + r.vx / l, d.y + r.vy / l, d.z + r.vz / l, o);
+      const r = Ge(t, o), d = new F(c.x - r.x, c.y - r.y, c.z - r.z, o), l = It / d.Length();
+      return new F(d.x + r.vx / l, d.y + r.vy / l, d.z + r.vz / l, o);
     }
   }
   let i;
-  i = new R(0, 0, 0, o);
-  const a = new Ue(t, e, s, i);
-  return je((c) => a.Position(c), o);
+  i = new F(0, 0, 0, o);
+  const a = new Re(t, e, s, i);
+  return Ue((c) => a.Position(c), o);
 }
-function Re(n, t, e) {
+function Ke(n, t, e) {
   const s = B(t);
   switch (n) {
     case b.Earth:
-      return new R(0, 0, 0, s);
+      return new F(0, 0, 0, s);
     case b.Moon:
-      return O0(s);
+      return I0(s);
     default:
-      const o = Ee(s, b.Earth, n, e);
+      const o = Fe(s, b.Earth, n, e);
       return o.t = s, o;
   }
 }
-function Fe(n, t) {
+function Ye(n, t) {
   return new o0(n.r.x, n.r.y, n.r.z, n.v.x, n.v.y, n.v.z, t);
 }
-function Ke(n, t) {
+function Ge(n, t) {
   const e = B(t);
   switch (n) {
     case b.Sun:
       return new o0(0, 0, 0, 0, 0, 0, e);
     case b.SSB:
-      const s = new X0(e.tt);
+      const s = new $0(e.tt);
       return new o0(-s.Sun.r.x, -s.Sun.r.y, -s.Sun.r.z, -s.Sun.v.x, -s.Sun.v.y, -s.Sun.v.z, e);
     case b.Mercury:
     case b.Venus:
@@ -1438,40 +1438,40 @@ function Ke(n, t) {
     case b.Saturn:
     case b.Uranus:
     case b.Neptune:
-      const o = ht(s0[n], e.tt);
-      return Fe(o, e);
+      const o = dt(s0[n], e.tt);
+      return Ye(o, e);
     case b.Pluto:
-      return Wt(e);
+      return $t(e);
     case b.Moon:
     case b.EMB:
-      const i = ht(s0.Earth, e.tt), a = n == b.Moon ? Vt(e) : Ne(e);
+      const i = dt(s0.Earth, e.tt), a = n == b.Moon ? Zt(e) : Le(e);
       return new o0(a.x + i.r.x, a.y + i.r.y, a.z + i.r.z, a.vx + i.v.x, a.vy + i.v.y, a.vz + i.v.z, e);
     default:
-      if (ft(n)) {
-        const c = I0(n, e);
+      if (yt(n)) {
+        const c = j0(n, e);
         return new o0(c.x, c.y, c.z, 0, 0, 0, e);
       }
       throw `HelioState: Unsupported body "${n}"`;
   }
 }
-var vt;
-(function(n) {
-  n[n.Pericenter = 0] = "Pericenter", n[n.Apocenter = 1] = "Apocenter";
-})(vt || (vt = {}));
-function Ge(n, t) {
-  t = B(t);
-  const e = n.lat * a0, s = n.lon * a0, o = n.dist * Math.cos(e);
-  return new R(o * Math.cos(s), o * Math.sin(s), n.dist * Math.sin(e), t);
-}
-var Dt;
-(function(n) {
-  n.Penumbral = "penumbral", n.Partial = "partial", n.Annular = "annular", n.Total = "total";
-})(Dt || (Dt = {}));
 var xt;
 (function(n) {
-  n[n.Invalid = 0] = "Invalid", n[n.Ascending = 1] = "Ascending", n[n.Descending = -1] = "Descending";
+  n[n.Pericenter = 0] = "Pericenter", n[n.Apocenter = 1] = "Apocenter";
 })(xt || (xt = {}));
-const l0 = [
+function Ve(n, t) {
+  t = B(t);
+  const e = n.lat * a0, s = n.lon * a0, o = n.dist * Math.cos(e);
+  return new F(o * Math.cos(s), o * Math.sin(s), n.dist * Math.sin(e), t);
+}
+var At;
+(function(n) {
+  n.Penumbral = "penumbral", n.Partial = "partial", n.Annular = "annular", n.Total = "total";
+})(At || (At = {}));
+var kt;
+(function(n) {
+  n[n.Invalid = 0] = "Invalid", n[n.Ascending = 1] = "Ascending", n[n.Descending = -1] = "Descending";
+})(kt || (kt = {}));
+const d0 = [
   ["Mesh", "Aries"],
   ["Vrishabh", "Taurus"],
   ["Mithun", "Gemini"],
@@ -1484,7 +1484,7 @@ const l0 = [
   ["Makar", "Capricorn"],
   ["Kumbh", "Aquarius"],
   ["Meen", "Pisces"]
-], Ye = [
+], Be = [
   "Ashwini",
   "Bharani",
   "Krittika",
@@ -1512,7 +1512,7 @@ const l0 = [
   "Purva Bhadrapada",
   "Uttara Bhadrapada",
   "Revati"
-], Xt = [
+], Jt = [
   { key: "sun", name: "Surya", en: "Sun", short: "Su", body: b.Sun, color: "#F2A93B" },
   { key: "moon", name: "Chandra", en: "Moon", short: "Mo", body: b.Moon, color: "#D9D7E8" },
   { key: "mars", name: "Mangal", en: "Mars", short: "Ma", body: b.Mars, color: "#D2553A" },
@@ -1522,45 +1522,45 @@ const l0 = [
   { key: "saturn", name: "Shani", en: "Saturn", short: "Sa", body: b.Saturn, color: "#7C88B8" },
   { key: "rahu", name: "Rahu", en: "North node", short: "Ra", body: null, color: "#9B7FD1" },
   { key: "ketu", name: "Ketu", en: "South node", short: "Ke", body: null, color: "#B58AA0" }
-], h0 = (n) => (n % 360 + 360) % 360, Q0 = (n) => n * Math.PI / 180, Ve = (n) => n * 180 / Math.PI;
-function Be(n) {
+], p0 = (n) => (n % 360 + 360) % 360, tt = (n) => n * Math.PI / 180, Ze = (n) => n * 180 / Math.PI;
+function qe(n) {
   const t = n.tt / 36525;
   return 23.85306 + 1.39722 * t + 18e-5 * t * t;
 }
-const Ze = (n) => 23.4392911 - 0.0130042 * (n.tt / 36525);
-function At(n, t) {
-  return n === b.Moon ? Te(t).lon : Yt(Re(n, t, !0)).elon;
+const We = (n) => 23.4392911 - 0.0130042 * (n.tt / 36525);
+function Tt(n, t) {
+  return n === b.Moon ? ze(t).lon : Bt(Ke(n, t, !0)).elon;
 }
-function kt(n) {
+function Nt(n) {
   const t = n.tt / 36525;
-  return h0(125.0445479 - 1934.1362891 * t + 20754e-7 * t * t);
+  return p0(125.0445479 - 1934.1362891 * t + 20754e-7 * t * t);
 }
-function qe(n, t, e) {
-  const s = h0(De(n) * 15 + e), o = Q0(Ze(n)), i = Q0(s);
-  return h0(Ve(Math.atan2(Math.cos(i), -(Math.sin(i) * Math.cos(o) + Math.tan(Q0(t)) * Math.sin(o)))));
+function Xe(n, t, e) {
+  const s = p0(Ae(n) * 15 + e), o = tt(We(n)), i = tt(s);
+  return p0(Ze(Math.atan2(Math.cos(i), -(Math.sin(i) * Math.cos(o) + Math.tan(tt(t)) * Math.sin(o)))));
 }
-function Tt(n) {
+function zt(n) {
   const t = Math.floor(n / 30), e = n - t * 30, s = Math.floor(n / (360 / 27)), o = Math.floor(n % (360 / 27) / (360 / 108)) + 1;
-  return { sid: n, sign: t, deg: e, nakshatra: Ye[s], pada: o };
+  return { sid: n, sign: t, deg: e, nakshatra: Be[s], pada: o };
 }
-const Y0 = (n) => {
+const V0 = (n) => {
   const t = Math.floor(n), e = Math.floor((n - t) * 60);
   return `${t}° ${String(e).padStart(2, "0")}′`;
 };
-function We(n) {
-  const [t, e, s] = n.date.split("-").map(Number), [o, i] = n.time.split(":").map(Number), a = new Date(Date.UTC(t, e - 1, s, o, i) - n.tzMinutes * 6e4), c = B(a), r = B(new Date(a.getTime() + 864e5)), d = Be(c), l = qe(c, n.lat, n.lon), p = Tt(h0(l - d));
+function $e(n) {
+  const [t, e, s] = n.date.split("-").map(Number), [o, i] = n.time.split(":").map(Number), a = new Date(Date.UTC(t, e - 1, s, o, i) - n.tzMinutes * 6e4), c = B(a), r = B(new Date(a.getTime() + 864e5)), d = qe(c), l = Xe(c, n.lat, n.lon), p = zt(p0(l - d));
   p.tropical = l;
-  const g = Xt.map((f) => {
-    let P, x = !1;
-    if (f.key === "rahu") P = kt(c);
-    else if (f.key === "ketu") P = h0(kt(c) + 180);
-    else if (P = At(f.body, c), !["sun", "moon"].includes(f.key)) {
-      const L = At(f.body, r);
-      x = h0(L - P) > 180;
+  const g = Jt.map((m) => {
+    let S, T = !1;
+    if (m.key === "rahu") S = Nt(c);
+    else if (m.key === "ketu") S = p0(Nt(c) + 180);
+    else if (S = Tt(m.body, c), !["sun", "moon"].includes(m.key)) {
+      const I = Tt(m.body, r);
+      T = p0(I - S) > 180;
     }
-    (f.key === "rahu" || f.key === "ketu") && (x = !0);
-    const O = Tt(h0(P - d));
-    return { ...f, body: void 0, tropical: P, retro: x, ...O, house: (O.sign - p.sign + 12) % 12 + 1 };
+    (m.key === "rahu" || m.key === "ketu") && (T = !0);
+    const j = zt(p0(S - d));
+    return { ...m, body: void 0, tropical: S, retro: T, ...j, house: (j.sign - p.sign + 12) % 12 + 1 };
   }), M = {};
   return [
     ["mercury", b.Mercury],
@@ -1569,12 +1569,12 @@ function We(n) {
     ["mars", b.Mars],
     ["jupiter", b.Jupiter],
     ["saturn", b.Saturn]
-  ].forEach(([f, P]) => {
-    const x = Yt(I0(P, c));
-    M[f] = { x: x.vec.x, y: x.vec.y, z: x.vec.z };
+  ].forEach(([m, S]) => {
+    const T = Bt(j0(S, c));
+    M[m] = { x: T.vec.x, y: T.vec.y, z: T.vec.z };
   }), { utc: a, ayanamsa: d, lagna: p, grahas: g, helio: M, moonSign: g[1].sign };
 }
-const Xe = [
+const Je = [
   ["Delhi", 28.6139, 77.209, 330],
   ["Mumbai", 19.076, 72.8777, 330],
   ["Kolkata", 22.5726, 88.3639, 330],
@@ -1621,18 +1621,18 @@ const Xe = [
   ["New York", 40.7128, -74.006, -300],
   ["Singapore", 1.3521, 103.8198, 480]
 ];
-function $e(n, t, e) {
+function Qe(n, t, e) {
   const [s, o, i] = t.split("-").map(Number), [a, c] = e.split(":").map(Number), r = Date.UTC(s, o - 1, i, a, c), d = new Intl.DateTimeFormat("en-US", { timeZone: n, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }), l = (g) => {
-    const M = Object.fromEntries(d.formatToParts(new Date(g)).map((f) => [f.type, f.value]));
+    const M = Object.fromEntries(d.formatToParts(new Date(g)).map((m) => [m.type, m.value]));
     return (Date.UTC(+M.year, +M.month - 1, +M.day, +M.hour % 24, +M.minute) - g) / 6e4;
   };
   let p = l(r);
   return p = l(r - p * 6e4), Math.round(p);
 }
-async function Nt(n, t) {
+async function Lt(n, t) {
   const e = n.trim().toLowerCase();
   if (e.length < 2) return [];
-  const s = Xe.filter((a) => a[0].toLowerCase().startsWith(e)).slice(0, 5).map((a) => ({ label: a[0], detail: a[3] === 330 ? "India" : "", lat: a[1], lon: a[2], fixedTz: a[3] }));
+  const s = Je.filter((a) => a[0].toLowerCase().startsWith(e)).slice(0, 5).map((a) => ({ label: a[0], detail: a[3] === 330 ? "India" : "", lat: a[1], lon: a[2], fixedTz: a[3] }));
   let o = [];
   try {
     o = ((await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(n.trim())}&count=7&language=en&format=json`, { signal: t })).json()).results || []).filter((r) => r.timezone).map((r) => ({
@@ -1647,7 +1647,7 @@ async function Nt(n, t) {
   const i = new Set(s.map((a) => a.label.toLowerCase()));
   return [...s, ...o.filter((a) => !(i.has(a.label.toLowerCase()) && a.detail.includes("India")))].slice(0, 8);
 }
-const Je = [
+const He = [
   { c: [200, 112], n: [200, 168] },
   // 1
   { c: [100, 40], n: [100, 86], side: !0 },
@@ -1673,26 +1673,26 @@ const Je = [
   { c: [300, 40], n: [300, 86], side: !0 }
   // 12
 ];
-function Qe({ k: n }) {
+function t1({ k: n }) {
   const t = Array.from({ length: 12 }, () => []);
-  return n.grahas.forEach((e) => t[e.house - 1].push(e)), /* @__PURE__ */ D("svg", { className: "nchart", viewBox: "0 0 400 400", role: "img", "aria-label": `North Indian Kundli. Lagna in ${l0[n.lagna.sign][0]}.`, children: [
+  return n.grahas.forEach((e) => t[e.house - 1].push(e)), /* @__PURE__ */ P("svg", { className: "nchart", viewBox: "0 0 400 400", role: "img", "aria-label": `North Indian Kundli. Lagna in ${d0[n.lagna.sign][0]}.`, children: [
     /* @__PURE__ */ _("rect", { x: "2", y: "2", width: "396", height: "396", rx: "10", className: "nchart__bg" }),
-    /* @__PURE__ */ D("g", { className: "nchart__lines", children: [
+    /* @__PURE__ */ P("g", { className: "nchart__lines", children: [
       /* @__PURE__ */ _("rect", { x: "2", y: "2", width: "396", height: "396", rx: "10", fill: "none" }),
       /* @__PURE__ */ _("line", { x1: "2", y1: "2", x2: "398", y2: "398" }),
       /* @__PURE__ */ _("line", { x1: "398", y1: "2", x2: "2", y2: "398" }),
       /* @__PURE__ */ _("polygon", { points: "200,2 398,200 200,398 2,200", fill: "none" })
     ] }),
-    Je.map((e, s) => {
+    He.map((e, s) => {
       const o = (n.lagna.sign + s) % 12, i = t[s];
-      return /* @__PURE__ */ D("g", { children: [
+      return /* @__PURE__ */ P("g", { children: [
         /* @__PURE__ */ _("text", { x: e.n[0], y: e.n[1], className: "nchart__sign", children: o + 1 }),
         s === 0 && /* @__PURE__ */ _("text", { x: 200, y: 70, className: "nchart__lagna", children: "Lagna" }),
-        i.map((a, c) => /* @__PURE__ */ D("text", { x: e.c[0], y: e.c[1] + (c - (i.length - 1) / 2) * (e.side ? 14 : 17), className: "nchart__graha" + (e.side ? " nchart__graha--sm" : ""), fill: a.color, children: [
+        i.map((a, c) => /* @__PURE__ */ P("text", { x: e.c[0], y: e.c[1] + (c - (i.length - 1) / 2) * (e.side ? 14 : 17), className: "nchart__graha" + (e.side ? " nchart__graha--sm" : ""), fill: a.color, children: [
           a.short,
           a.retro && !["rahu", "ketu"].includes(a.key) ? "®" : "",
           " ",
-          /* @__PURE__ */ D("tspan", { className: "nchart__deg", children: [
+          /* @__PURE__ */ P("tspan", { className: "nchart__deg", children: [
             Math.floor(a.deg),
             "°"
           ] })
@@ -1701,10 +1701,10 @@ function Qe({ k: n }) {
     })
   ] });
 }
-const He = Ht(() => Promise.resolve().then(() => s1)), t1 = { label: "Delhi", detail: "India", lat: 28.6139, lon: 77.209, fixedTz: 330 };
-function e1() {
-  const [n, t] = J({ name: "", date: "", time: "", placeText: "Delhi" }), [e, s] = J(t1), [o, i] = J([]), [a, c] = J(!1), [r, d] = J(-1), [l, p] = J(""), [g, M] = J(!1), [f, P] = J(null), x = tt(null);
-  et(() => {
+const e1 = ee(() => Promise.resolve().then(() => a1)), n1 = { label: "Delhi", detail: "India", lat: 28.6139, lon: 77.209, fixedTz: 330 };
+function s1() {
+  const [n, t] = J({ name: "", date: "", time: "", placeText: "Delhi" }), [e, s] = J(n1), [o, i] = J([]), [a, c] = J(!1), [r, d] = J(-1), [l, p] = J(""), [g, M] = J(!1), [m, S] = J(null), T = nt(null);
+  st(() => {
     const y = n.placeText;
     if (e && y === e.label) {
       i([]);
@@ -1714,80 +1714,80 @@ function e1() {
       i([]);
       return;
     }
-    const T = setTimeout(async () => {
-      var K;
-      (K = x.current) == null || K.abort(), x.current = new AbortController();
-      const C = await Nt(y, x.current.signal);
+    const L = setTimeout(async () => {
+      var G;
+      (G = T.current) == null || G.abort(), T.current = new AbortController();
+      const C = await Lt(y, T.current.signal);
       i(C), d(C.length ? 0 : -1), c(!0);
     }, 220);
-    return () => clearTimeout(T);
+    return () => clearTimeout(L);
   }, [n.placeText, e]);
-  const O = (y) => {
-    s(y), t((T) => ({ ...T, placeText: y.label })), i([]), c(!1), p("");
-  }, L = (y) => {
-    !a || !o.length || (y.key === "ArrowDown" ? (y.preventDefault(), d((T) => (T + 1) % o.length)) : y.key === "ArrowUp" ? (y.preventDefault(), d((T) => (T - 1 + o.length) % o.length)) : y.key === "Enter" && r >= 0 ? (y.preventDefault(), O(o[r])) : y.key === "Escape" && c(!1));
-  }, j = async (y) => {
+  const j = (y) => {
+    s(y), t((L) => ({ ...L, placeText: y.label })), i([]), c(!1), p("");
+  }, I = (y) => {
+    !a || !o.length || (y.key === "ArrowDown" ? (y.preventDefault(), d((L) => (L + 1) % o.length)) : y.key === "ArrowUp" ? (y.preventDefault(), d((L) => (L - 1 + o.length) % o.length)) : y.key === "Enter" && r >= 0 ? (y.preventDefault(), j(o[r])) : y.key === "Escape" && c(!1));
+  }, K = async (y) => {
     if (y.preventDefault(), p(""), !n.date || !n.time) {
       p("Please enter your birth date and time.");
       return;
     }
-    const [T] = n.date.split("-").map(Number);
-    if (T < 1800 || T > 2100) {
+    const [L] = n.date.split("-").map(Number);
+    if (L < 1800 || L > 2100) {
       p("Please enter a year between 1800 and 2100.");
       return;
     }
     let C = e && n.placeText === e.label ? e : null;
     if (!C) {
       M(!0);
-      const K = await Nt(n.placeText).catch(() => []);
-      if (M(!1), !K.length) {
+      const G = await Lt(n.placeText).catch(() => []);
+      if (M(!1), !G.length) {
         p("We couldn’t find that place. Try the nearest town or city.");
         return;
       }
-      C = K[0], O(C);
+      C = G[0], j(C);
     }
     if (Math.abs(C.lat) > 66) {
       p("Kundli houses can’t be calculated this close to the poles.");
       return;
     }
     try {
-      const K = C.timezone ? $e(C.timezone, n.date, n.time) : C.fixedTz;
-      P(We({ date: n.date, time: n.time, tzMinutes: K, lat: C.lat, lon: C.lon })), setTimeout(() => {
-        const X = document.getElementById("kundli-result");
-        X && (window.__lenis ? window.__lenis.scrollTo(X, { offset: -80 }) : X.scrollIntoView({ behavior: "smooth" }));
+      const G = C.timezone ? Qe(C.timezone, n.date, n.time) : C.fixedTz;
+      S($e({ date: n.date, time: n.time, tzMinutes: G, lat: C.lat, lon: C.lon })), setTimeout(() => {
+        const H = document.getElementById("kundli-result");
+        H && (window.__lenis ? window.__lenis.scrollTo(H, { offset: -80 }) : H.scrollIntoView({ behavior: "smooth" }));
       }, 80);
     } catch {
       p("Could not calculate this chart. Please check the details.");
     }
-  }, U = te(() => {
-    if (!f) return null;
-    const y = f.grahas.find((T) => T.key === "moon");
-    return { lagna: l0[f.lagna.sign], rashi: l0[y.sign], nak: y.nakshatra, pada: y.pada };
-  }, [f]);
-  return /* @__PURE__ */ _("section", { className: "sec kundli", children: /* @__PURE__ */ D("div", { className: "wrap", children: [
+  }, z = ne(() => {
+    if (!m) return null;
+    const y = m.grahas.find((L) => L.key === "moon");
+    return { lagna: d0[m.lagna.sign], rashi: d0[y.sign], nak: y.nakshatra, pada: y.pada };
+  }, [m]);
+  return /* @__PURE__ */ _("section", { className: "sec kundli", children: /* @__PURE__ */ P("div", { className: "wrap", children: [
     /* @__PURE__ */ _(
-      ce,
+      he,
       {
         eyebrow: "Free · Instant · Private",
         title: "Your 3D Kundli",
         sub: "See where the planets were at the moment you were born: in the solar system, against the zodiac, and in your Kundli chart."
       }
     ),
-    /* @__PURE__ */ D("form", { className: "card pad kform", onSubmit: j, children: [
-      /* @__PURE__ */ D("label", { children: [
+    /* @__PURE__ */ P("form", { className: "card pad kform", onSubmit: K, children: [
+      /* @__PURE__ */ P("label", { children: [
         "Name ",
         /* @__PURE__ */ _("span", { className: "muted", children: "(optional)" }),
         /* @__PURE__ */ _("input", { value: n.name, onChange: (y) => t({ ...n, name: y.target.value }), placeholder: "Your name" })
       ] }),
-      /* @__PURE__ */ D("label", { children: [
+      /* @__PURE__ */ P("label", { children: [
         "Date of birth",
         /* @__PURE__ */ _("input", { type: "date", required: !0, value: n.date, min: "1800-01-01", max: "2100-12-31", onChange: (y) => t({ ...n, date: y.target.value }) })
       ] }),
-      /* @__PURE__ */ D("label", { children: [
+      /* @__PURE__ */ P("label", { children: [
         "Time of birth",
         /* @__PURE__ */ _("input", { type: "time", required: !0, value: n.time, onChange: (y) => t({ ...n, time: y.target.value }) })
       ] }),
-      /* @__PURE__ */ D("div", { className: "kplace", children: [
+      /* @__PURE__ */ P("div", { className: "kplace", children: [
         /* @__PURE__ */ _("label", { htmlFor: "kplace-input", children: "Place of birth" }),
         /* @__PURE__ */ _(
           "input",
@@ -1804,20 +1804,20 @@ function e1() {
             onChange: (y) => {
               t({ ...n, placeText: y.target.value }), s(null);
             },
-            onKeyDown: L,
+            onKeyDown: I,
             onFocus: () => o.length && c(!0),
             onBlur: () => setTimeout(() => c(!1), 150)
           }
         ),
-        a && o.length > 0 && /* @__PURE__ */ _("ul", { className: "kplace__list", id: "kplace-list", role: "listbox", "data-lenis-prevent": !0, children: o.map((y, T) => /* @__PURE__ */ D(
+        a && o.length > 0 && /* @__PURE__ */ _("ul", { className: "kplace__list", id: "kplace-list", role: "listbox", "data-lenis-prevent": !0, children: o.map((y, L) => /* @__PURE__ */ P(
           "li",
           {
-            id: `kplace-${T}`,
+            id: `kplace-${L}`,
             role: "option",
-            "aria-selected": T === r,
-            className: T === r ? "is-on" : "",
+            "aria-selected": L === r,
+            className: L === r ? "is-on" : "",
             onMouseDown: (C) => {
-              C.preventDefault(), O(y);
+              C.preventDefault(), j(y);
             },
             children: [
               /* @__PURE__ */ _("b", { children: y.label }),
@@ -1826,7 +1826,7 @@ function e1() {
           },
           `${y.label}-${y.lat}`
         )) }),
-        e && n.placeText === e.label && /* @__PURE__ */ D("small", { className: "kplace__picked", children: [
+        e && n.placeText === e.label && /* @__PURE__ */ P("small", { className: "kplace__picked", children: [
           "✓ ",
           e.label,
           e.detail ? `, ${e.detail}` : ""
@@ -1836,84 +1836,84 @@ function e1() {
       /* @__PURE__ */ _("p", { className: "err", role: "status", "aria-live": "polite", children: l }),
       /* @__PURE__ */ _("p", { className: "muted small", children: "Your chart is calculated in your browser. Your birth date and time are never sent or stored; only the town name is looked up." })
     ] }),
-    f && /* @__PURE__ */ D("div", { id: "kundli-result", className: "kres", children: [
-      /* @__PURE__ */ D("div", { className: "kres__summary", children: [
-        /* @__PURE__ */ D("div", { children: [
+    m && /* @__PURE__ */ P("div", { id: "kundli-result", className: "kres", children: [
+      /* @__PURE__ */ P("div", { className: "kres__summary", children: [
+        /* @__PURE__ */ P("div", { children: [
           /* @__PURE__ */ _("span", { children: "Lagna (Ascendant)" }),
-          /* @__PURE__ */ D("b", { children: [
-            U.lagna[0],
+          /* @__PURE__ */ P("b", { children: [
+            z.lagna[0],
             " · ",
-            U.lagna[1]
+            z.lagna[1]
           ] }),
-          /* @__PURE__ */ _("em", { children: Y0(f.lagna.deg) })
+          /* @__PURE__ */ _("em", { children: V0(m.lagna.deg) })
         ] }),
-        /* @__PURE__ */ D("div", { children: [
+        /* @__PURE__ */ P("div", { children: [
           /* @__PURE__ */ _("span", { children: "Rashi (Moon sign)" }),
-          /* @__PURE__ */ D("b", { children: [
-            U.rashi[0],
+          /* @__PURE__ */ P("b", { children: [
+            z.rashi[0],
             " · ",
-            U.rashi[1]
+            z.rashi[1]
           ] })
         ] }),
-        /* @__PURE__ */ D("div", { children: [
+        /* @__PURE__ */ P("div", { children: [
           /* @__PURE__ */ _("span", { children: "Nakshatra" }),
-          /* @__PURE__ */ _("b", { children: U.nak }),
-          /* @__PURE__ */ D("em", { children: [
+          /* @__PURE__ */ _("b", { children: z.nak }),
+          /* @__PURE__ */ P("em", { children: [
             "Pada ",
-            U.pada
+            z.pada
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ _(ee, { fallback: /* @__PURE__ */ _("div", { className: "k3d", children: /* @__PURE__ */ _("div", { className: "k3d__canvas" }) }), children: /* @__PURE__ */ _(He, { k: f }) }),
-      /* @__PURE__ */ D("p", { className: "muted small center", children: [
+      /* @__PURE__ */ _(se, { fallback: /* @__PURE__ */ _("div", { className: "k3d", children: /* @__PURE__ */ _("div", { className: "k3d__canvas" }) }), children: /* @__PURE__ */ _(e1, { k: m }) }),
+      /* @__PURE__ */ P("p", { className: "muted small center", children: [
         "Planets sit at their real positions on ",
-        f.utc.toUTCString().replace(" GMT", " UTC"),
+        m.utc.toUTCString().replace(" GMT", " UTC"),
         ". Distances are compressed so Saturn fits on screen. Lines from Earth show which rashi each graha was in."
       ] }),
-      /* @__PURE__ */ D("div", { className: "kres__grid", children: [
-        /* @__PURE__ */ D("div", { className: "card pad", children: [
-          /* @__PURE__ */ D("h3", { children: [
+      /* @__PURE__ */ P("div", { className: "kres__grid", children: [
+        /* @__PURE__ */ P("div", { className: "card pad", children: [
+          /* @__PURE__ */ P("h3", { children: [
             n.name ? `${n.name}’s Kundli` : "Kundli chart",
             " ",
             /* @__PURE__ */ _("span", { className: "muted small", children: "(North Indian)" })
           ] }),
-          /* @__PURE__ */ _(Qe, { k: f }),
+          /* @__PURE__ */ _(t1, { k: m }),
           /* @__PURE__ */ _("p", { className: "muted small", children: "Numbers are rashis (1 = Mesh). ® = retrograde." })
         ] }),
-        /* @__PURE__ */ D("div", { className: "card pad ktable-wrap", children: [
-          /* @__PURE__ */ D("h3", { children: [
+        /* @__PURE__ */ P("div", { className: "card pad ktable-wrap", children: [
+          /* @__PURE__ */ P("h3", { children: [
             "Planet positions ",
             /* @__PURE__ */ _("span", { className: "muted small", children: "(sidereal, Lahiri)" })
           ] }),
-          /* @__PURE__ */ D("table", { className: "ktable", children: [
-            /* @__PURE__ */ _("thead", { children: /* @__PURE__ */ D("tr", { children: [
+          /* @__PURE__ */ P("table", { className: "ktable", children: [
+            /* @__PURE__ */ _("thead", { children: /* @__PURE__ */ P("tr", { children: [
               /* @__PURE__ */ _("th", { children: "Graha" }),
               /* @__PURE__ */ _("th", { children: "Rashi" }),
               /* @__PURE__ */ _("th", { children: "Degree" }),
               /* @__PURE__ */ _("th", { children: "Nakshatra" }),
               /* @__PURE__ */ _("th", { children: "House" })
             ] }) }),
-            /* @__PURE__ */ D("tbody", { children: [
-              /* @__PURE__ */ D("tr", { className: "ktable__lagna", children: [
+            /* @__PURE__ */ P("tbody", { children: [
+              /* @__PURE__ */ P("tr", { className: "ktable__lagna", children: [
                 /* @__PURE__ */ _("td", { children: "Lagna" }),
-                /* @__PURE__ */ _("td", { children: l0[f.lagna.sign][0] }),
-                /* @__PURE__ */ _("td", { children: Y0(f.lagna.deg) }),
-                /* @__PURE__ */ D("td", { children: [
-                  f.lagna.nakshatra,
+                /* @__PURE__ */ _("td", { children: d0[m.lagna.sign][0] }),
+                /* @__PURE__ */ _("td", { children: V0(m.lagna.deg) }),
+                /* @__PURE__ */ P("td", { children: [
+                  m.lagna.nakshatra,
                   " ",
-                  f.lagna.pada
+                  m.lagna.pada
                 ] }),
                 /* @__PURE__ */ _("td", { children: "1" })
               ] }),
-              f.grahas.map((y) => /* @__PURE__ */ D("tr", { children: [
-                /* @__PURE__ */ D("td", { children: [
+              m.grahas.map((y) => /* @__PURE__ */ P("tr", { children: [
+                /* @__PURE__ */ P("td", { children: [
                   /* @__PURE__ */ _("i", { style: { background: y.color } }),
                   y.name,
                   y.retro && !["rahu", "ketu"].includes(y.key) ? " ®" : ""
                 ] }),
-                /* @__PURE__ */ _("td", { children: l0[y.sign][0] }),
-                /* @__PURE__ */ _("td", { children: Y0(y.deg) }),
-                /* @__PURE__ */ D("td", { children: [
+                /* @__PURE__ */ _("td", { children: d0[y.sign][0] }),
+                /* @__PURE__ */ _("td", { children: V0(y.deg) }),
+                /* @__PURE__ */ P("td", { children: [
                   y.nakshatra,
                   " ",
                   y.pada
@@ -1922,33 +1922,33 @@ function e1() {
               ] }, y.key))
             ] })
           ] }),
-          /* @__PURE__ */ D("p", { className: "muted small", children: [
+          /* @__PURE__ */ P("p", { className: "muted small", children: [
             "Ayanamsa ",
-            Y0(f.ayanamsa),
+            V0(m.ayanamsa),
             " · whole-sign houses · mean nodes."
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ D("div", { className: "cta mt", children: [
+      /* @__PURE__ */ P("div", { className: "cta mt", children: [
         /* @__PURE__ */ _("h2", { children: "Want to know what your Kundli says?" }),
         /* @__PURE__ */ _("p", { children: "An astrologer can read your chart for marriage, career, health and timing." }),
-        /* @__PURE__ */ _(re, { to: "/astrologers?topic=kundli", className: "btn", children: "Get it read by an astrologer" })
+        /* @__PURE__ */ _(le, { to: "/astrologers?topic=kundli", className: "btn", children: "Get it read by an astrologer" })
       ] })
     ] })
   ] }) });
 }
-document.querySelectorAll("[data-jvk-root]").forEach((n) => Qt(n).render(/* @__PURE__ */ _(e1, {})));
-function n1({ k: n }) {
-  const t = tt(null), e = tt({}), [s, o] = J(!0), [i, a] = J(!1);
-  return et(() => {
+document.querySelectorAll("[data-jvk-root]").forEach((n) => te(n).render(/* @__PURE__ */ _(s1, {})));
+function o1({ k: n }) {
+  const t = nt(null), e = nt({}), [s, o] = J(!0), [i, a] = J(!1);
+  return st(() => {
     var c, r;
     (r = (c = e.current).setSpin) == null || r.call(c, s);
-  }, [s]), et(() => {
+  }, [s]), st(() => {
     const c = t.current;
     if (!c || !n) return;
     let r = !1, d = () => {
     };
-    return Promise.all([import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"), Promise.resolve().then(() => b1)]).then(([l, { OrbitControls: p }]) => {
+    return Promise.all([import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"), Promise.resolve().then(() => M1)]).then(([l, { OrbitControls: p }]) => {
       if (r) return;
       let g;
       try {
@@ -1958,122 +1958,128 @@ function n1({ k: n }) {
         return;
       }
       g.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)), c.appendChild(g.domElement);
-      const M = new l.Scene(), f = new l.PerspectiveCamera(45, 1, 0.1, 400);
-      f.position.set(0, 30, 39);
-      const P = new p(f, g.domElement);
-      P.enableDamping = !0, P.dampingFactor = 0.06, P.minDistance = 8, P.maxDistance = 130, P.autoRotate = !0, P.autoRotateSpeed = 0.45, P.enablePan = !1, e.current.setSpin = (u) => {
-        P.autoRotate = u;
+      const M = new l.Scene(), m = new l.PerspectiveCamera(45, 1, 0.1, 400);
+      m.position.set(0, 30, 39);
+      const S = new p(m, g.domElement);
+      S.enableDamping = !0, S.dampingFactor = 0.06, S.minDistance = 8, S.maxDistance = 130, S.autoRotate = !0, S.autoRotateSpeed = 0.45, S.enablePan = !1, e.current.setSpin = (u) => {
+        S.autoRotate = u;
       };
-      const x = (u, m, w = 0) => {
-        const S = u * Math.PI / 180;
-        return new l.Vector3(Math.cos(S) * m, w, -Math.sin(S) * m);
-      }, O = (u) => 2.4 + 3.3 * Math.log2(1 + u), L = 21, j = (u, m = "#fff", w = 40, S = !1) => {
-        const v = document.createElement("canvas"), A = v.getContext("2d");
-        A.font = `${S ? "600 " : ""}${w}px Inter, system-ui, sans-serif`;
-        const z = Math.ceil(A.measureText(u).width) + 24;
-        v.width = z, v.height = w + 20, A.font = `${S ? "600 " : ""}${w}px Inter, system-ui, sans-serif`, A.fillStyle = m, A.textBaseline = "middle", A.shadowColor = "rgba(0,0,0,.6)", A.shadowBlur = 6, A.fillText(u, 12, v.height / 2);
-        const F = new l.CanvasTexture(v);
-        F.colorSpace = l.SRGBColorSpace;
-        const V = new l.Sprite(new l.SpriteMaterial({ map: F, transparent: !0, depthWrite: !1 })), r0 = 1 * (w / 40);
-        return V.scale.set(r0 * z / v.height, r0, 1), V;
-      }, U = (u, m) => {
+      let T = 0;
+      const j = (u) => {
+        const f = performance.now();
+        u.deltaMode === 0 && (Math.abs(u.deltaX) > 0.5 || Math.abs(u.deltaY) < 40 || !Number.isInteger(u.deltaY)) && !u.ctrlKey && (T = f + 1200), !u.ctrlKey && f < T && u.stopImmediatePropagation();
+      };
+      c.addEventListener("wheel", j, { capture: !0, passive: !0 });
+      const I = (u, f, w = 0) => {
+        const D = u * Math.PI / 180;
+        return new l.Vector3(Math.cos(D) * f, w, -Math.sin(D) * f);
+      }, K = (u) => 2.4 + 3.3 * Math.log2(1 + u), z = 21, y = (u, f = "#fff", w = 40, D = !1) => {
+        const x = document.createElement("canvas"), N = x.getContext("2d");
+        N.font = `${D ? "600 " : ""}${w}px Inter, system-ui, sans-serif`;
+        const E = Math.ceil(N.measureText(u).width) + 24;
+        x.width = E, x.height = w + 20, N.font = `${D ? "600 " : ""}${w}px Inter, system-ui, sans-serif`, N.fillStyle = f, N.textBaseline = "middle", N.shadowColor = "rgba(0,0,0,.6)", N.shadowBlur = 6, N.fillText(u, 12, x.height / 2);
+        const W = new l.CanvasTexture(x);
+        W.colorSpace = l.SRGBColorSpace;
+        const z0 = new l.Sprite(new l.SpriteMaterial({ map: W, transparent: !0, depthWrite: !1 })), h0 = 1 * (w / 40);
+        return z0.scale.set(h0 * E / x.height, h0, 1), z0;
+      }, L = (u, f) => {
         const w = document.createElement("canvas");
         w.width = w.height = 128;
-        const S = w.getContext("2d"), v = S.createRadialGradient(64, 64, 0, 64, 64, 64);
-        return v.addColorStop(0, u), v.addColorStop(1, m), S.fillStyle = v, S.fillRect(0, 0, 128, 128), new l.CanvasTexture(w);
-      }, y = new Float32Array(1500 * 3);
+        const D = w.getContext("2d"), x = D.createRadialGradient(64, 64, 0, 64, 64, 64);
+        return x.addColorStop(0, u), x.addColorStop(1, f), D.fillStyle = x, D.fillRect(0, 0, 128, 128), new l.CanvasTexture(w);
+      }, C = new Float32Array(1500 * 3);
       for (let u = 0; u < 1500; u++) {
-        const m = 80 + Math.random() * 120, w = Math.random() * Math.PI * 2, S = Math.acos(2 * Math.random() - 1);
-        y.set([m * Math.sin(S) * Math.cos(w), m * Math.cos(S), m * Math.sin(S) * Math.sin(w)], u * 3);
+        const f = 80 + Math.random() * 120, w = Math.random() * Math.PI * 2, D = Math.acos(2 * Math.random() - 1);
+        C.set([f * Math.sin(D) * Math.cos(w), f * Math.cos(D), f * Math.sin(D) * Math.sin(w)], u * 3);
       }
-      const T = new l.BufferGeometry();
-      T.setAttribute("position", new l.BufferAttribute(y, 3)), M.add(new l.Points(T, new l.PointsMaterial({ color: 16777215, size: 0.35, transparent: !0, opacity: 0.6 })));
-      const C = new l.Mesh(new l.SphereGeometry(1.1, 48, 48), new l.MeshBasicMaterial({ color: 16757575 }));
-      M.add(C);
-      const K = new l.Sprite(new l.SpriteMaterial({ map: U("rgba(255,190,90,.9)", "rgba(255,120,40,0)"), transparent: !0, depthWrite: !1 }));
-      K.scale.set(6, 6, 1), M.add(K), M.add(new l.PointLight(16773590, 2.2, 0, 0)), M.add(new l.AmbientLight(6970010, 0.9));
-      const X = { mercury: 0.22, venus: 0.34, earth: 0.36, mars: 0.28, jupiter: 0.8, saturn: 0.68 }, j0 = { mercury: "#9c9c9c", venus: "#e9d3a5", earth: "#4f8fd8", mars: "#d2553a", jupiter: "#d8b07a", saturn: "#d9c48c" }, d0 = {};
-      Object.entries(n.helio).forEach(([u, m]) => {
-        const w = Math.hypot(m.x, m.y), S = Math.atan2(m.y, m.x) * 180 / Math.PI, v = O(w), A = x(S, v, m.z * 1.5);
-        d0[u] = A;
-        const z = new l.LineLoop(
-          new l.BufferGeometry().setFromPoints(Array.from({ length: 160 }, (r0, Jt) => x(Jt / 160 * 360, v))),
+      const G = new l.BufferGeometry();
+      G.setAttribute("position", new l.BufferAttribute(C, 3)), M.add(new l.Points(G, new l.PointsMaterial({ color: 16777215, size: 0.35, transparent: !0, opacity: 0.6 })));
+      const H = new l.Mesh(new l.SphereGeometry(1.1, 48, 48), new l.MeshBasicMaterial({ color: 16757575 }));
+      M.add(H);
+      const f0 = new l.Sprite(new l.SpriteMaterial({ map: L("rgba(255,190,90,.9)", "rgba(255,120,40,0)"), transparent: !0, depthWrite: !1 }));
+      f0.scale.set(6, 6, 1), M.add(f0), M.add(new l.PointLight(16773590, 2.2, 0, 0)), M.add(new l.AmbientLight(6970010, 0.9));
+      const T0 = { mercury: 0.22, venus: 0.34, earth: 0.36, mars: 0.28, jupiter: 0.8, saturn: 0.68 }, N0 = { mercury: "#9c9c9c", venus: "#e9d3a5", earth: "#4f8fd8", mars: "#d2553a", jupiter: "#d8b07a", saturn: "#d9c48c" }, _0 = {};
+      Object.entries(n.helio).forEach(([u, f]) => {
+        const w = Math.hypot(f.x, f.y), D = Math.atan2(f.y, f.x) * 180 / Math.PI, x = K(w), N = I(D, x, f.z * 1.5);
+        _0[u] = N;
+        const E = new l.LineLoop(
+          new l.BufferGeometry().setFromPoints(Array.from({ length: 160 }, (h0, Ht) => I(Ht / 160 * 360, x))),
           new l.LineBasicMaterial({ color: 9075904, transparent: !0, opacity: 0.35 })
         );
-        M.add(z);
-        const F = new l.Mesh(new l.SphereGeometry(X[u], 32, 32), new l.MeshStandardMaterial({ color: j0[u], roughness: 0.8, metalness: 0.05 }));
-        if (F.position.copy(A), M.add(F), u === "saturn") {
-          const r0 = new l.Mesh(new l.RingGeometry(0.95, 1.4, 48), new l.MeshBasicMaterial({ color: 14271628, side: l.DoubleSide, transparent: !0, opacity: 0.6 }));
-          r0.position.copy(A), r0.rotation.x = -Math.PI / 2.6, M.add(r0);
+        M.add(E);
+        const W = new l.Mesh(new l.SphereGeometry(T0[u], 32, 32), new l.MeshStandardMaterial({ color: N0[u], roughness: 0.8, metalness: 0.05 }));
+        if (W.position.copy(N), M.add(W), u === "saturn") {
+          const h0 = new l.Mesh(new l.RingGeometry(0.95, 1.4, 48), new l.MeshBasicMaterial({ color: 14271628, side: l.DoubleSide, transparent: !0, opacity: 0.6 }));
+          h0.position.copy(N), h0.rotation.x = -Math.PI / 2.6, M.add(h0);
         }
-        const V = j(u[0].toUpperCase() + u.slice(1), u === "earth" ? "#9fd0ff" : "#e9e4ff", 30);
-        V.position.copy(A).add(new l.Vector3(0, X[u] + 0.6, 0)), M.add(V);
+        const z0 = y(u[0].toUpperCase() + u.slice(1), u === "earth" ? "#9fd0ff" : "#e9e4ff", 30);
+        z0.position.copy(N).add(new l.Vector3(0, T0[u] + 0.6, 0)), M.add(z0);
       });
-      const A0 = n.grahas.find((u) => u.key === "moon"), U0 = d0.earth.clone().add(x(A0.tropical, 0.9)), k0 = new l.Mesh(new l.SphereGeometry(0.13, 24, 24), new l.MeshStandardMaterial({ color: "#d9d7e8" }));
-      k0.position.copy(U0), M.add(k0);
-      const Z = d0.earth.clone();
+      const E0 = n.grahas.find((u) => u.key === "moon"), y0 = _0.earth.clone().add(I(E0.tropical, 0.9)), i0 = new l.Mesh(new l.SphereGeometry(0.13, 24, 24), new l.MeshStandardMaterial({ color: "#d9d7e8" }));
+      i0.position.copy(y0), M.add(i0);
+      const Z = _0.earth.clone();
       Z.y = 0;
       const q = new l.Group();
       q.position.copy(Z), M.add(q);
-      const p0 = new l.MeshBasicMaterial({ color: 15251530, transparent: !0, opacity: 0.75 });
-      [[L, 0.05], [L + 2.2, 0.03]].forEach(([u, m]) => {
-        const w = new l.Mesh(new l.TorusGeometry(u, m, 8, 240), p0);
+      const U0 = new l.MeshBasicMaterial({ color: 15251530, transparent: !0, opacity: 0.75 });
+      [[z, 0.05], [z + 2.2, 0.03]].forEach(([u, f]) => {
+        const w = new l.Mesh(new l.TorusGeometry(u, f, 8, 240), U0);
         w.rotation.x = Math.PI / 2, q.add(w);
       });
-      const m0 = n.ayanamsa;
+      const O = n.ayanamsa;
       for (let u = 0; u < 12; u++) {
-        const m = m0 + u * 30, w = new l.Line(new l.BufferGeometry().setFromPoints([x(m, L), x(m, L + 2.2)]), new l.LineBasicMaterial({ color: 15251530 }));
+        const f = O + u * 30, w = new l.Line(new l.BufferGeometry().setFromPoints([I(f, z), I(f, z + 2.2)]), new l.LineBasicMaterial({ color: 15251530 }));
         q.add(w);
-        const S = u === n.lagna.sign;
-        if (S) {
-          const A = new l.RingGeometry(L, L + 2.2, 32, 1, m * Math.PI / 180, 30 * Math.PI / 180), z = new l.Mesh(A, new l.MeshBasicMaterial({ color: 14248234, transparent: !0, opacity: 0.35, side: l.DoubleSide }));
-          z.rotation.x = -Math.PI / 2, q.add(z);
+        const D = u === n.lagna.sign;
+        if (D) {
+          const N = new l.RingGeometry(z, z + 2.2, 32, 1, f * Math.PI / 180, 30 * Math.PI / 180), E = new l.Mesh(N, new l.MeshBasicMaterial({ color: 14248234, transparent: !0, opacity: 0.35, side: l.DoubleSide }));
+          E.rotation.x = -Math.PI / 2, q.add(E);
         }
-        const v = j(`${l0[u][0]} · ${l0[u][1]}`, S ? "#ffb27a" : "#f3e3b5", 34, S);
-        v.position.copy(x(m + 15, L + 1.1, 0.4)), q.add(v);
+        const x = y(`${d0[u][0]} · ${d0[u][1]}`, D ? "#ffb27a" : "#f3e3b5", 34, D);
+        x.position.copy(I(f + 15, z + 1.1, 0.4)), q.add(x);
       }
-      const T0 = (u, m) => u.clone().add(x(m, L)), N = T0(Z, n.lagna.tropical), i0 = new l.Line(new l.BufferGeometry().setFromPoints([Z, N]), new l.LineDashedMaterial({ color: 16747069, dashSize: 0.5, gapSize: 0.3 }));
-      i0.computeLineDistances(), M.add(i0);
-      const f0 = j("Lagna", "#ff9a5a", 38, !0);
-      f0.position.copy(N).add(new l.Vector3(0, 1.4, 0)), M.add(f0);
-      const _0 = Object.fromEntries(Xt.map((u) => [u.key, u]));
-      n.grahas.forEach((u, m) => {
-        const w = T0(Z, u.tropical), S = new l.Color(_0[u.key].color), v = new l.Line(new l.BufferGeometry().setFromPoints([Z, w]), new l.LineBasicMaterial({ color: S, transparent: !0, opacity: 0.45 }));
-        M.add(v);
-        const A = new l.Mesh(new l.SphereGeometry(0.28, 20, 20), new l.MeshBasicMaterial({ color: S }));
-        A.position.copy(w), M.add(A);
-        const z = 0.9 + m % 3 * 0.85, F = j(u.name, _0[u.key].color, 30, !0);
-        F.position.copy(w).add(new l.Vector3(0, z, 0)), M.add(F);
+      const r0 = (u, f) => u.clone().add(I(f, z)), b0 = r0(Z, n.lagna.tropical), g0 = new l.Line(new l.BufferGeometry().setFromPoints([Z, b0]), new l.LineDashedMaterial({ color: 16747069, dashSize: 0.5, gapSize: 0.3 }));
+      g0.computeLineDistances(), M.add(g0);
+      const M0 = y("Lagna", "#ff9a5a", 38, !0);
+      M0.position.copy(b0).add(new l.Vector3(0, 1.4, 0)), M.add(M0);
+      const w0 = Object.fromEntries(Jt.map((u) => [u.key, u]));
+      n.grahas.forEach((u, f) => {
+        const w = r0(Z, u.tropical), D = new l.Color(w0[u.key].color), x = new l.Line(new l.BufferGeometry().setFromPoints([Z, w]), new l.LineBasicMaterial({ color: D, transparent: !0, opacity: 0.45 }));
+        M.add(x);
+        const N = new l.Mesh(new l.SphereGeometry(0.28, 20, 20), new l.MeshBasicMaterial({ color: D }));
+        N.position.copy(w), M.add(N);
+        const E = 0.9 + f % 3 * 0.85, W = y(u.name, w0[u.key].color, 30, !0);
+        W.position.copy(w).add(new l.Vector3(0, E, 0)), M.add(W);
       });
-      const y0 = () => {
-        const u = c.clientWidth, m = c.clientHeight;
-        !u || !m || (g.setSize(u, m, !1), f.aspect = u / m, f.position.setLength(49 * Math.max(1, 1.15 / f.aspect)), f.updateProjectionMatrix());
+      const c0 = () => {
+        const u = c.clientWidth, f = c.clientHeight;
+        !u || !f || (g.setSize(u, f, !1), m.aspect = u / f, m.position.setLength(49 * Math.max(1, 1.15 / m.aspect)), m.updateProjectionMatrix());
       };
-      y0();
-      const b0 = new ResizeObserver(y0);
-      b0.observe(c);
-      let H = 0, g0 = !0;
-      const N0 = new IntersectionObserver(([u]) => {
-        g0 = u.isIntersecting, g0 && G();
+      c0();
+      const R0 = new ResizeObserver(c0);
+      R0.observe(c);
+      let l0 = 0, h = !0;
+      const V = new IntersectionObserver(([u]) => {
+        h = u.isIntersecting, h && v();
       });
-      N0.observe(c);
-      const h = new l.Clock();
-      function G() {
-        cancelAnimationFrame(H);
+      V.observe(c);
+      const Q0 = new l.Clock();
+      function v() {
+        cancelAnimationFrame(l0);
         const u = () => {
-          if (!g0 || document.hidden) return;
-          const m = h.getElapsedTime();
-          K.scale.setScalar(6 + Math.sin(m * 2) * 0.35), P.update(), g.render(M, f), H = requestAnimationFrame(u);
+          if (!h || document.hidden) return;
+          const f = Q0.getElapsedTime();
+          f0.scale.setScalar(6 + Math.sin(f * 2) * 0.35), S.update(), g.render(M, m), l0 = requestAnimationFrame(u);
         };
-        H = requestAnimationFrame(u);
+        l0 = requestAnimationFrame(u);
       }
-      const E0 = () => {
-        !document.hidden && g0 && G();
+      const A = () => {
+        !document.hidden && h && v();
       };
-      document.addEventListener("visibilitychange", E0), G(), d = () => {
-        cancelAnimationFrame(H), b0.disconnect(), N0.disconnect(), P.dispose(), document.removeEventListener("visibilitychange", E0), M.traverse((u) => {
-          var m, w, S, v, A, z, F;
-          (w = (m = u.geometry) == null ? void 0 : m.dispose) == null || w.call(m), (A = (v = (S = u.material) == null ? void 0 : S.map) == null ? void 0 : v.dispose) == null || A.call(v), (F = (z = u.material) == null ? void 0 : z.dispose) == null || F.call(z);
+      document.addEventListener("visibilitychange", A), v(), d = () => {
+        cancelAnimationFrame(l0), c.removeEventListener("wheel", j, { capture: !0 }), R0.disconnect(), V.disconnect(), S.dispose(), document.removeEventListener("visibilitychange", A), M.traverse((u) => {
+          var f, w, D, x, N, E, W;
+          (w = (f = u.geometry) == null ? void 0 : f.dispose) == null || w.call(f), (N = (x = (D = u.material) == null ? void 0 : D.map) == null ? void 0 : x.dispose) == null || N.call(x), (W = (E = u.material) == null ? void 0 : E.dispose) == null || W.call(E);
         }), g.dispose(), g.domElement.remove();
       };
     }).catch((l) => {
@@ -2081,19 +2087,19 @@ function n1({ k: n }) {
     }), () => {
       r = !0, d();
     };
-  }, [n]), /* @__PURE__ */ D("div", { className: "k3d", children: [
+  }, [n]), /* @__PURE__ */ P("div", { className: "k3d", children: [
     /* @__PURE__ */ _("div", { className: "k3d__canvas", ref: t, "data-lenis-prevent": !0, "aria-label": "3D view of the solar system at your birth time", role: "img" }),
     i && /* @__PURE__ */ _("p", { className: "k3d__fail", children: "3D view isn’t supported on this device. Your Kundli chart and table are below." }),
-    /* @__PURE__ */ D("div", { className: "k3d__bar", children: [
+    /* @__PURE__ */ P("div", { className: "k3d__bar", children: [
       /* @__PURE__ */ _("span", { children: "Drag to rotate · scroll or pinch to zoom" }),
       /* @__PURE__ */ _("button", { type: "button", className: "chip", onClick: () => o(!s), children: s ? "Pause rotation" : "Rotate" })
     ] })
   ] });
 }
-const s1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const a1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: n1
-}, Symbol.toStringTag, { value: "Module" })), zt = { type: "change" }, _t = { type: "start" }, $t = { type: "end" }, V0 = new se(), Lt = new oe(), o1 = Math.cos(70 * ae.DEG2RAD), I = new $(), Y = 2 * Math.PI, k = {
+  default: o1
+}, Symbol.toStringTag, { value: "Module" })), Ct = { type: "change" }, bt = { type: "start" }, Qt = { type: "end" }, B0 = new ae(), Ot = new ie(), i1 = Math.cos(70 * re.DEG2RAD), U = new $(), Y = 2 * Math.PI, k = {
   NONE: -1,
   ROTATE: 0,
   DOLLY: 1,
@@ -2102,10 +2108,10 @@ const s1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   TOUCH_PAN: 4,
   TOUCH_DOLLY_PAN: 5,
   TOUCH_DOLLY_ROTATE: 6
-}, H0 = 1e-6;
-class a1 extends ne {
+}, et = 1e-6;
+class r1 extends oe {
   constructor(t, e = null) {
-    super(t, e), this.state = k.NONE, this.enabled = !0, this.target = new $(), this.cursor = new $(), this.minDistance = 0, this.maxDistance = 1 / 0, this.minZoom = 0, this.maxZoom = 1 / 0, this.minTargetRadius = 0, this.maxTargetRadius = 1 / 0, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1 / 0, this.maxAzimuthAngle = 1 / 0, this.enableDamping = !1, this.dampingFactor = 0.05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }, this.mouseButtons = { LEFT: v0.ROTATE, MIDDLE: v0.DOLLY, RIGHT: v0.PAN }, this.touches = { ONE: w0.ROTATE, TWO: w0.DOLLY_PAN }, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._domElementKeyEvents = null, this._lastPosition = new $(), this._lastQuaternion = new yt(), this._lastTargetPosition = new $(), this._quat = new yt().setFromUnitVectors(t.up, new $(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new bt(), this._sphericalDelta = new bt(), this._scale = 1, this._panOffset = new $(), this._rotateStart = new W(), this._rotateEnd = new W(), this._rotateDelta = new W(), this._panStart = new W(), this._panEnd = new W(), this._panDelta = new W(), this._dollyStart = new W(), this._dollyEnd = new W(), this._dollyDelta = new W(), this._dollyDirection = new $(), this._mouse = new W(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = r1.bind(this), this._onPointerDown = i1.bind(this), this._onPointerUp = c1.bind(this), this._onContextMenu = f1.bind(this), this._onMouseWheel = u1.bind(this), this._onKeyDown = d1.bind(this), this._onTouchStart = p1.bind(this), this._onTouchMove = m1.bind(this), this._onMouseDown = l1.bind(this), this._onMouseMove = h1.bind(this), this._interceptControlDown = _1.bind(this), this._interceptControlUp = y1.bind(this), this.domElement !== null && this.connect(), this.update();
+    super(t, e), this.state = k.NONE, this.enabled = !0, this.target = new $(), this.cursor = new $(), this.minDistance = 0, this.maxDistance = 1 / 0, this.minZoom = 0, this.maxZoom = 1 / 0, this.minTargetRadius = 0, this.maxTargetRadius = 1 / 0, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1 / 0, this.maxAzimuthAngle = 1 / 0, this.enableDamping = !1, this.dampingFactor = 0.05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }, this.mouseButtons = { LEFT: x0.ROTATE, MIDDLE: x0.DOLLY, RIGHT: x0.PAN }, this.touches = { ONE: P0.ROTATE, TWO: P0.DOLLY_PAN }, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._domElementKeyEvents = null, this._lastPosition = new $(), this._lastQuaternion = new gt(), this._lastTargetPosition = new $(), this._quat = new gt().setFromUnitVectors(t.up, new $(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new Mt(), this._sphericalDelta = new Mt(), this._scale = 1, this._panOffset = new $(), this._rotateStart = new X(), this._rotateEnd = new X(), this._rotateDelta = new X(), this._panStart = new X(), this._panEnd = new X(), this._panDelta = new X(), this._dollyStart = new X(), this._dollyEnd = new X(), this._dollyDelta = new X(), this._dollyDirection = new $(), this._mouse = new X(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = l1.bind(this), this._onPointerDown = c1.bind(this), this._onPointerUp = h1.bind(this), this._onContextMenu = y1.bind(this), this._onMouseWheel = p1.bind(this), this._onKeyDown = m1.bind(this), this._onTouchStart = f1.bind(this), this._onTouchMove = _1.bind(this), this._onMouseDown = u1.bind(this), this._onMouseMove = d1.bind(this), this._interceptControlDown = b1.bind(this), this._interceptControlUp = g1.bind(this), this.domElement !== null && this.connect(), this.update();
   }
   connect() {
     this.domElement.addEventListener("pointerdown", this._onPointerDown), this.domElement.addEventListener("pointercancel", this._onPointerUp), this.domElement.addEventListener("contextmenu", this._onContextMenu), this.domElement.addEventListener("wheel", this._onMouseWheel, { passive: !1 }), this.domElement.getRootNode().addEventListener("keydown", this._interceptControlDown, { passive: !0, capture: !0 }), this.domElement.style.touchAction = "none";
@@ -2135,11 +2141,11 @@ class a1 extends ne {
     this.target0.copy(this.target), this.position0.copy(this.object.position), this.zoom0 = this.object.zoom;
   }
   reset() {
-    this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this.object.updateProjectionMatrix(), this.dispatchEvent(zt), this.update(), this.state = k.NONE;
+    this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this.object.updateProjectionMatrix(), this.dispatchEvent(Ct), this.update(), this.state = k.NONE;
   }
   update(t = null) {
     const e = this.object.position;
-    I.copy(e).sub(this.target), I.applyQuaternion(this._quat), this._spherical.setFromVector3(I), this.autoRotate && this.state === k.NONE && this._rotateLeft(this._getAutoRotationAngle(t)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
+    U.copy(e).sub(this.target), U.applyQuaternion(this._quat), this._spherical.setFromVector3(U), this.autoRotate && this.state === k.NONE && this._rotateLeft(this._getAutoRotationAngle(t)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
     let s = this.minAzimuthAngle, o = this.maxAzimuthAngle;
     isFinite(s) && isFinite(o) && (s < -Math.PI ? s += Y : s > Math.PI && (s -= Y), o < -Math.PI ? o += Y : o > Math.PI && (o -= Y), s <= o ? this._spherical.theta = Math.max(s, Math.min(o, this._spherical.theta)) : this._spherical.theta = this._spherical.theta > (s + o) / 2 ? Math.max(s, this._spherical.theta) : Math.min(o, this._spherical.theta)), this._spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this._spherical.phi)), this._spherical.makeSafe(), this.enableDamping === !0 ? this.target.addScaledVector(this._panOffset, this.dampingFactor) : this.target.add(this._panOffset), this.target.sub(this.cursor), this.target.clampLength(this.minTargetRadius, this.maxTargetRadius), this.target.add(this.cursor);
     let i = !1;
@@ -2149,10 +2155,10 @@ class a1 extends ne {
       const a = this._spherical.radius;
       this._spherical.radius = this._clampDistance(this._spherical.radius * this._scale), i = a != this._spherical.radius;
     }
-    if (I.setFromSpherical(this._spherical), I.applyQuaternion(this._quatInverse), e.copy(this.target).add(I), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
+    if (U.setFromSpherical(this._spherical), U.applyQuaternion(this._quatInverse), e.copy(this.target).add(U), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
       let a = null;
       if (this.object.isPerspectiveCamera) {
-        const c = I.length();
+        const c = U.length();
         a = this._clampDistance(c * this._scale);
         const r = c - a;
         this.object.position.addScaledVector(this._dollyDirection, r), this.object.updateMatrixWorld(), i = !!r;
@@ -2162,15 +2168,15 @@ class a1 extends ne {
         const r = this.object.zoom;
         this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), this.object.updateProjectionMatrix(), i = r !== this.object.zoom;
         const d = new $(this._mouse.x, this._mouse.y, 0);
-        d.unproject(this.object), this.object.position.sub(d).add(c), this.object.updateMatrixWorld(), a = I.length();
+        d.unproject(this.object), this.object.position.sub(d).add(c), this.object.updateMatrixWorld(), a = U.length();
       } else
         console.warn("WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled."), this.zoomToCursor = !1;
-      a !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(a).add(this.object.position) : (V0.origin.copy(this.object.position), V0.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(V0.direction)) < o1 ? this.object.lookAt(this.target) : (Lt.setFromNormalAndCoplanarPoint(this.object.up, this.target), V0.intersectPlane(Lt, this.target))));
+      a !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(a).add(this.object.position) : (B0.origin.copy(this.object.position), B0.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(B0.direction)) < i1 ? this.object.lookAt(this.target) : (Ot.setFromNormalAndCoplanarPoint(this.object.up, this.target), B0.intersectPlane(Ot, this.target))));
     } else if (this.object.isOrthographicCamera) {
       const a = this.object.zoom;
       this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), a !== this.object.zoom && (this.object.updateProjectionMatrix(), i = !0);
     }
-    return this._scale = 1, this._performCursorZoom = !1, i || this._lastPosition.distanceToSquared(this.object.position) > H0 || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > H0 || this._lastTargetPosition.distanceToSquared(this.target) > H0 ? (this.dispatchEvent(zt), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
+    return this._scale = 1, this._performCursorZoom = !1, i || this._lastPosition.distanceToSquared(this.object.position) > et || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > et || this._lastTargetPosition.distanceToSquared(this.target) > et ? (this.dispatchEvent(Ct), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
   }
   _getAutoRotationAngle(t) {
     return t !== null ? Y / 60 * this.autoRotateSpeed * t : Y / 60 / 60 * this.autoRotateSpeed;
@@ -2186,18 +2192,18 @@ class a1 extends ne {
     this._sphericalDelta.phi -= t;
   }
   _panLeft(t, e) {
-    I.setFromMatrixColumn(e, 0), I.multiplyScalar(-t), this._panOffset.add(I);
+    U.setFromMatrixColumn(e, 0), U.multiplyScalar(-t), this._panOffset.add(U);
   }
   _panUp(t, e) {
-    this.screenSpacePanning === !0 ? I.setFromMatrixColumn(e, 1) : (I.setFromMatrixColumn(e, 0), I.crossVectors(this.object.up, I)), I.multiplyScalar(t), this._panOffset.add(I);
+    this.screenSpacePanning === !0 ? U.setFromMatrixColumn(e, 1) : (U.setFromMatrixColumn(e, 0), U.crossVectors(this.object.up, U)), U.multiplyScalar(t), this._panOffset.add(U);
   }
   // deltaX and deltaY are in pixels; right and down are positive
   _pan(t, e) {
     const s = this.domElement;
     if (this.object.isPerspectiveCamera) {
       const o = this.object.position;
-      I.copy(o).sub(this.target);
-      let i = I.length();
+      U.copy(o).sub(this.target);
+      let i = U.length();
       i *= Math.tan(this.object.fov / 2 * Math.PI / 180), this._panLeft(2 * t * i / s.clientHeight, this.object.matrix), this._panUp(2 * e * i / s.clientHeight, this.object.matrix);
     } else this.object.isOrthographicCamera ? (this._panLeft(t * (this.object.right - this.object.left) / this.object.zoom / s.clientWidth, this.object.matrix), this._panUp(e * (this.object.top - this.object.bottom) / this.object.zoom / s.clientHeight, this.object.matrix)) : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."), this.enablePan = !1);
   }
@@ -2338,7 +2344,7 @@ class a1 extends ne {
   }
   _trackPointer(t) {
     let e = this._pointerPositions[t.pointerId];
-    e === void 0 && (e = new W(), this._pointerPositions[t.pointerId] = e), e.set(t.pageX, t.pageY);
+    e === void 0 && (e = new X(), this._pointerPositions[t.pointerId] = e), e.set(t.pageX, t.pageY);
   }
   _getSecondPointerPosition(t) {
     const e = t.pointerId === this._pointers[0] ? this._pointers[1] : this._pointers[0];
@@ -2362,16 +2368,16 @@ class a1 extends ne {
     return t.ctrlKey && !this._controlActive && (s.deltaY *= 10), s;
   }
 }
-function i1(n) {
+function c1(n) {
   this.enabled !== !1 && (this._pointers.length === 0 && (this.domElement.setPointerCapture(n.pointerId), this.domElement.addEventListener("pointermove", this._onPointerMove), this.domElement.addEventListener("pointerup", this._onPointerUp)), !this._isTrackingPointer(n) && (this._addPointer(n), n.pointerType === "touch" ? this._onTouchStart(n) : this._onMouseDown(n)));
 }
-function r1(n) {
+function l1(n) {
   this.enabled !== !1 && (n.pointerType === "touch" ? this._onTouchMove(n) : this._onMouseMove(n));
 }
-function c1(n) {
+function h1(n) {
   switch (this._removePointer(n), this._pointers.length) {
     case 0:
-      this.domElement.releasePointerCapture(n.pointerId), this.domElement.removeEventListener("pointermove", this._onPointerMove), this.domElement.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent($t), this.state = k.NONE;
+      this.domElement.releasePointerCapture(n.pointerId), this.domElement.removeEventListener("pointermove", this._onPointerMove), this.domElement.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent(Qt), this.state = k.NONE;
       break;
     case 1:
       const t = this._pointers[0], e = this._pointerPositions[t];
@@ -2379,7 +2385,7 @@ function c1(n) {
       break;
   }
 }
-function l1(n) {
+function u1(n) {
   let t;
   switch (n.button) {
     case 0:
@@ -2395,11 +2401,11 @@ function l1(n) {
       t = -1;
   }
   switch (t) {
-    case v0.DOLLY:
+    case x0.DOLLY:
       if (this.enableZoom === !1) return;
       this._handleMouseDownDolly(n), this.state = k.DOLLY;
       break;
-    case v0.ROTATE:
+    case x0.ROTATE:
       if (n.ctrlKey || n.metaKey || n.shiftKey) {
         if (this.enablePan === !1) return;
         this._handleMouseDownPan(n), this.state = k.PAN;
@@ -2408,7 +2414,7 @@ function l1(n) {
         this._handleMouseDownRotate(n), this.state = k.ROTATE;
       }
       break;
-    case v0.PAN:
+    case x0.PAN:
       if (n.ctrlKey || n.metaKey || n.shiftKey) {
         if (this.enableRotate === !1) return;
         this._handleMouseDownRotate(n), this.state = k.ROTATE;
@@ -2420,9 +2426,9 @@ function l1(n) {
     default:
       this.state = k.NONE;
   }
-  this.state !== k.NONE && this.dispatchEvent(_t);
+  this.state !== k.NONE && this.dispatchEvent(bt);
 }
-function h1(n) {
+function d1(n) {
   switch (this.state) {
     case k.ROTATE:
       if (this.enableRotate === !1) return;
@@ -2438,21 +2444,21 @@ function h1(n) {
       break;
   }
 }
-function u1(n) {
-  this.enabled === !1 || this.enableZoom === !1 || this.state !== k.NONE || (n.preventDefault(), this.dispatchEvent(_t), this._handleMouseWheel(this._customWheelEvent(n)), this.dispatchEvent($t));
+function p1(n) {
+  this.enabled === !1 || this.enableZoom === !1 || this.state !== k.NONE || (n.preventDefault(), this.dispatchEvent(bt), this._handleMouseWheel(this._customWheelEvent(n)), this.dispatchEvent(Qt));
 }
-function d1(n) {
+function m1(n) {
   this.enabled === !1 || this.enablePan === !1 || this._handleKeyDown(n);
 }
-function p1(n) {
+function f1(n) {
   switch (this._trackPointer(n), this._pointers.length) {
     case 1:
       switch (this.touches.ONE) {
-        case w0.ROTATE:
+        case P0.ROTATE:
           if (this.enableRotate === !1) return;
           this._handleTouchStartRotate(n), this.state = k.TOUCH_ROTATE;
           break;
-        case w0.PAN:
+        case P0.PAN:
           if (this.enablePan === !1) return;
           this._handleTouchStartPan(n), this.state = k.TOUCH_PAN;
           break;
@@ -2462,11 +2468,11 @@ function p1(n) {
       break;
     case 2:
       switch (this.touches.TWO) {
-        case w0.DOLLY_PAN:
+        case P0.DOLLY_PAN:
           if (this.enableZoom === !1 && this.enablePan === !1) return;
           this._handleTouchStartDollyPan(n), this.state = k.TOUCH_DOLLY_PAN;
           break;
-        case w0.DOLLY_ROTATE:
+        case P0.DOLLY_ROTATE:
           if (this.enableZoom === !1 && this.enableRotate === !1) return;
           this._handleTouchStartDollyRotate(n), this.state = k.TOUCH_DOLLY_ROTATE;
           break;
@@ -2477,9 +2483,9 @@ function p1(n) {
     default:
       this.state = k.NONE;
   }
-  this.state !== k.NONE && this.dispatchEvent(_t);
+  this.state !== k.NONE && this.dispatchEvent(bt);
 }
-function m1(n) {
+function _1(n) {
   switch (this._trackPointer(n), this.state) {
     case k.TOUCH_ROTATE:
       if (this.enableRotate === !1) return;
@@ -2501,16 +2507,16 @@ function m1(n) {
       this.state = k.NONE;
   }
 }
-function f1(n) {
+function y1(n) {
   this.enabled !== !1 && n.preventDefault();
 }
-function _1(n) {
+function b1(n) {
   n.key === "Control" && (this._controlActive = !0, this.domElement.getRootNode().addEventListener("keyup", this._interceptControlUp, { passive: !0, capture: !0 }));
 }
-function y1(n) {
+function g1(n) {
   n.key === "Control" && (this._controlActive = !1, this.domElement.getRootNode().removeEventListener("keyup", this._interceptControlUp, { passive: !0, capture: !0 }));
 }
-const b1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const M1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  OrbitControls: a1
+  OrbitControls: r1
 }, Symbol.toStringTag, { value: "Module" }));

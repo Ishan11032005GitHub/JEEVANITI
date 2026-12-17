@@ -36,6 +36,15 @@ export default function Kundli3D({ k }) {
       controls.autoRotate = true; controls.autoRotateSpeed = 0.45;
       controls.enablePan = false;
       api.current.setSpin = (v) => { controls.autoRotate = v; };
+      // A trackpad's two-finger scroll (small, smooth steps) scrolls the page; a mouse wheel or a pinch zooms.
+      let padUntil = 0;
+      const onWheel = (e) => {
+        const now = performance.now();
+        const smooth = e.deltaMode === 0 && (Math.abs(e.deltaX) > 0.5 || Math.abs(e.deltaY) < 40 || !Number.isInteger(e.deltaY));
+        if (smooth && !e.ctrlKey) padUntil = now + 1200;
+        if (!e.ctrlKey && now < padUntil) e.stopImmediatePropagation(); // OrbitControls never sees it, page scrolls
+      };
+      el.addEventListener('wheel', onWheel, { capture: true, passive: true });
 
       // ecliptic longitude (deg) + distance -> scene position (y is "up" out of the ecliptic)
       const at = (lonDeg, r, y = 0) => { const a = (lonDeg * Math.PI) / 180; return new THREE.Vector3(Math.cos(a) * r, y, -Math.sin(a) * r); };
@@ -175,7 +184,7 @@ export default function Kundli3D({ k }) {
       loop();
 
       cleanup = () => {
-        cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose();
+        cancelAnimationFrame(raf); el.removeEventListener('wheel', onWheel, { capture: true }); ro.disconnect(); io.disconnect(); controls.dispose();
         document.removeEventListener('visibilitychange', onVis);
         scene.traverse((o) => { o.geometry?.dispose?.(); o.material?.map?.dispose?.(); o.material?.dispose?.(); });
         renderer.dispose(); renderer.domElement.remove();
