@@ -8,7 +8,13 @@ const Kundli3D = lazy(() => import('../components/Kundli3D'));
 
 const DELHI = { label: 'Delhi', detail: 'India', lat: 28.6139, lon: 77.209, fixedTz: 330 };
 
-export default function Kundli() {
+const nowParts = () => {
+  const d = new Date(Date.now() + 330 * 60000);
+  return { date: d.toISOString().slice(0, 10), time: d.toISOString().slice(11, 16) };
+};
+
+/** preview: show the sky right now (over Delhi) in 3D beside the form until the visitor makes their own chart. */
+export default function Kundli({ preview = false }) {
   const [f, setF] = useState({ name: '', date: '', time: '', placeText: 'Delhi' });
   const [place, setPlace] = useState(DELHI);
   const [sugs, setSugs] = useState([]);
@@ -17,6 +23,10 @@ export default function Kundli() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [k, setK] = useState(null);
+  const sky = useMemo(() => {
+    if (!preview) return null;
+    try { const n = nowParts(); return computeKundli({ ...n, tzMinutes: 330, lat: DELHI.lat, lon: DELHI.lon }); } catch { return null; }
+  }, [preview]);
   const ctrl = useRef(null);
 
   // Suggestions as the visitor types the city
@@ -79,6 +89,7 @@ export default function Kundli() {
         <SectionHead eyebrow="Free · Instant · Private" title="Your 3D Kundli"
           sub="See where the planets were at the moment you were born: in the solar system, against the zodiac, and in your Kundli chart." />
 
+        <div className={sky && !k ? 'kpreview' : undefined}>
         <form className="card pad kform" onSubmit={submit}>
           <label>Name <span className="muted">(optional)</span>
             <input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Your name" />
@@ -114,6 +125,15 @@ export default function Kundli() {
           <p className="err" role="status" aria-live="polite">{err}</p>
           <p className="muted small">Your chart is calculated in your browser. Your birth date and time are never sent or stored; only the town name is looked up.</p>
         </form>
+        {sky && !k && (
+          <div className="kpreview__sky">
+            <Suspense fallback={<div className="k3d"><div className="k3d__canvas" /></div>}>
+              <Kundli3D k={sky} />
+            </Suspense>
+            <p className="muted small center">The sky right now over Delhi. Enter your birth details to see the sky when you were born.</p>
+          </div>
+        )}
+        </div>
 
         {k && (
           <div id="kundli-result" className="kres">

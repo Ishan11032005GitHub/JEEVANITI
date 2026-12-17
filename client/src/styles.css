@@ -457,6 +457,11 @@ html { scroll-behavior: smooth; }
 .kform__row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .kform__go, .kform .err, .kform .muted { grid-column: 1 / -1; }
 .kform .muted { margin: 0; }
+.kpreview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: center; }
+.kpreview .kform { margin: 0; max-width: none; grid-template-columns: 1fr; }
+.kpreview__sky .k3d__canvas { height: min(62vh, 520px); }
+.kpreview__sky p { margin: 10px 0 0; }
+@media (max-width: 989px) { .kpreview { grid-template-columns: minmax(0, 1fr); } .kpreview__sky .k3d__canvas { height: 420px; } }
 .kres__summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
 .kres__summary div { background: var(--ink); color: #fff; border-radius: 16px; padding: 16px 18px; display: grid; gap: 2px; }
 .kres__summary span { font-size: 13px; color: rgba(255,255,255,.7); } .kres__summary b { font: 22px var(--serif); } .kres__summary em { font-style: normal; color: var(--gold); font-size: 14px; }

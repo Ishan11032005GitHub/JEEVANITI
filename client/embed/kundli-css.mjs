@@ -5,7 +5,7 @@ import prefixer from 'postcss-prefix-selector';
 import cssnano from 'cssnano';
 const src = fs.readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 const root = postcss.parse(src);
-const keep = /^(\.(k(form|place|res|3d|table)[\w-]*|nchart[\w-]*|ktable[\w-]*|btn[\w-]*|chip|card|pad|muted|small|center|mt|err|cta|shead|eyebrow|wrap|sec)\b|h2|h3|:root)/;
+const keep = /^(\.(k(form|place|res|3d|table|preview)[\w-]*|nchart[\w-]*|ktable[\w-]*|btn[\w-]*|chip|card|pad|muted|small|center|mt|err|cta|shead|eyebrow|wrap|sec)\b|h2|h3|:root)/;
 const out = postcss.root();
 root.each((n) => {
   if (n.type === 'rule' && n.selectors.some((s) => keep.test(s.trim()))) out.append(n.clone());
