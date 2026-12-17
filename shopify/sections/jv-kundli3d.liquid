@@ -1,0 +1,10 @@
+{%- comment -%} 3D Kundli (same as the Render site's /kundli page). Built from client/embed/kundli.jsx. {%- endcomment -%}
+{{ 'jv-kundli.css' | asset_url | stylesheet_tag }}
+<div class="jvk" id="kundli" data-lenis-prevent-wheel-none>
+  <div data-jvk-root></div>
+  <noscript><p style="text-align:center;padding:40px">Turn on JavaScript to create your 3D Kundli.</p></noscript>
+</div>
+<script type="module" src="{{ section.settings.script_url | default: 'jv-kundli.js' | asset_url }}"></script>
+{% schema %}
+{ "name": "3D Kundli", "settings": [], "presets": [{ "name": "3D Kundli" }] }
+{% endschema %}
