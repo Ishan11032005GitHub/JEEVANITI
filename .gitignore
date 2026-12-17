@@ -2,3 +2,7 @@ node_modules/
 client/dist/
 server/data/
 .env
+
+# local Shopify embed build outputs (the built files are copied into shopify/assets)
+client/embed-dist/
+client/embed-dist-kundli/
