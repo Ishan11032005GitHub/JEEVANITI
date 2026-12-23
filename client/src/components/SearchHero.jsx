@@ -111,7 +111,27 @@ export default function SearchHero() {
     const url = URL.createObjectURL(f);
     setPhoto(url);
   };
-  const pickPhotoKind = (topic) => { URL.revokeObjectURL(photo); setPhoto(null); if (topic === 'kundli') nav('/kundli'); else go(topic, ''); };
+  // Kundli photo: Drishti reads the printed birth details and the chat starts with them. Palm: astrologers for palmistry.
+  const pickPhotoKind = async (topic) => {
+    const src = photo;
+    setPhoto(null);
+    if (topic !== 'kundli') { URL.revokeObjectURL(src); if (topic) go(topic, ''); return; }
+    setStatus('Reading the birth details on your Kundli…');
+    try {
+      let blob = await (await fetch(src)).blob();
+      try {
+        const img = await createImageBitmap(blob), k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        blob = (await new Promise((done) => c.toBlob(done, 'image/jpeg', 0.85))) || blob;
+      } catch { /* send the original */ }
+      URL.revokeObjectURL(src);
+      const res = await fetch('https://drishti-2oe9.onrender.com/api/kundli-photo', { method: 'POST', headers: { 'Content-Type': blob.type || 'image/jpeg' }, body: blob, signal: AbortSignal.timeout(60000) });
+      const out = await res.json();
+      if (out.ok && out.found && out.message) { window.location.href = '/pages/drishti?q=' + encodeURIComponent(out.message); return; }
+      setStatus('I couldn’t read birth details on that photo. Please enter them here.');
+    } catch { URL.revokeObjectURL(src); setStatus('I couldn’t read that photo. Please enter your birth details here.'); }
+    nav('/kundli');
+  };
 
   // ---- scroll zoom: 0 at the top of the hero, 1 when its runway has been scrolled ----
   const secRef = useRef(null);
